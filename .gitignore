@@ -1,0 +1,17 @@
+.sixth/
+
+# Dependencies
+node_modules/
+backend/node_modules/
+
+# Environment and secrets
+.env
+*.env
+backend/.env
+
+# Python cache and local database
+__pycache__/
+*.pyc
+*.sqlite3
+db.sqlite3
+backend/db.sqlite3

@@ -1,0 +1,8 @@
+{
+  "name": "deprecated-node-backend",
+  "private": true,
+  "description": "Node backend replaced by Django. Use python manage.py runserver 5001.",
+  "scripts": {
+    "dev": "echo Node backend removed. Run: python manage.py runserver 5001"
+  }
+}

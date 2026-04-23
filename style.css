@@ -1,0 +1,4 @@
+/* Custom smooth transition for tab switching */
+.tab-content {
+    transition: all 0.3s ease-in-out;
+}

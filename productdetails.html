@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cairo Cart - Lumina X5 Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ecda",
+                        "primary-dark": "#0dbcb0", 
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#102220",
+                        "secondary-accent": "#ff9f1c", // Orange accent mentioned in prompt
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for specs table if needed */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased selection:bg-primary selection:text-background-dark">
+<!-- Navbar -->
+<nav class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between h-16 items-center">
+<div class="flex items-center">
+<a class="flex-shrink-0 flex items-center gap-2" href="#">
+<span class="material-icons text-primary text-3xl">shopping_bag</span>
+<span class="font-bold text-xl tracking-tight">Cairo Cart</span>
+</a>
+<div class="hidden md:ml-10 md:flex md:space-x-8">
+    <a href="shop.html" class="text-gray-900 dark:text-white inline-flex items-center px-1 pt-1 border-b-2 border-primary text-sm font-medium">
+        Shop All
+    </a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-icons">search</span>
+</button>
+<button class="relative p-2 rounded-full text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-icons">shopping_cart</span>
+<span class="absolute top-1 right-1 h-2 w-2 rounded-full bg-secondary-accent ring-2 ring-white dark:ring-background-dark"></span>
+</button>
+<a class="h-8 w-8 rounded-full bg-primary/20 flex items-center justify-center text-primary-dark transition-colors hover:bg-primary/30" href="login.html" id="product-auth-link" title="Account">
+<span class="material-icons text-base" id="product-auth-icon">person_outline</span>
+</a>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
+<!-- Breadcrumbs -->
+<nav aria-label="Breadcrumb" class="flex mb-8">
+<ol class="flex items-center space-x-2 text-sm text-gray-500 dark:text-gray-400">
+<li><a class="hover:text-primary" href="index.html">Home</a></li>
+<li><span class="material-icons text-xs">chevron_right</span></li>
+<li><a class="hover:text-primary" href="shop.html">Shop</a></li>
+<li><span class="material-icons text-xs">chevron_right</span></li>
+<li class="font-medium text-gray-900 dark:text-white">Lumina X5 Pro</li>
+</ol>
+</nav>
+<div class="lg:grid lg:grid-cols-2 lg:gap-x-12 xl:gap-x-16">
+<!-- Left Column: Media Gallery -->
+<div class="product-gallery flex flex-col-reverse lg:flex-row gap-4 h-fit sticky top-24">
+<!-- Thumbnails Strip Removed -->
+<div class="hidden flex lg:flex-col gap-4 overflow-x-auto lg:overflow-y-auto no-scrollbar lg:w-24 flex-shrink-0">
+<button class="aspect-square rounded-lg border-2 border-primary p-1 bg-white dark:bg-gray-800 transition-all hover:scale-105">
+<img alt="Front view of smartphone" class="w-full h-full object-contain" data-alt="Front view of smartphone" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjUeRAtWyMGuWw32wdAvgWBYF0WUUEGBx3cCzKclhJpmO9YIVFm_YzN16ftudp0VOzZlLKRuxeW_dhMELG661MGQfZFw71F7d7S14fp4r-b2N8KV5FkaHsy9s2BCYdT40ne_cqmsdXQjEarrRUWKZ5HoxJBVB4zJjk1EdSxBHv3wlA0QFppXl8Lj9IOxxjsQ3s4bXCIqoOWgsGhR5lnOckSat0CF8wKyv80kaF5ytjgvEAkwygF6B-zNXtymDJagTN9wnqzCm1Aeyh"/>
+</button>
+<button class="aspect-square rounded-lg border border-gray-200 dark:border-gray-700 p-1 bg-white dark:bg-gray-800 transition-all hover:border-primary/50 hover:scale-105 opacity-70 hover:opacity-100">
+<img alt="Back view of smartphone showing camera" class="w-full h-full object-contain" data-alt="Back view of smartphone showing camera" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyRZekEOxrGR3Mv56HjnKKU8SGGBElbb6wkJbLqhR5lkii6g8LAwXJTBlHj0jM_Hed9neMJPrs7IFlLGGMll35ataXeLIiNgWYZ3anRJtlnkiHiZUIlEQaEatVJeoZ_CqWb257NAjVMzWJLnBNrXeiu3JI9GWjquGWcGYA19gQgIHcYSGf7Plt3qzlT0PairQsH1aN5_ZtKsE9Qv44racGMNFWxotxIzgMKBi9JM5r2gRnllsmOREe1LSNow3_U0FKIYh_LMM29WCf"/>
+</button>
+<button class="aspect-square rounded-lg border border-gray-200 dark:border-gray-700 p-1 bg-white dark:bg-gray-800 transition-all hover:border-primary/50 hover:scale-105 opacity-70 hover:opacity-100">
+<img alt="Side profile of smartphone" class="w-full h-full object-contain" data-alt="Side profile of smartphone" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfFnlsHL91vDb_t4BfJs0h5IuqUy9PvrNwprZ6VZigeFYiG7-LZ5Nwpr0mkgqDkaU4JEvQfW_P9z9Dh8KsOXhoC74o0v_6XUMSBnWIdOlyz51vwaLGO9APWVyVwKUXZUzafkWnUFWA65dLhybGHjSRLchyuGgsKP99lU2ih0GB1TTjCB27NLNJl6-dPy-BlOGGgDfm14ucPpGNGdAiLTg8B_ddAlUp3P3zOzkzkphPij1PkwtOHCWtl-NsnCUMIdxGPuIDSVhBX1Dq"/>
+</button>
+<button class="aspect-square rounded-lg border border-gray-200 dark:border-gray-700 p-1 bg-white dark:bg-gray-800 transition-all hover:border-primary/50 hover:scale-105 opacity-70 hover:opacity-100">
+<img alt="Smartphone on table lifestyle" class="w-full h-full object-cover rounded-md" data-alt="Smartphone on table lifestyle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAIdvgIQd_8VQ5biAl4lkiv2NrG0GkJ_koH_GFJFgvG1kqdZR7sAz1U7YsW7lFjq9pNPeZBz_Occm9ZxQzd6tC8SKwssQnvTmuyh7o9emKtxUkREHJ0MraGLO8XWLKMmyT6pJXPsby9JbwECRGtG9A9boolSm8tdxgrJ_q3GTboawrVLocoo7o-nYOJDElxAaAcF_VMGN0MFbGmDzxIBpA6mpNnRY9o88XcbiSxpSBd47q_qJmBNrXPMqpnkwpluLdC4Ho611VwiUI"/>
+</button>
+</div>
+<!-- Main Image -->
+<div class="flex-1 relative group aspect-[4/5] lg:aspect-auto bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-sm border border-gray-100 dark:border-gray-700">
+<img alt="High resolution main product shot of Lumina X5 Pro" class="w-full h-full object-contain p-8 transition-transform duration-500 group-hover:scale-105 cursor-zoom-in" data-alt="High resolution main product shot of Lumina X5 Pro" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-pVK9_TVj89H8QmhXwFMAh074KJaTQxWkZY1uk_2mjcqlJB6DQF29D4PueRfWD8xEvGNaRbSkEucnHfF58K3YTkkC4xjIOn5CIcxGBGOR0pF_YSMz0jg8KboGdbQWXBMP0-ZyGHA2tHt5vmKZ5_HHWI53mG2H9nLznowGUaPrEKn5YWmBxe3xjnDaoppsgd0_OAroSx4c7mc7PrHkpBi-ME6bOXXX_hhS0z0yoJhw6YqEZKc6_PuP_lMJ0mOi9OLBTJygilRhGWvL"/>
+<!-- 360 View Toggle -->
+<button class="absolute bottom-6 left-1/2 -translate-x-1/2 bg-white/90 dark:bg-gray-900/90 backdrop-blur shadow-lg rounded-full px-5 py-2 flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary transition-colors border border-gray-200 dark:border-gray-700 group-hover:bottom-8 duration-300">
+<span class="material-icons text-primary animate-spin-slow" style="animation-duration: 3s;">360</span>
+<span>360° View</span>
+</button>
+<!-- Favicon/Share absolute positioning -->
+<div class="absolute top-4 right-4 flex flex-col gap-2">
+<button class="p-2 rounded-full bg-white/80 dark:bg-gray-800/80 backdrop-blur hover:bg-primary/20 text-gray-500 hover:text-primary-dark transition-colors">
+<span class="material-icons">favorite_border</span>
+</button>
+<button class="p-2 rounded-full bg-white/80 dark:bg-gray-800/80 backdrop-blur hover:bg-primary/20 text-gray-500 hover:text-primary-dark transition-colors">
+<span class="material-icons">share</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Right Column: Product Details -->
+<div class="mt-10 px-2 sm:px-0 sm:mt-16 lg:mt-0">
+<!-- Badge & Title -->
+<div class="hidden flex-wrap items-center gap-3 mb-4" id="product-badge-row">
+<span class="hidden inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-primary/20 text-teal-800 dark:text-primary" id="product-best-seller-badge">
+<span class="material-icons text-sm mr-1">verified</span> Best Seller
+                    </span>
+<span class="hidden inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-secondary-accent/10 text-secondary-accent" id="product-low-stock-badge">
+                        Low Stock
+                    </span>
+</div>
+<h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 dark:text-white mb-2">Lumina X5 Pro</h1>
+<div class="flex items-center gap-4 mb-6">
+<div class="flex items-center">
+<span class="material-icons text-secondary-accent text-sm">star</span>
+<span class="material-icons text-secondary-accent text-sm">star</span>
+<span class="material-icons text-secondary-accent text-sm">star</span>
+<span class="material-icons text-secondary-accent text-sm">star</span>
+<span class="material-icons text-secondary-accent text-sm">star_half</span>
+<span class="ml-2 text-sm text-gray-500 dark:text-gray-400 font-medium" id="product-aggregate-rating">4.8 (1,240 Reviews)</span>
+</div>
+<span class="h-4 w-px bg-gray-300 dark:bg-gray-700"></span>
+<a class="text-sm text-primary font-medium hover:underline" href="#customer-reviews">Read Reviews</a>
+</div>
+<!-- Price & Installments -->
+<div class="bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm mb-8">
+<div class="flex items-baseline gap-3">
+<p class="text-4xl font-bold text-gray-900 dark:text-white">EGP 19,980.00</p>
+<p class="text-lg text-gray-400 line-through">EGP 23,980.00</p>
+<span class="text-sm font-semibold text-green-600 bg-green-100 dark:bg-green-900/30 dark:text-green-400 px-2 py-0.5 rounded">-16%</span>
+</div>
+<div class="mt-3 flex items-center gap-2 p-3 bg-primary/5 rounded-lg border border-primary/10">
+<span class="material-icons text-primary text-xl">payments</span>
+<div class="flex-1">
+<p class="text-sm font-medium text-gray-900 dark:text-gray-100">Pay as low as <span class="text-primary-dark dark:text-primary font-bold">EGP 900.00/mo</span></p>
+<p class="text-xs text-gray-500">with 24-month financing. <a class="underline hover:text-primary" href="#">Check eligibility</a></p>
+</div>
+</div>
+</div>
+<!-- Selectors Removed as per request -->
+<div class="hidden space-y-6">
+<!-- Color Selector -->
+<div>
+<h3 class="text-sm font-medium text-gray-900 dark:text-white mb-3">Color: <span class="text-gray-500 font-normal" id="pd-selected-color">Midnight Black</span></h3>
+<div class="flex items-center space-x-3">
+<button aria-label="Midnight Black" data-color="Midnight Black" class="pd-color-option relative w-10 h-10 rounded-full bg-slate-900 ring-2 ring-offset-2 ring-primary ring-offset-background-light dark:ring-offset-background-dark focus:outline-none"></button>
+<button aria-label="Arctic White" data-color="Arctic White" class="pd-color-option relative w-10 h-10 rounded-full bg-gray-200 hover:ring-2 hover:ring-offset-2 hover:ring-gray-300 focus:outline-none ring-offset-background-light dark:ring-offset-background-dark transition-all"></button>
+<button aria-label="Nebula Blue" data-color="Nebula Blue" class="pd-color-option relative w-10 h-10 rounded-full bg-blue-600 hover:ring-2 hover:ring-offset-2 hover:ring-blue-400 focus:outline-none ring-offset-background-light dark:ring-offset-background-dark transition-all"></button>
+<button aria-label="Cosmic Purple" data-color="Cosmic Purple" class="pd-color-option relative w-10 h-10 rounded-full bg-purple-600 hover:ring-2 hover:ring-offset-2 hover:ring-purple-400 focus:outline-none ring-offset-background-light dark:ring-offset-background-dark transition-all"></button>
+</div>
+</div>
+<!-- Storage Selector -->
+<div>
+<div class="flex justify-between mb-3">
+<h3 class="text-sm font-medium text-gray-900 dark:text-white">Storage</h3>
+<a class="text-xs text-primary hover:underline" href="#">How much storage do I need?</a>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<button class="relative flex flex-col items-center justify-center p-3 rounded-xl border-2 border-transparent bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-900 dark:text-white font-medium hover:border-primary/50 transition-all shadow-sm">
+<span class="text-lg font-bold">128GB</span>
+<span class="text-xs text-gray-500">EGP 19,980.00</span>
+</button>
+<button class="relative flex flex-col items-center justify-center p-3 rounded-xl border-2 border-primary bg-primary/5 text-gray-900 dark:text-white font-medium shadow-sm ring-1 ring-primary transition-all">
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-background-dark text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">Popular</div>
+<span class="text-lg font-bold">256GB</span>
+<span class="text-xs text-gray-500">EGP 21,980.00</span>
+</button>
+<button class="relative flex flex-col items-center justify-center p-3 rounded-xl border-2 border-transparent bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-900 dark:text-white font-medium hover:border-primary/50 transition-all shadow-sm">
+<span class="text-lg font-bold">512GB</span>
+<span class="text-xs text-gray-500">EGP 25,980.00</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="mt-8 flex flex-col sm:flex-row gap-4">
+<button class="flex-1 bg-primary hover:bg-primary-dark text-background-dark font-bold text-lg py-4 px-8 rounded-xl shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2">
+<span class="material-icons">shopping_bag</span>
+                        Add to Cart
+                    </button>
+<button class="flex-1 bg-transparent border-2 border-secondary-accent text-secondary-accent hover:bg-secondary-accent hover:text-white font-bold text-lg py-4 px-8 rounded-xl transition-all flex items-center justify-center gap-2">
+<span class="material-icons">bolt</span>
+                        Buy Now
+                    </button>
+</div>
+<!-- Stock Message -->
+<p class="mt-3 text-center text-sm text-gray-500">
+<span class="w-2 h-2 rounded-full bg-green-500 inline-block mr-1" id="stock-indicator"></span><span id="product-stock-status">In stock and ready to ship</span>
+                </p>
+<!-- Trust Badges -->
+<div class="mt-8 grid grid-cols-3 gap-4 border-t border-b border-gray-100 dark:border-gray-800 py-6">
+<div class="flex flex-col items-center text-center gap-2">
+<div class="p-2 bg-blue-50 dark:bg-blue-900/20 rounded-full text-blue-600 dark:text-blue-400">
+<span class="material-icons">local_shipping</span>
+</div>
+<span class="text-xs font-medium text-gray-600 dark:text-gray-300">Free 2-Day<br/>Shipping</span>
+</div>
+<div class="flex flex-col items-center text-center gap-2">
+<div class="p-2 bg-purple-50 dark:bg-purple-900/20 rounded-full text-purple-600 dark:text-purple-400">
+<span class="material-icons">verified_user</span>
+</div>
+<span class="text-xs font-medium text-gray-600 dark:text-gray-300">2-Year<br/>Warranty</span>
+</div>
+<div class="flex flex-col items-center text-center gap-2">
+<div class="p-2 bg-teal-50 dark:bg-teal-900/20 rounded-full text-teal-600 dark:text-teal-400">
+<span class="material-icons">sync</span>
+</div>
+<span class="text-xs font-medium text-gray-600 dark:text-gray-300">30-Day<br/>Returns</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Below the Fold Content -->
+<div class="mt-16 lg:mt-24 grid lg:grid-cols-12 gap-8 lg:gap-12">
+<!-- Left Side: In the Box & Specs -->
+<div class="lg:col-span-8 space-y-12">
+
+<!-- Product Description -->
+<section class="bg-white dark:bg-gray-800 rounded-2xl p-6 lg:p-8 shadow-sm border border-gray-100 dark:border-gray-700">
+    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+        <span class="w-1 h-6 bg-primary rounded-full"></span>
+        About this item
+    </h2>
+    <div class="prose prose-slate dark:prose-invert max-w-none text-gray-600 dark:text-gray-300" id="product-description-content">
+        <p>Experience the ultimate meaningful innovation with the <span class="font-semibold text-primary" data-text="name">Lumina X5 Pro</span>. Designed for those who demand excellence, this product combines cutting-edge technology with premium craftsmanship.</p>
+        <ul class="list-disc pl-5 space-y-2 mt-4">
+            <li><strong>Premium Build Quality:</strong> Crafted with high-grade materials for durability and style.</li>
+            <li><strong>Advanced Performance:</strong> Optimized for efficiency and speed in every task.</li>
+            <li><strong>Eco-Friendly Design:</strong> Sustainably sourced materials and energy-efficient operation.</li>
+            <li><strong>Seamless Connectivity:</strong> Integrates perfectly with your existing ecosystem.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="bg-white dark:bg-gray-800 rounded-2xl p-6 lg:p-8 shadow-sm border border-gray-100 dark:border-gray-700" id="customer-reviews">
+    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+        <span class="w-1 h-6 bg-primary rounded-full"></span>
+        Customer Reviews
+    </h2>
+    <div class="mb-6 rounded-xl bg-gray-50 dark:bg-gray-700/30 p-4 border border-gray-100 dark:border-gray-700">
+        <p class="text-lg font-bold text-gray-900 dark:text-white" id="review-summary-rating">4.8 out of 5</p>
+        <p class="text-sm text-gray-500 dark:text-gray-300" id="review-summary-count">Based on 1,240 reviews</p>
+    </div>
+    <div class="space-y-4" id="reviews-list">
+        <div class="rounded-xl border border-gray-100 dark:border-gray-700 p-4">
+            <p class="text-sm font-semibold text-gray-900 dark:text-white">Loading reviews...</p>
+        </div>
+    </div>
+</section>
+
+<!-- In The Box Removed -->
+<section class="hidden bg-white dark:bg-gray-800 rounded-2xl p-6 lg:p-8 shadow-sm border border-gray-100 dark:border-gray-700">
+<h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
+<span class="w-1 h-6 bg-primary rounded-full"></span>
+                        What's in the Box
+                    </h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+<div class="text-center group">
+<div class="aspect-square rounded-xl bg-gray-50 dark:bg-gray-700/50 mb-3 flex items-center justify-center group-hover:bg-primary/10 transition-colors">
+<span class="material-icons text-4xl text-gray-400 group-hover:text-primary">smartphone</span>
+</div>
+<p class="text-sm font-medium text-gray-700 dark:text-gray-200">Lumina X5 Pro</p>
+</div>
+<div class="text-center group">
+<div class="aspect-square rounded-xl bg-gray-50 dark:bg-gray-700/50 mb-3 flex items-center justify-center group-hover:bg-primary/10 transition-colors">
+<span class="material-icons text-4xl text-gray-400 group-hover:text-primary">cable</span>
+</div>
+<p class="text-sm font-medium text-gray-700 dark:text-gray-200">USB-C Cable</p>
+</div>
+<div class="text-center group">
+<div class="aspect-square rounded-xl bg-gray-50 dark:bg-gray-700/50 mb-3 flex items-center justify-center group-hover:bg-primary/10 transition-colors">
+<span class="material-icons text-4xl text-gray-400 group-hover:text-primary">bolt</span>
+</div>
+<p class="text-sm font-medium text-gray-700 dark:text-gray-200">65W Adapter</p>
+</div>
+<div class="text-center group">
+<div class="aspect-square rounded-xl bg-gray-50 dark:bg-gray-700/50 mb-3 flex items-center justify-center group-hover:bg-primary/10 transition-colors">
+<span class="material-icons text-4xl text-gray-400 group-hover:text-primary">description</span>
+</div>
+<p class="text-sm font-medium text-gray-700 dark:text-gray-200">Quick Start Guide</p>
+</div>
+</div>
+</section>
+<!-- Technical Specs Removed -->
+<section class="hidden bg-white dark:bg-gray-800 rounded-2xl p-6 lg:p-8 shadow-sm border border-gray-100 dark:border-gray-700">
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
+<span class="w-1 h-6 bg-primary rounded-full"></span>
+                            Technical Specifications
+                        </h2>
+<button class="text-primary font-medium text-sm hover:text-primary-dark flex items-center">
+                            Download PDF <span class="material-icons text-sm ml-1">download</span>
+</button>
+</div>
+<div class="overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700">
+<table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+<tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+<tr class="bg-gray-50 dark:bg-gray-700/30">
+<td class="px-6 py-4 text-sm font-medium text-gray-500 dark:text-gray-400 w-1/3">Processor</td>
+<td class="px-6 py-4 text-sm text-gray-900 dark:text-white font-medium">Snapdragon® 8 Gen 2 Mobile Platform</td>
+</tr>
+<tr class="bg-white dark:bg-gray-800">
+<td class="px-6 py-4 text-sm font-medium text-gray-500 dark:text-gray-400">Display</td>
+<td class="px-6 py-4 text-sm text-gray-900 dark:text-white">6.7" QHD+ OLED, 120Hz LTPO</td>
+</tr>
+<tr class="bg-gray-50 dark:bg-gray-700/30">
+<td class="px-6 py-4 text-sm font-medium text-gray-500 dark:text-gray-400">Memory &amp; Storage</td>
+<td class="px-6 py-4 text-sm text-gray-900 dark:text-white">12GB LPDDR5X RAM + 256GB UFS 4.0</td>
+</tr>
+<tr class="bg-white dark:bg-gray-800">
+<td class="px-6 py-4 text-sm font-medium text-gray-500 dark:text-gray-400">Rear Cameras</td>
+<td class="px-6 py-4 text-sm text-gray-900 dark:text-white">
+<div class="space-y-1">
+<div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> 108MP Main Wide Angle</div>
+<div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gray-400"></span> 12MP Ultra-Wide</div>
+<div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gray-400"></span> 48MP Telephoto (5x Optical)</div>
+</div>
+</td>
+</tr>
+<tr class="bg-gray-50 dark:bg-gray-700/30">
+<td class="px-6 py-4 text-sm font-medium text-gray-500 dark:text-gray-400">Battery &amp; Charging</td>
+<td class="px-6 py-4 text-sm text-gray-900 dark:text-white">5000mAh, 65W Wired Charging, 15W Wireless</td>
+</tr>
+<tr class="bg-white dark:bg-gray-800">
+<td class="px-6 py-4 text-sm font-medium text-gray-500 dark:text-gray-400">Water Resistance</td>
+<td class="px-6 py-4 text-sm text-gray-900 dark:text-white">IP68 Rating</td>
+</tr>
+</tbody>
+</table>
+<div class="bg-white dark:bg-gray-800 px-6 py-3 border-t border-gray-200 dark:border-gray-700 text-center">
+<button class="text-sm font-medium text-gray-500 hover:text-primary transition-colors flex items-center justify-center gap-1 w-full">
+                                Show all specifications <span class="material-icons text-sm">expand_more</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Side: Bundle -->
+<div class="lg:col-span-4">
+<div class="sticky top-24">
+<section class="bg-gradient-to-br from-white to-primary/5 dark:from-gray-800 dark:to-gray-900 rounded-2xl p-6 border border-primary/20 shadow-lg">
+<h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Frequently Bought Together</h2>
+<div class="space-y-4">
+<!-- Main Product -->
+<div class="flex items-center gap-3 pb-4 border-b border-dashed border-gray-200 dark:border-gray-700">
+<div class="w-12 h-12 bg-white dark:bg-gray-700 rounded-lg p-1 border border-gray-100 dark:border-gray-600">
+<img alt="Small thumbnail of main smartphone" class="w-full h-full object-contain" data-alt="Small thumbnail of main smartphone" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA60Eb3j3oFVdvxrpZBbEv8z8pP81PfIgH7KAMI7lS3Um7FTMP95TqUK-c9jNSHJCUWUD5wj7GPmLkkF88DGU9XpHVMA2p9ckyiGofmkX_tk6GQx9fNgnkhdkSpxpWKlsY6FxD5jB0iUokoQkEzCworLudAXahdCYZM6W7bG-A7Sm5lCAa-yvpfYoxywK7YwPljTArpvb0kdh5PMjuZ6j4fhVaJspMw3XmbjYuprYSYWaKBmsG4xQTmEM_k0fzYtX9zu6QtrRSn622L"/>
+</div>
+<div class="flex-1">
+<p class="text-sm font-medium text-gray-900 dark:text-white truncate">Lumina X5 Pro</p>
+<p class="text-xs text-gray-500">EGP 19,980.00</p>
+</div>
+<span class="material-icons text-primary">check_circle</span>
+</div>
+<!-- Plus Icon -->
+<div class="flex justify-center -my-2 relative z-10">
+<span class="bg-white dark:bg-gray-800 rounded-full p-1 border border-gray-200 dark:border-gray-700 shadow-sm">
+<span class="material-icons text-gray-400 text-sm">add</span>
+</span>
+</div>
+<!-- Accessory 1 -->
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-white dark:bg-gray-700 rounded-lg p-1 border border-gray-100 dark:border-gray-600">
+<img alt="Clear protective phone case" class="w-full h-full object-contain" data-alt="Clear protective phone case" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5yIDjitIDHIYCXHxyhfg0OI0yx69qdRSYyKDWx9CfZZouZ0heGHp4KwqtmY6cGo167A26VKKuM-Pm9T5hkYxP6epE30APGhiuA6XesN6h4p-_-JmtpTLe2ahzuutjWIq30umPbxFCPnImDIi0Vq5g8MD_7sd2UcNrRecmz2rtOBP01Y-boZyptUqqm5vzBqWxMD0hRbeAahR7aHCb50mmKu4eebFF-ilVVtbR6iupmWNQ37kn5yc7difAGbujuG5kZeYgXYID90r1"/>
+</div>
+<div class="flex-1">
+<a class="text-sm font-medium text-gray-900 dark:text-white hover:text-primary truncate block" href="#">Crystal Clear Case</a>
+<p class="text-xs text-secondary-accent font-medium">EGP 499.80 <span class="text-gray-400 line-through font-normal ml-1">EGP 700.00</span></p>
+</div>
+<input checked="" class="rounded text-primary focus:ring-primary border-gray-300" type="checkbox"/>
+</div>
+<!-- Accessory 2 -->
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-white dark:bg-gray-700 rounded-lg p-1 border border-gray-100 dark:border-gray-600">
+<img alt="Wireless charging pad" class="w-full h-full object-contain" data-alt="Wireless charging pad" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnn6JLHSS2M77OMk3ejydJEFQPAXGu5hF7p_EVph9bJtiMvjRwYGgfvh9KyExS79cDcwSZ807KX2oHcfk_P7eIcvHwmFAitwWcVUeOXei3mloEhlCDTJL4-ZMV8yy8Tovavyo-wZ5NJdl-bJGgABYIxQQK6yKCX18-O5c4OGLlzDQ0E7eyq9_EYh9Lxkn2c3OjPZvJjNdIVoEoMK7lNwAKJlBte7WqoCPSjkYMdM4edwr8YRCtsAYuz_cwtYbJkX6D7QJcOsDdqtJN"/>
+</div>
+<div class="flex-1">
+<a class="text-sm font-medium text-gray-900 dark:text-white hover:text-primary truncate block" href="#">Fast Wireless Charger</a>
+<p class="text-xs text-gray-500 font-medium">EGP 999.80</p>
+</div>
+<input class="rounded text-primary focus:ring-primary border-gray-300" type="checkbox"/>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-gray-200 dark:border-gray-700">
+<div class="flex justify-between items-end mb-4">
+<p class="text-sm text-gray-500">Total Price:</p>
+<div class="text-right">
+<p class="text-2xl font-bold text-gray-900 dark:text-white">EGP 20,479.80</p>
+<p class="text-xs text-green-600 dark:text-green-400">You save EGP 200.20</p>
+</div>
+</div>
+<button class="w-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-bold py-3 rounded-xl hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors shadow-lg">
+                                Add Bundle to Cart
+                            </button>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Simple -->
+<footer class="bg-white dark:bg-background-dark border-t border-gray-200 dark:border-gray-800 mt-20">
+<div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col md:flex-row justify-between items-center">
+<div class="flex items-center gap-2 mb-4 md:mb-0">
+<span class="material-icons text-primary text-2xl">shopping_bag</span>
+<span class="font-bold text-lg text-gray-900 dark:text-white">Cairo Cart</span>
+</div>
+<p class="text-gray-400 text-sm">© 2023 Cairo Cart. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<!-- Sticky Mobile CTA (Visible on scroll, usually handled by JS, simulated here by just being fixed at bottom for mobile) -->
+<div class="fixed bottom-0 left-0 right-0 bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 p-4 md:hidden z-50 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]">
+<div class="flex gap-3">
+<div class="flex-1">
+<p class="text-xs text-gray-500">Total</p>
+<p class="font-bold text-gray-900 dark:text-white">EGP 21,980.00</p>
+</div>
+<button class="flex-2 bg-primary text-background-dark font-bold py-2 px-8 rounded-lg shadow-md w-2/3">
+                Add to Cart
+            </button>
+</div>
+</div>
+<script>
+    (function () {
+        const products = [
+            // --- Electronics (1-8) ---
+            { id: 1, name: "Wireless Noise-Cancelling Headphones", brand: "Sony", category: "electronics", price: 5999.80, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80", rating: 4.8, reviews: 128 },
+            { id: 2, name: "4K Action Camera Waterproof", brand: "GoPro", category: "electronics", price: 2990.00, image: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500&q=80", rating: 4.5, reviews: 85 },
+            { id: 3, name: "Bluetooth Portable Speaker", brand: "JBL", category: "electronics", price: 1199.80, image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500&q=80", rating: 4.2, reviews: 340 },
+            { id: 4, name: "Professional DSLR Camera Body", brand: "Canon", category: "electronics", price: 25980.00, image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500&q=80", rating: 4.9, reviews: 56 },
+            { id: 5, name: "Gaming Console 500GB", brand: "Sony", category: "electronics", price: 9980.00, image: "https://images.unsplash.com/photo-1481434051968-3796e772ea81?w=500&q=80", rating: 4.8, reviews: 890 },
+            { id: 6, name: "65-inch 4K Smart TV", brand: "Samsung", category: "electronics", price: 15980.00, image: "https://images.unsplash.com/photo-1593784991095-a20506948430?w=500&q=80", rating: 4.6, reviews: 210 },
+            { id: 7, name: "VR Headset", brand: "Oculus", category: "electronics", price: 5980.00, image: "https://images.unsplash.com/photo-1622979135228-5b1ed3172c91?w=500&q=80", rating: 4.7, reviews: 150 },
+            { id: 8, name: "Drone with 4K Camera", brand: "DJI", category: "electronics", price: 17980.00, image: "https://images.unsplash.com/photo-1507582020474-9a35b7d455d3?w=500&q=80", rating: 4.8, reviews: 95 },
+
+            // --- Computers (9-16) ---
+            { id: 9, name: "Ultra-Slim Laptop 13-inch", brand: "Dell", category: "computers", price: 19980.00, image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&q=80", rating: 4.7, reviews: 210 },
+            { id: 10, name: "27-inch 4K Monitor", brand: "LG", category: "computers", price: 6999.80, image: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=500&q=80", rating: 4.6, reviews: 112 },
+            { id: 11, name: "Mechanical Gaming Keyboard", brand: "Razer", category: "computers", price: 1799.80, image: "https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?w=500&q=80", rating: 4.8, reviews: 455 },
+            { id: 12, name: "Wireless Ergonomic Mouse", brand: "Logitech", category: "computers", price: 900.00, image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=500&q=80", rating: 4.3, reviews: 89 },
+            { id: 13, name: "Pro Tablet 11-inch", brand: "Apple", category: "computers", price: 15980.00, image: "https://images.unsplash.com/photo-1585790050230-5dd28404ccb9?w=500&q=80", rating: 4.9, reviews: 320 },
+            { id: 14, name: "External SSD 1TB", brand: "Samsung", category: "computers", price: 2580.00, image: "https://images.unsplash.com/photo-1628151016008-5491f6874e0f?w=500&q=80", rating: 4.8, reviews: 156 },
+            { id: 15, name: "Graphics Card RTX 4080", brand: "NVIDIA", category: "computers", price: 23980.00, image: "https://images.unsplash.com/photo-1591488320449-011701bb6704?w=500&q=80", rating: 4.9, reviews: 80 },
+            { id: 16, name: "High-Performance Router", brand: "Asus", category: "computers", price: 3980.00, image: "https://images.unsplash.com/photo-1544197150-b99a580bb7f8?w=500&q=80", rating: 4.5, reviews: 230 },
+
+
+            // --- Fashion (24-32) ---
+            { id: 24, name: "Classic Leather Watch", brand: "Fossil", category: "fashion", price: 3980.00, image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500&q=80", rating: 4.7, reviews: 67 },
+            { id: 25, name: "Designer Sunglasses", brand: "Ray-Ban", category: "fashion", price: 3000.00, image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500&q=80", rating: 4.4, reviews: 45 },
+            { id: 26, name: "Running Sneakers", brand: "Nike", category: "fashion", price: 2400.00, image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80", rating: 4.8, reviews: 450 },
+            { id: 27, name: "Leather Backpack", brand: "Herschel", category: "fashion", price: 1700.00, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&q=80", rating: 4.5, reviews: 78 },
+            { id: 28, name: "Denim Jacket", brand: "Levi's", category: "fashion", price: 1790.00, image: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=500&q=80", rating: 4.6, reviews: 120 },
+            { id: 29, name: "Cotton Hoodie", brand: "Champion", category: "fashion", price: 1100.00, image: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=500&q=80", rating: 4.4, reviews: 200 },
+            { id: 30, name: "Summer Dress", brand: "Zara", category: "fashion", price: 998.00, image: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500&q=80", rating: 4.3, reviews: 85 },
+            { id: 31, name: "Men's Formal Suit", brand: "Hugo Boss", category: "fashion", price: 9980.00, image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=500&q=80", rating: 4.8, reviews: 30 },
+            { id: 32, name: "Canvas Tote Bag", brand: "Madewell", category: "fashion", price: 700.00, image: "https://images.unsplash.com/photo-1597484661643-2f6f332063f3?w=500&q=80", rating: 4.2, reviews: 55 },
+
+            // --- Home & Living (33-41) ---
+            { id: 33, name: "Modern Table Lamp", brand: "Article", category: "home-living", price: 900.00, image: "https://images.unsplash.com/photo-1507473888900-52e1adad54cd?w=500&q=80", rating: 4.6, reviews: 88 },
+            { id: 34, name: "Ceramic Vase Set", brand: "West Elm", category: "home-living", price: 680.00, image: "https://images.unsplash.com/photo-1612196808214-b7e239e5f6b7?w=500&q=80", rating: 4.8, reviews: 42 },
+            { id: 35, name: "Soft Throw Blanket", brand: "Pottery Barn", category: "home-living", price: 599.80, image: "https://images.unsplash.com/photo-1580301762395-9c64265e9c5d?w=500&q=80", rating: 4.9, reviews: 150 },
+            { id: 36, name: "Velvet Accent Chair", brand: "Wayfair", category: "home-living", price: 3780.00, image: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=500&q=80", rating: 4.5, reviews: 65 },
+            { id: 37, name: "Wooden Coffee Table", brand: "IKEA", category: "home-living", price: 2580.00, image: "https://images.unsplash.com/photo-1532372320572-cda25653a26d?w=500&q=80", rating: 4.4, reviews: 200 },
+            { id: 38, name: "Potted Indoor Plant", brand: "The Sill", category: "home-living", price: 500.00, image: "https://images.unsplash.com/photo-1520412099551-62b6bafeb5bb?w=500&q=80", rating: 4.7, reviews: 300 },
+            { id: 39, name: "Luxury Bed Sheets", brand: "Brooklinen", category: "home-living", price: 2980.00, image: "https://images.unsplash.com/photo-1522771753035-7a5887592a84?w=500&q=80", rating: 4.8, reviews: 500 },
+            { id: 40, name: "Aromatherapy Diffuser", brand: "Muji", category: "home-living", price: 790.00, image: "https://images.unsplash.com/photo-1602928321679-560bb453f190?w=500&q=80", rating: 4.6, reviews: 120 },
+            { id: 41, name: "Wall Art Abstract", brand: "Society6", category: "home-living", price: 1500.00, image: "https://images.unsplash.com/photo-1582201943021-e8e6444cf12d?w=500&q=80", rating: 4.5, reviews: 40 },
+
+            // --- Beauty (42-45) ---
+            { id: 42, name: "Luxury Face Cream", brand: "La Mer", category: "beauty", price: 7000.00, image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500&q=80", rating: 4.9, reviews: 200 },
+            { id: 43, name: "Matte Lipstick Set", brand: "MAC", category: "beauty", price: 900.00, image: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=500&q=80", rating: 4.7, reviews: 340 },
+            { id: 44, name: "Organic Shampoo", brand: "Aesop", category: "beauty", price: 700.00, image: "https://images.unsplash.com/photo-1626015565561-bf96b7973c71?w=500&q=80", rating: 4.5, reviews: 110 },
+            { id: 45, name: "Perfume Eau de Parfum", brand: "Chanel", category: "beauty", price: 2700.00, image: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=500&q=80", rating: 4.8, reviews: 560 },
+
+            // --- Sports & Outdoors (46-50) ---
+            { id: 46, name: "Yoga Mat Non-Slip", brand: "Lululemon", category: "sports", price: 1360.00, image: "https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=500&q=80", rating: 4.9, reviews: 800 },
+            { id: 47, name: "Dumbbell Set 20lbs", brand: "Bowflex", category: "sports", price: 1199.80, image: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500&q=80", rating: 4.6, reviews: 200 },
+            { id: 48, name: "Hiking Backpack 40L", brand: "Osprey", category: "sports", price: 2800.00, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&q=80", rating: 4.8, reviews: 150 },
+            { id: 49, name: "Running Water Bottle", brand: "Hydro Flask", category: "sports", price: 700.00, image: "https://images.unsplash.com/photo-1602143407151-011141959809?w=500&q=80", rating: 4.7, reviews: 1200 },
+            { id: 50, name: "Tennis Racket Pro", brand: "Wilson", category: "sports", price: 3780.00, image: "https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?w=500&q=80", rating: 4.8, reviews: 90 },
+        ];
+
+        const params = new URLSearchParams(window.location.search);
+        if (!params.toString()) {
+            return;
+        }
+
+        const categorySpecs = {
+            'electronics': {
+                subcategory: 'Smartphones',
+                processor: 'Snapdragon® 8 Gen 2 Mobile Platform',
+                display: '6.7" QHD+ OLED, 120Hz LTPO',
+                memory: '12GB LPDDR5X RAM + 256GB UFS 4.0',
+                camera: ['108MP Main Wide Angle', '12MP Ultra-Wide', '48MP Telephoto (5x Optical)'],
+                battery: '5000mAh, 65W Wired Charging, 15W Wireless',
+                water: 'IP68 Rating'
+            },
+            'computers': {
+                subcategory: 'Computers',
+                processor: 'Intel® Core™ i7 / AMD Ryzen™ 7 (model dependent)',
+                display: 'High-resolution anti-glare display',
+                memory: '16GB RAM + 512GB SSD',
+                camera: ['1080p Webcam', 'Dual array microphones', 'AI noise reduction'],
+                battery: 'Long battery life with fast charging',
+                water: 'Not water resistant'
+            },
+
+            'home-living': {
+                subcategory: 'Home & Living',
+                processor: 'N/A',
+                display: 'Premium materials and ergonomic design',
+                memory: 'N/A',
+                camera: ['Crafted for daily comfort', 'Durable build quality', 'Easy to maintain'],
+                battery: 'N/A',
+                water: 'Care instructions vary by material'
+            },
+            'fashion': {
+                subcategory: 'Fashion',
+                processor: 'N/A',
+                display: 'Premium fabric and fit',
+                memory: 'N/A',
+                camera: ['Trend-focused design', 'Comfort fit', 'Durable stitching'],
+                battery: 'N/A',
+                water: 'Care label instructions'
+            },
+            'beauty': {
+                subcategory: 'Beauty',
+                processor: 'N/A',
+                display: 'Dermatologically tested formula',
+                memory: 'N/A',
+                camera: ['Skin-friendly ingredients', 'Daily-use safe', 'Visible results over time'],
+                battery: 'N/A',
+                water: 'Store in cool, dry place'
+            },
+            'sports': {
+                subcategory: 'Sports',
+                processor: 'N/A',
+                display: 'Performance-oriented construction',
+                memory: 'N/A',
+                camera: ['Training-focused build', 'Durable materials', 'Comfort for long sessions'],
+                battery: 'N/A',
+                water: 'Sweat/water resistance by model'
+            }
+        };
+
+        const productProfiles = {
+            'apple watch series 9 gps 41mm midnight aluminum case': {
+                subcategory: 'Wearables',
+                colors: [
+                    { name: 'Midnight Black', hex: '#111827', image: 'https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=800&q=80' },
+                    { name: 'Silver', hex: '#d1d5db', image: 'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=800&q=80' },
+                    { name: 'Ocean Blue', hex: '#2563eb', image: 'https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=800&q=80' },
+                    { name: 'Rose', hex: '#be185d', image: 'https://images.unsplash.com/photo-1517430816045-df4b7de11d1d?w=800&q=80' }
+                ],
+                related: [
+                    { name: 'Sport Band Strap', price: 599.80, oldPrice: 799.80, image: 'https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=300&q=80', category: 'electronics' },
+                    { name: 'Magnetic Watch Charger', price: 699.80, image: 'https://images.unsplash.com/photo-1600180758890-6b94519a8ba6?w=300&q=80', category: 'electronics' }
+                ]
+            },
+            'apple airpods pro (2nd generation) with magsafe case': {
+                subcategory: 'Audio',
+                colors: [
+                    { name: 'Gloss White', hex: '#f8fafc', image: 'https://images.unsplash.com/photo-1603351154351-5cf23309275b?w=800&q=80' },
+                    { name: 'Space Gray', hex: '#374151', image: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?w=800&q=80' },
+                    { name: 'Navy', hex: '#1e3a8a', image: 'https://images.unsplash.com/photo-1545127398-14699f92334b?w=800&q=80' },
+                    { name: 'Lavender', hex: '#7c3aed', image: 'https://images.unsplash.com/photo-1610438235354-a6ae5528385c?w=800&q=80' }
+                ],
+                related: [
+                    { name: 'Silicone Protective Case', price: 299.80, oldPrice: 399.80, image: 'https://images.unsplash.com/photo-1601972602288-3be527b4f18a?w=300&q=80', category: 'electronics' },
+                    { name: 'Wireless Charging Pad', price: 499.80, image: 'https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=300&q=80', category: 'electronics' }
+                ]
+            },
+            'garmin venu 2 plus gps smartwatch slate': {
+                subcategory: 'Wearables',
+                colors: [
+                    { name: 'Slate', hex: '#334155', image: 'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=800&q=80' },
+                    { name: 'White', hex: '#f3f4f6', image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&q=80' },
+                    { name: 'Blue', hex: '#2563eb', image: 'https://images.unsplash.com/photo-1510017803434-a899398421b3?w=800&q=80' },
+                    { name: 'Purple', hex: '#7c3aed', image: 'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=800&q=80' }
+                ],
+                related: [
+                    { name: 'Premium Silicone Strap', price: 459.80, image: 'https://images.unsplash.com/photo-1617043786394-f977fa12eddf?w=300&q=80', category: 'electronics' },
+                    { name: 'Watch Screen Protector', price: 259.80, image: 'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=300&q=80', category: 'electronics' }
+                ]
+            },
+            'sony headphones': {
+                subcategory: 'Audio',
+                colors: [
+                    { name: 'Matte Black', hex: '#111827', image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80' },
+                    { name: 'Silver', hex: '#d1d5db', image: 'https://images.unsplash.com/photo-1484704849700-f032a568e944?w=800&q=80' },
+                    { name: 'Blue', hex: '#1d4ed8', image: 'https://images.unsplash.com/photo-1558089687-f282ffcbc0d4?w=800&q=80' },
+                    { name: 'Rose Gold', hex: '#b45309', image: 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=800&q=80' }
+                ],
+                related: [
+                    { name: 'Hard Shell Carry Case', price: 399.80, image: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=300&q=80', category: 'electronics' },
+                    { name: 'Bluetooth Audio Adapter', price: 359.80, image: 'https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?w=300&q=80', category: 'electronics' }
+                ]
+            },
+
+        };
+
+        const toTitle = (value) => (value || '').replace(/-/g, ' ').replace(/\b\w/g, (character) => character.toUpperCase());
+        const name = params.get('name') || 'Lumina X5 Pro';
+        const brand = params.get('brand') || 'Cairo Cart';
+        const category = params.get('category') || 'electronics';
+        const image = params.get('image');
+        const rating = params.get('rating') || '1.92';
+        const reviews = params.get('reviews') || '496.00';
+        const profileKey = name.trim().toLowerCase();
+        const profile = productProfiles[profileKey] || null;
+
+        const price = parseFloat(params.get('price') || '19980.00');
+        const oldPrice = parseFloat(params.get('oldPrice') || (price * 1.2).toFixed(2));
+        const discount = parseFloat(params.get('discount') || Math.max(0, Math.round((1 - (price / oldPrice)) * 100)));
+        const installment = (price / 24).toFixed(2);
+        const specs = {
+            ...(categorySpecs[category] || categorySpecs.electronics),
+            ...(profile && profile.specs ? profile.specs : {}),
+            subcategory: profile?.subcategory || (categorySpecs[category] || categorySpecs.electronics).subcategory
+        };
+
+        document.title = `Cairo Cart - ${name}`;
+
+        const heading = document.querySelector('h1.text-3xl');
+        if (heading) heading.textContent = name;
+
+        const breadcrumb = document.querySelectorAll('nav[aria-label="Breadcrumb"] li');
+        if (breadcrumb.length >= 5) {
+            // Home is [0], chevron [1], Shop is [2], chevron [3], Name is [4]
+            // We just need to update the last one (the product name)
+             breadcrumb[4].textContent = name;
+        }
+
+        const priceBlock = document.querySelector('div.flex.items-baseline.gap-3');
+        if (priceBlock) {
+            const priceEls = priceBlock.querySelectorAll('p, span');
+            const hasDiscount = Number(discount) > 0;
+            if (priceEls[0]) priceEls[0].textContent = `EGP ${price.toFixed(2)}`;
+            if (priceEls[1]) {
+                priceEls[1].textContent = `EGP ${oldPrice.toFixed(2)}`;
+                priceEls[1].classList.toggle('hidden', !hasDiscount);
+            }
+            if (priceEls[2]) {
+                priceEls[2].textContent = `-${Math.round(discount)}%`;
+                priceEls[2].classList.toggle('hidden', !hasDiscount);
+            }
+        }
+
+        const installmentEl = document.querySelector('div.mt-3.flex.items-center.gap-2 span.text-primary-dark');
+        if (installmentEl) installmentEl.textContent = `EGP ${installment}/mo`;
+
+        const ratingText = document.querySelector('span.ml-2.text-sm.text-gray-500');
+        if (ratingText) ratingText.textContent = `${rating} (${Number(reviews).toLocaleString()} Reviews)`;
+
+        const stockText = document.querySelector('p.mt-3.text-center.text-sm.text-gray-500');
+        if (stockText) stockText.lastChild.textContent = ` In stock and ready to ship · ${brand}`;
+
+        const mainImage = document.querySelector('div.flex-1.relative.group img');
+        const thumbnailImages = Array.from(document.querySelectorAll('div.flex.lg\\:flex-col img'));
+
+        if (mainImage && image) {
+            mainImage.src = image;
+            mainImage.alt = name;
+        }
+
+        if (thumbnailImages.length > 0 && image) {
+            thumbnailImages[0].src = image;
+            thumbnailImages[0].alt = `${name} primary view`;
+        }
+
+        const selectedColorLabel = document.getElementById('pd-selected-color');
+        const colorOptions = document.querySelectorAll('.pd-color-option');
+        const imagePool = thumbnailImages.map((thumbnail) => thumbnail.src).filter(Boolean);
+
+        const defaultColorVariants = [
+            { name: 'Midnight Black', hex: '#111827', image: imagePool[0] || image },
+            { name: 'Arctic White', hex: '#e5e7eb', image: imagePool[1] || imagePool[0] || image },
+            { name: 'Nebula Blue', hex: '#1d4ed8', image: imagePool[2] || imagePool[0] || image },
+            { name: 'Cosmic Purple', hex: '#7c3aed', image: imagePool[3] || imagePool[0] || image }
+        ];
+
+        const colorVariants = (profile?.colors && profile.colors.length > 0) ? profile.colors : defaultColorVariants;
+
+        colorOptions.forEach((button, index) => {
+            const variant = colorVariants[index];
+            if (!variant) {
+                button.classList.add('hidden');
+                return;
+            }
+            button.classList.remove('hidden');
+            button.dataset.image = variant.image || (imagePool[index % imagePool.length] || image);
+            button.dataset.color = variant.name;
+            button.setAttribute('aria-label', variant.name);
+            button.style.backgroundColor = variant.hex || '#94a3b8';
+            if ((variant.hex || '').toLowerCase() === '#ffffff' || (variant.hex || '').toLowerCase() === '#f8fafc' || (variant.hex || '').toLowerCase() === '#e5e7eb') {
+                button.classList.add('border', 'border-gray-300');
+            }
+        });
+
+        const setActiveColor = (button) => {
+            colorOptions.forEach((option) => {
+                option.classList.remove('ring-2', 'ring-primary', 'ring-offset-2');
+                option.setAttribute('aria-pressed', 'false');
+            });
+            button.classList.add('ring-2', 'ring-primary', 'ring-offset-2');
+            button.setAttribute('aria-pressed', 'true');
+            if (selectedColorLabel) {
+                selectedColorLabel.textContent = button.dataset.color || button.getAttribute('aria-label') || 'Selected';
+            }
+
+            if (mainImage && button.dataset.image) {
+                mainImage.src = button.dataset.image;
+            }
+        };
+
+        if (colorOptions.length > 0) {
+            colorOptions.forEach((button) => {
+                button.addEventListener('click', () => setActiveColor(button));
+            });
+            setActiveColor(colorOptions[0]);
+        }
+
+        const boxName = document.querySelector('section .grid.grid-cols-2.md\\:grid-cols-4 .text-center.group p.text-sm.font-medium');
+        if (boxName) boxName.textContent = name;
+
+        const bundleName = document.querySelector('section.bg-gradient-to-br .space-y-4 .flex-1 p.text-sm.font-medium');
+        const bundlePrice = document.querySelector('section.bg-gradient-to-br .space-y-4 .flex-1 p.text-xs.text-gray-500');
+        if (bundleName) bundleName.textContent = name;
+        if (bundlePrice) bundlePrice.textContent = `EGP ${price.toFixed(2)}`;
+
+        const relatedDefaults = [
+            { name: 'Premium Accessory Bundle', price: Number((price * 0.08).toFixed(2)), oldPrice: Number((price * 0.11).toFixed(2)), image: 'https://images.unsplash.com/photo-1581235720704-06d3acfcb36f?w=300&q=80', category },
+            { name: 'Protection Plan + Care', price: Number((price * 0.05).toFixed(2)), image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=300&q=80', category }
+        ];
+
+        let relatedItems = [];
+        if (profile?.related?.length) {
+            relatedItems = profile.related;
+        } else {
+            // Find items in same category, exclude current
+            relatedItems = products
+                .filter(p => p.category === category && p.name !== name)
+                .slice(0, 2); 
+            
+            // If still not enough, fall back to defaults
+            if (relatedItems.length < 2) {
+                 relatedItems = [...relatedItems, ...relatedDefaults].slice(0, 2);
+            }
+        }
+
+        // Update Description
+        const descriptionContainer = document.getElementById('product-description-content');
+        if (descriptionContainer) {
+             const nameSpan = descriptionContainer.querySelector('span[data-text="name"]');
+             if (nameSpan) nameSpan.textContent = name;
+             
+             // Dynamic description text based on category if not specific
+             const categoryDescText = {
+                'electronics': `
+                    <p class="mb-4">Introducing the <span class="font-bold text-gray-900 dark:text-white">${name}</span> from <span class="font-medium">${brand}</span>. Engineered for excellence, this device represents the pinnacle of electronics technology. Whether you're upgrading your setup or looking for the perfect gift, the ${name} delivers outstanding performance and reliability.</p>
+                    <p class="mb-4">Features include high-speed processing, energy efficiency, and a sleek, modern design that fits perfectly into any environment. It's built to handle your daily tasks with ease and precision.</p>
+                `,
+                'computers': `
+                    <p class="mb-4">Power through your workflow with the <span class="font-bold text-gray-900 dark:text-white">${name}</span> by <span class="font-medium">${brand}</span>. Designed for professionals and enthusiasts alike, this computer combines raw power with sophisticated design.</p>
+                    <p class="mb-4">Experience lightning-fast speeds, multitasking capabilities, and a crystal-clear display. The ${name} is your ultimate productivity partner, ready to tackle everything from complex creative projects to daily computing needs.</p>
+                `,
+
+                'fashion': `
+                    <p class="mb-4">Elevate your style with the <span class="font-bold text-gray-900 dark:text-white">${name}</span> from <span class="font-medium">${brand}</span>. Crafted with attention to detail and premium materials, this piece is a testament to timeless fashion.</p>
+                    <p class="mb-4">Perfect for any occasion, the ${name} offers both comfort and sophistication. Make a statement and express your unique personality with this essential addition to your wardrobe.</p>
+                `,
+                'home-living': `
+                    <p class="mb-4">Add a touch of elegance to your home with the <span class="font-bold text-gray-900 dark:text-white">${name}</span> by <span class="font-medium">${brand}</span>. This item blends functional utility with aesthetic appeal to enhance your daily living experience.</p>
+                    <p class="mb-4">Made from durable, high-quality materials, the ${name} is designed to last. It’s the perfect combination of form and function, ready to become a cherished part of your home decor.</p>
+                `,
+                'beauty': `
+                    <p class="mb-4">Discover your best self with the <span class="font-bold text-gray-900 dark:text-white">${name}</span> from <span class="font-medium">${brand}</span>. Formulated for quality and effectiveness, this beauty essential helps you feel confident and radiant.</p>
+                    <p class="mb-4">Gentle yet effective, the ${name} is suitable for daily use. Pamper yourself with a product that prioritizes your well-being and enhances your natural beauty.</p>
+                `,
+                'sports': `
+                    <p class="mb-4">Achieve your personal best with the <span class="font-bold text-gray-900 dark:text-white">${name}</span> by <span class="font-medium">${brand}</span>. Rugged, durable, and performance-focused, it's your perfect companion for every adventure.</p>
+                    <p class="mb-4">Whether you're training, competing, or exploring the outdoors, the ${name} is built to keep up with your active lifestyle. Push your limits with gear you can trust.</p>
+                `
+             };
+
+             const descParagraph = descriptionContainer;
+             if (descParagraph && categoryDescText[category]) {
+                descParagraph.innerHTML = categoryDescText[category] + `
+                <div class="mt-6 p-4 bg-gray-50 dark:bg-gray-700/30 rounded-lg border border-gray-100 dark:border-gray-700">
+                    <h3 class="text-sm font-bold uppercase tracking-wide text-gray-900 dark:text-white mb-2">Key Highlights</h3>
+                    <ul class="list-disc pl-5 space-y-1 text-sm">
+                        <li><strong>Brand:</strong> ${brand}</li>
+                        <li><strong>Category:</strong> ${toTitle(category)}</li>
+                        <li><strong>Rating:</strong> ${rating} Stars based on ${reviews} reviews</li>
+                        <li><strong>Authenticity:</strong> 100% Guaranteed</li>
+                    </ul>
+                </div>`;
+             }
+        }
+
+        const relatedRows = document.querySelectorAll('section.bg-gradient-to-br .space-y-4 > div.flex.items-center.gap-3');
+        if (relatedRows.length >= 3) {
+            const updateRelatedRow = (row, item) => {
+                const imageEl = row.querySelector('img');
+                const linkEl = row.querySelector('a');
+                const priceEl = row.querySelector('p.text-xs');
+                if (imageEl && item.image) imageEl.src = item.image;
+                if (linkEl) {
+                    linkEl.textContent = item.name;
+                    const relParams = new URLSearchParams({
+                        name: item.name,
+                        category: item.category || category,
+                        price: Number(item.price || 0).toFixed(2),
+                        oldPrice: item.oldPrice ? Number(item.oldPrice).toFixed(2) : '',
+                        image: item.image || ''
+                    });
+                    linkEl.href = `productdetails.html?${relParams.toString()}`;
+                }
+                if (priceEl) {
+                    priceEl.innerHTML = `EGP ${Number(item.price || 0).toFixed(2)}${item.oldPrice ? ` <span class="text-gray-400 line-through font-normal ml-1">EGP ${Number(item.oldPrice).toFixed(2)}</span>` : ''}`;
+                }
+            };
+
+            updateRelatedRow(relatedRows[1], relatedItems[0]);
+            updateRelatedRow(relatedRows[2], relatedItems[1] || relatedItems[0]);
+
+            const totalValueEl = document.querySelector('section.bg-gradient-to-br .text-2xl.font-bold');
+            const savingsEl = document.querySelector('section.bg-gradient-to-br .text-xs.text-green-600');
+            if (totalValueEl) {
+                const total = Number(price) + Number(relatedItems[0]?.price || 0) + Number((relatedItems[1] || relatedItems[0])?.price || 0);
+                totalValueEl.textContent = `EGP ${total.toFixed(2)}`;
+                if (savingsEl) {
+                    const oldTotal = Number(oldPrice || price) + Number(relatedItems[0]?.oldPrice || relatedItems[0]?.price || 0) + Number((relatedItems[1] || relatedItems[0])?.oldPrice || (relatedItems[1] || relatedItems[0])?.price || 0);
+                    const save = Math.max(0, oldTotal - total);
+                    savingsEl.textContent = `You save EGP ${save.toFixed(2)}`;
+                }
+            }
+        }
+
+        const specRows = document.querySelectorAll('table tbody tr');
+        if (specRows.length >= 6) {
+            specRows[0].querySelectorAll('td')[1].textContent = specs.processor;
+            specRows[1].querySelectorAll('td')[1].textContent = specs.display;
+            specRows[2].querySelectorAll('td')[1].textContent = specs.memory;
+
+            const cameraCell = specRows[3].querySelectorAll('td')[1];
+            if (cameraCell) {
+                cameraCell.innerHTML = `<div class="space-y-1">${specs.camera.map((line, index) => `<div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full ${index === 0 ? 'bg-primary' : 'bg-gray-400'}"></span> ${line}</div>`).join('')}</div>`;
+            }
+
+            specRows[4].querySelectorAll('td')[1].textContent = specs.battery;
+            specRows[5].querySelectorAll('td')[1].textContent = specs.water;
+        }
+
+        // Add Wishlist Functionality
+        const actionButtonContainer = document.querySelector('.absolute.top-4.right-4.flex.flex-col.gap-2');
+        if (actionButtonContainer) {
+            const wishlistButton = actionButtonContainer.querySelector('button'); // First button is heart
+            if (wishlistButton) {
+                // Check if already in wishlist on load
+                let wishlistToCheck = JSON.parse(localStorage.getItem('wishlist')) || [];
+                const icon = wishlistButton.querySelector('span');
+                
+                if (wishlistToCheck.some(item => item.name === name)) {
+                    icon.textContent = 'favorite';
+                    icon.classList.add('text-red-500');
+                }
+
+                wishlistButton.addEventListener('click', () => {
+                    let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+                    const exists = wishlist.some(item => item.name === name);
+                    
+                    if (exists) {
+                        // Remove if exists (toggle behavior)
+                        wishlist = wishlist.filter(item => item.name !== name);
+                        icon.textContent = 'favorite_border';
+                        icon.classList.remove('text-red-500');
+                        alert(`${name} removed from your wishlist!`);
+                    } else {
+                        // Add if not exists
+                        wishlist.push({ 
+                            name: name, 
+                            price: price, 
+                            image: image, 
+                            category: category 
+                        });
+                        icon.textContent = 'favorite';
+                        icon.classList.add('text-red-500');
+                        alert(`${name} added to your wishlist!`);
+                    }
+                    localStorage.setItem('wishlist', JSON.stringify(wishlist));
+                    
+                    // Update header badge if exists
+                    const headerBadge = document.querySelector('a[href="wishlist.html"] span.absolute');
+                    if(headerBadge) headerBadge.textContent = wishlist.length;
+                });
+            }
+        }
+
+        // Add Cart Functionality
+        async function addToCartHandler(qty = 1) {
+             if (!window.CartClient) {
+                return;
+             }
+
+             await window.CartClient.addProductToCart(
+                {
+                    id: Date.now() + Math.random().toString(36).substr(2, 9),
+                    name: name,
+                    price: price,
+                    image: image,
+                    category: category,
+                    brand: brand
+                },
+                qty
+             );
+        }
+
+        const buttons = document.querySelectorAll('button');
+        buttons.forEach(btn => {
+            if (btn.textContent.trim().includes('Add to Cart') && !btn.textContent.includes('Bundle')) {
+                // Remove any existing listeners if we can (we can't easily without AbortController or recreating element, but cloning is safer)
+                const newBtn = btn.cloneNode(true);
+                btn.parentNode.replaceChild(newBtn, btn);
+                newBtn.addEventListener('click', () => addToCartHandler());
+            }
+        });
+    })();
+</script>
+<script>
+    function updateWishlistBadge() {
+        const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+        const badge = document.querySelector('a[href="wishlist.html"] span.absolute');
+        if (badge) badge.textContent = wishlist.length;
+    }
+    window.addEventListener('load', updateWishlistBadge);
+</script>
+<script>
+    (function () {
+        const detailEndpoint =
+            (window.AUTH_CONFIG && window.AUTH_CONFIG.catalogProductDetailEndpoint) ||
+            "http://localhost:5001/api/catalog/product-detail";
+
+        function updateAuthAvatar() {
+            const authLink = document.getElementById("product-auth-link");
+            const authIcon = document.getElementById("product-auth-icon");
+            if (!authLink || !authIcon) {
+                return;
+            }
+
+            try {
+                const raw = localStorage.getItem("authUser") || sessionStorage.getItem("authUser");
+                const authUser = raw ? JSON.parse(raw) : null;
+                if (authUser && authUser.fullName) {
+                    const initials = authUser.fullName
+                        .split(/\s+/)
+                        .filter(Boolean)
+                        .slice(0, 2)
+                        .map((part) => part[0].toUpperCase())
+                        .join("");
+                    authLink.href = "profile.html";
+                    authLink.title = authUser.fullName;
+                    authIcon.classList.remove("material-icons", "text-base");
+                    authIcon.classList.add("text-sm", "font-bold");
+                    authIcon.textContent = initials || "U";
+                    return;
+                }
+            } catch (error) {
+                // Keep guest account icon.
+            }
+
+            authLink.href = "login.html";
+            authLink.title = "Account";
+            authIcon.classList.add("material-icons", "text-base");
+            authIcon.classList.remove("text-sm", "font-bold");
+            authIcon.textContent = "person_outline";
+        }
+
+        function updateProductBadges(product) {
+            const badgeRow = document.getElementById("product-badge-row");
+            const bestSellerBadge = document.getElementById("product-best-seller-badge");
+            const lowStockBadge = document.getElementById("product-low-stock-badge");
+            if (!badgeRow || !bestSellerBadge || !lowStockBadge) {
+                return;
+            }
+
+            const rating = Number(product.rating || 0);
+            const reviews = Number(product.reviews || 0);
+            const stockQuantity = Number(product.stockQuantity || 0);
+            const showBestSeller = reviews >= 500 && rating >= 4.5;
+            const showLowStock = stockQuantity > 0 && stockQuantity <= 5;
+
+            bestSellerBadge.classList.toggle("hidden", !showBestSeller);
+            lowStockBadge.classList.toggle("hidden", !showLowStock);
+            badgeRow.classList.toggle("hidden", !(showBestSeller || showLowStock));
+            badgeRow.classList.toggle("flex", showBestSeller || showLowStock);
+        }
+
+        function renderReviewCards(reviewList) {
+            const reviewsList = document.getElementById("reviews-list");
+            if (!reviewsList) {
+                return;
+            }
+
+            if (!Array.isArray(reviewList) || reviewList.length === 0) {
+                reviewsList.innerHTML = `
+                    <div class="rounded-xl border border-gray-100 dark:border-gray-700 p-4">
+                        <p class="text-sm font-semibold text-gray-900 dark:text-white">No reviews yet</p>
+                        <p class="mt-1 text-sm text-gray-500 dark:text-gray-300">Be the first to share feedback on this product.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            reviewsList.innerHTML = reviewList.map((review) => `
+                <article class="rounded-xl border border-gray-100 dark:border-gray-700 p-4">
+                    <div class="flex items-center justify-between gap-4">
+                        <div>
+                            <p class="text-sm font-semibold text-gray-900 dark:text-white">${review.author}</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-300">${review.date}</p>
+                        </div>
+                        <p class="text-sm font-bold text-secondary-accent">${Number(review.rating).toFixed(1)} / 5</p>
+                    </div>
+                    <h3 class="mt-3 text-sm font-semibold text-gray-900 dark:text-white">${review.title}</h3>
+                    <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">${review.comment}</p>
+                </article>
+            `).join("");
+        }
+
+        function updateAddToCartAvailability(product) {
+            const isInStock = Number(product.stockQuantity || 0) > 0;
+            document.querySelectorAll("button").forEach((button) => {
+                if (!button.textContent.trim().includes("Add to Cart") || button.textContent.includes("Bundle")) {
+                    return;
+                }
+                button.disabled = !isInStock;
+                button.classList.toggle("opacity-60", !isInStock);
+                button.classList.toggle("cursor-not-allowed", !isInStock);
+                if (!isInStock) {
+                    button.innerHTML = '<span class="material-icons">remove_shopping_cart</span>Out of Stock';
+                }
+            });
+        }
+
+        async function loadProductDetail() {
+            const params = new URLSearchParams(window.location.search);
+            const name = params.get("name");
+            const category = params.get("category");
+            if (!name) {
+                return;
+            }
+
+            try {
+                const requestUrl = `${detailEndpoint}?name=${encodeURIComponent(name)}${category ? `&category=${encodeURIComponent(category)}` : ""}`;
+                const response = await fetch(requestUrl);
+                if (!response.ok) {
+                    return;
+                }
+
+                const body = await response.json();
+                const product = body.product;
+                if (!product) {
+                    return;
+                }
+
+                document.title = `Cairo Cart - ${product.name}`;
+
+                const heading = document.querySelector("h1.text-3xl");
+                if (heading) heading.textContent = product.name;
+
+                const breadcrumb = document.querySelectorAll('nav[aria-label="Breadcrumb"] li');
+                if (breadcrumb.length >= 5) {
+                    breadcrumb[4].textContent = product.name;
+                }
+
+                const mainImage = document.querySelector("div.flex-1.relative.group img");
+                if (mainImage && product.image) {
+                    mainImage.src = product.image;
+                    mainImage.alt = product.name;
+                }
+
+                const aggregateRating = document.getElementById("product-aggregate-rating");
+                if (aggregateRating) {
+                    aggregateRating.textContent = `${Number(product.rating).toFixed(1)} (${Number(product.reviews).toLocaleString()} Reviews)`;
+                }
+
+                const reviewSummaryRating = document.getElementById("review-summary-rating");
+                if (reviewSummaryRating) {
+                    reviewSummaryRating.textContent = `${Number(product.rating).toFixed(1)} out of 5`;
+                }
+
+                const reviewSummaryCount = document.getElementById("review-summary-count");
+                if (reviewSummaryCount) {
+                    reviewSummaryCount.textContent = `Based on ${Number(product.reviews).toLocaleString()} reviews`;
+                }
+
+                const stockIndicator = document.getElementById("stock-indicator");
+                const stockStatus = document.getElementById("product-stock-status");
+                if (stockIndicator) {
+                    stockIndicator.classList.toggle("bg-green-500", product.stockStatus === "In Stock");
+                    stockIndicator.classList.toggle("bg-red-500", product.stockStatus !== "In Stock");
+                }
+                if (stockStatus) {
+                    stockStatus.textContent = product.stockStatus === "In Stock"
+                        ? `In Stock · ${product.stockQuantity} available now`
+                        : "Out of Stock";
+                }
+
+                const priceBlock = document.querySelector("div.flex.items-baseline.gap-3");
+                if (priceBlock) {
+                    const priceEls = priceBlock.querySelectorAll("p, span");
+                    const hasDiscount = Number(product.discount || 0) > 0;
+                    if (priceEls[0]) priceEls[0].textContent = `EGP ${Number(product.price).toFixed(2)}`;
+                    if (priceEls[1]) {
+                        priceEls[1].textContent = `EGP ${Number(product.oldPrice).toFixed(2)}`;
+                        priceEls[1].classList.toggle("hidden", !hasDiscount);
+                    }
+                    if (priceEls[2]) {
+                        priceEls[2].textContent = `-${Math.round(Number(product.discount || 0))}%`;
+                        priceEls[2].classList.toggle("hidden", !hasDiscount);
+                    }
+                }
+
+                const mobileTotal = document.querySelector(".fixed.bottom-0 .font-bold");
+                if (mobileTotal) {
+                    mobileTotal.textContent = `EGP ${Number(product.price).toFixed(2)}`;
+                }
+
+                const descriptionContainer = document.getElementById("product-description-content");
+                if (descriptionContainer) {
+                    descriptionContainer.innerHTML = `
+                        <p>${product.description}</p>
+                        <ul class="list-disc pl-5 space-y-2 mt-4">
+                            <li><strong>Brand:</strong> ${product.brand}</li>
+                            <li><strong>Category:</strong> ${String(product.category || "").replace(/-/g, " ")}</li>
+                            <li><strong>Current Price:</strong> EGP ${Number(product.price).toFixed(2)}</li>
+                            <li><strong>Stock Status:</strong> ${product.stockStatus}</li>
+                        </ul>
+                    `;
+                }
+
+                updateProductBadges(product);
+                renderReviewCards(product.reviewList || []);
+                updateAddToCartAvailability(product);
+            } catch (error) {
+                console.error("Unable to load product detail", error);
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            updateAuthAvatar();
+            loadProductDetail();
+        });
+    })();
+</script>
+<script src="cart-client.js"></script>
+</body></html>

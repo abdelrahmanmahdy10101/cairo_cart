@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Cairo Cart - Cart</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ecda",
+                        "primary-dark": "#0ebcb0",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#102220",
+                        "accent-orange": "#f97316",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background-color: #e5e7eb; border-radius: 20px; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-100 min-h-screen flex flex-col">
+<!-- Header / Navbar -->
+<header class="bg-white dark:bg-[#152e2b] shadow-sm sticky top-0 z-50">
+    <div class="bg-background-dark text-white text-xs py-1.5 px-4 hidden md:block">
+        <div class="max-w-[1600px] mx-auto flex justify-between items-center">
+            <div class="flex space-x-4">
+                <span>Call Us: +20 123 456 7890</span>
+                <span>English</span>
+            </div>
+            <div class="flex space-x-4">
+                
+                <a class="hover:text-primary transition-colors" href="track-order.html">Track Order</a>
+                <a class="hover:text-primary transition-colors" href="support.html">Help Center</a>
+            </div>
+        </div>
+    </div>
+    <div class="border-b border-gray-100 dark:border-gray-800">
+        <div class="max-w-[1600px] mx-auto px-4 py-3 flex items-center justify-between gap-6">
+            <a class="flex-shrink-0 flex items-center gap-2 group" href="index.html">
+                <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-background-dark">
+                    <span class="material-icons">shopping_bag</span>
+                </div>
+                <span class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white group-hover:text-primary transition-colors">Cairo<span class="text-primary">Cart</span></span>
+            </a>
+            <div class="flex-1 max-w-3xl relative hidden md:block">
+                <div class="flex">
+                    <div class="relative w-full">
+                        <input class="block p-2.5 w-full z-20 text-sm text-gray-900 bg-gray-50 rounded-lg border-l-gray-50 border-l-2 border border-gray-300 focus:ring-primary focus:border-primary dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:border-primary" id="search-dropdown" placeholder="Search for products, brands and categories..." required="" type="search"/>
+                        <button class="absolute top-0 right-0 p-2.5 text-sm font-medium h-full text-background-dark bg-primary rounded-r-lg hover:bg-primary-dark focus:ring-4 focus:outline-none focus:ring-primary/30" type="submit">
+                            <span class="material-icons">search</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center space-x-6 flex-shrink-0">
+                <a class="flex flex-col items-center group" href="login.html">
+                    <span class="material-icons text-gray-600 dark:text-gray-300 group-hover:text-primary transition-colors">person_outline</span>
+                    <span class="text-xs font-medium mt-1">Sign In</span>
+                </a>
+                                <a class="flex flex-col items-center group relative" href="wishlist.html">
+                    <span class="material-icons text-gray-600 dark:text-gray-300 group-hover:text-primary transition-colors">favorite_border</span>
+                    <span class="text-xs font-medium mt-1">Wishlist</span>
+                    <span class="absolute -top-1 -right-1 w-4 h-4 bg-accent-orange text-white text-[10px] flex items-center justify-center rounded-full">0</span>
+                </a>
+                <a class="flex flex-col items-center group relative" href="cart.html">
+                    <span class="material-icons text-gray-600 dark:text-gray-300 group-hover:text-primary transition-colors">shopping_cart</span>
+                    <span class="text-xs font-medium mt-1">Cart</span>
+                    <span class="absolute -top-1 -right-1 w-4 h-4 bg-primary text-background-dark text-[10px] font-bold flex items-center justify-center rounded-full">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="bg-white dark:bg-[#152e2b] border-b border-gray-200 dark:border-gray-800 hidden md:block">
+        <div class="max-w-[1600px] mx-auto px-4 flex items-center space-x-8 text-sm font-medium text-gray-600 dark:text-gray-300 py-2">
+            <a class="hover:text-primary" href="index.html">Home</a>
+            <a class="flex items-center gap-1 hover:text-primary" href="shop.html">
+                <span class="material-icons text-base">menu</span>
+                All Categories
+            </a>
+            <a class="hover:text-primary" href="deals.html">Today's Deals</a>
+            <a class="hover:text-primary" href="support.html">Customer Service</a>
+
+            <div class="flex-grow"></div>
+            <a class="text-accent-orange font-bold hover:underline" href="prime.html">New: Cairo Prime</a>
+        </div>
+    </div>
+</header>
+<main class="flex-grow max-w-[1600px] mx-auto w-full px-4 py-6">
+
+        <div class="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+            <div>
+                <h1 class="text-3xl font-bold">Shopping Cart</h1>
+                <p class="mt-2 text-sm text-gray-500 dark:text-gray-300" id="cart-status-text">Review your items, update quantities, and continue to checkout when you're ready.</p>
+            </div>
+            <a href="shop.html" class="inline-flex items-center gap-2 self-start rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-700 transition-colors hover:border-primary hover:text-primary dark:border-gray-700 dark:bg-[#152e2b] dark:text-gray-200">
+                <span class="material-icons text-base">arrow_back</span>
+                Continue Shopping
+            </a>
+        </div>
+        <div class="grid grid-cols-12 gap-8">
+            <div class="col-span-12 lg:col-span-8 space-y-4" id="cart-items-container">
+                <!-- Cart items will be rendered here via JS -->
+            </div>
+            <div class="col-span-12 lg:col-span-4">
+                <div class="bg-white dark:bg-[#152e2b] p-6 rounded-lg shadow-sm border border-gray-100 dark:border-gray-800 sticky top-24">
+                    <h2 class="text-xl font-bold mb-4">Order Summary</h2>
+                    <div class="mb-4 rounded-xl bg-gray-50 px-4 py-3 text-sm dark:bg-[#113532]">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-500 dark:text-gray-300">Items in cart</span>
+                            <span class="font-bold text-gray-900 dark:text-white" id="summary-item-count">0</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between mb-2 text-sm"><span>Subtotal</span><span id="summary-subtotal">EGP 0.00</span></div>
+                    <div class="flex justify-between mb-2 text-sm"><span>Shipping</span><span id="summary-shipping">EGP 0.00</span></div>
+                    <div class="flex justify-between mb-2 text-sm"><span>Tax</span><span id="summary-tax">EGP 0.00</span></div>
+                    <hr class="my-4 border-gray-200">
+                    <div class="flex justify-between mb-3 text-lg font-bold"><span>Total</span><span id="summary-total">EGP 0.00</span></div>
+                    <p class="mb-6 text-xs text-gray-500 dark:text-gray-300">Taxes are estimated and final checkout charges may vary depending on your delivery details.</p>
+                    <button id="checkout-button" class="w-full bg-primary hover:bg-primary-dark text-background-dark font-bold py-3 rounded-lg transition-colors disabled:cursor-not-allowed disabled:opacity-50">Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+    
+</main>
+
+<script>
+    let cart = [];
+
+    function renderCart() {
+        const container = document.getElementById('cart-items-container');
+        const cartStatusText = document.getElementById('cart-status-text');
+        container.innerHTML = '';
+
+        if (cart.length === 0) {
+            container.innerHTML = `
+                <div class="rounded-2xl border border-dashed border-gray-200 bg-white px-6 py-14 text-center dark:border-gray-700 dark:bg-[#152e2b]">
+                    <span class="material-icons text-6xl text-gray-300 mb-4">shopping_cart_checkout</span>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white">Your cart is empty</h3>
+                    <p class="text-gray-500 mb-6">Looks like you haven't added anything yet.</p>
+                    <a href="shop.html" class="inline-block bg-primary text-background-dark font-bold py-2 px-6 rounded-lg hover:bg-primary-dark transition-colors">Start Shopping</a>
+                </div>
+            `;
+            if (cartStatusText) {
+                cartStatusText.textContent = "Your cart is empty right now. Add products to review them here before checkout.";
+            }
+            updateSummary();
+            return;
+        }
+
+        if (cartStatusText) {
+            const totalUnits = cart.reduce((sum, item) => sum + Number(item.quantity || 0), 0);
+            cartStatusText.textContent = `You currently have ${totalUnits} item${totalUnits === 1 ? '' : 's'} ready for review.`;
+        }
+
+        cart.forEach((item, index) => {
+            const itemElement = document.createElement('div');
+            const itemPrice = Number(item.price || 0);
+            const itemQuantity = Number(item.quantity || 0);
+            const itemCategory = String(item.category || "").replace(/-/g, " ");
+            const itemBrand = item.brand ? `<span class="rounded-full bg-gray-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-gray-600 dark:bg-[#113532] dark:text-gray-200">${item.brand}</span>` : "";
+            const itemCategoryTag = itemCategory ? `<span class="rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-primary">${itemCategory}</span>` : "";
+            itemElement.className = "bg-white dark:bg-[#152e2b] p-4 rounded-xl border border-gray-100 dark:border-gray-800 flex flex-col sm:flex-row items-center gap-4";
+            
+            itemElement.innerHTML = `
+                <div class="w-24 h-24 bg-gray-50 rounded-md overflow-hidden flex-shrink-0">
+                    <img src="${item.image}" alt="${item.name}" class="w-full h-full object-contain">
+                </div>
+                <div class="flex-grow w-full">
+                    <div class="flex justify-between mb-1">
+                        <h3 class="font-bold text-gray-900 dark:text-white"><a href="productdetails.html?name=${encodeURIComponent(item.name)}&category=${item.category}&price=${item.price}" class="hover:text-primary">${item.name}</a></h3>
+                        <span class="font-bold text-lg text-gray-900 dark:text-white">EGP ${(itemPrice * itemQuantity).toFixed(2)}</span>
+                    </div>
+                    <div class="mb-4 flex flex-wrap items-center gap-2">
+                        ${itemBrand}
+                        ${itemCategoryTag}
+                        <span class="text-xs text-gray-500 dark:text-gray-300">Unit price: EGP ${itemPrice.toFixed(2)}</span>
+                    </div>
+                    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                         <div class="flex items-center border border-gray-200 dark:border-gray-700 rounded-lg">
+                             <button onclick="updateQuantity(${index}, -1)" aria-label="Decrease quantity for ${item.name}" class="w-10 h-10 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors rounded-l-lg">
+                                <span class="material-icons text-sm">remove</span>
+                             </button>
+                             <span class="w-12 text-center text-sm font-medium text-gray-900 dark:text-white border-x border-gray-200 dark:border-gray-700 py-2">${itemQuantity}</span>
+                             <button onclick="updateQuantity(${index}, 1)" aria-label="Increase quantity for ${item.name}" class="w-10 h-10 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors rounded-r-lg">
+                                <span class="material-icons text-sm">add</span>
+                             </button>
+                         </div>
+                         <button onclick="removeFromCart(${index})" class="text-red-500 text-sm hover:text-red-600 hover:underline flex items-center gap-1 transition-colors self-start">
+                            <span class="material-icons text-sm">delete_outline</span> Remove
+                         </button>
+                    </div>
+                </div>
+            `;
+            container.appendChild(itemElement);
+        });
+
+        updateSummary();
+    }
+
+    async function updateQuantity(index, change) {
+        if (cart[index].quantity + change > 0) {
+            cart = await window.CartClient.updateCartItemQuantity(cart[index].name, cart[index].quantity + change);
+            renderCart();
+        }
+    }
+
+    async function removeFromCart(index) {
+        if(confirm('Are you sure you want to remove this item?')) {
+            cart = await window.CartClient.removeCartItem(cart[index].name);
+            renderCart();
+        }
+    }
+
+    function updateSummary() {
+        const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        const taxRate = 0.07; // 7% tax mock
+        const tax = subtotal * taxRate;
+        const shipping = subtotal > 0 ? 0 : 0; // Free shipping logic mock
+        const total = subtotal + tax + shipping;
+        const itemCount = cart.reduce((sum, item) => sum + Number(item.quantity || 0), 0);
+        const checkoutButton = document.getElementById('checkout-button');
+
+        document.getElementById('summary-subtotal').textContent = `EGP ${subtotal.toFixed(2)}`;
+        document.getElementById('summary-tax').textContent = `EGP ${tax.toFixed(2)}`;
+        document.getElementById('summary-shipping').textContent = `EGP ${shipping.toFixed(2)}`;
+        document.getElementById('summary-total').textContent = `EGP ${total.toFixed(2)}`;
+        document.getElementById('summary-item-count').textContent = String(itemCount);
+
+        if (checkoutButton) {
+            checkoutButton.disabled = cart.length === 0;
+        }
+    }
+
+    function proceedToCheckout() {
+        if (!cart.length) {
+            return;
+        }
+
+        if (window.CartClient) {
+            window.CartClient.showCartToast('Proceeding to checkout.');
+        }
+
+        window.location.href = 'checkout.html';
+    }
+
+    // Initialize
+    window.addEventListener('DOMContentLoaded', async () => {
+        if (window.CartClient) {
+            cart = await window.CartClient.syncBadgeFromSource();
+        } else {
+            cart = JSON.parse(localStorage.getItem('cart')) || [];
+        }
+
+        const checkoutButton = document.getElementById('checkout-button');
+        if (checkoutButton) {
+            checkoutButton.addEventListener('click', proceedToCheckout);
+        }
+
+        renderCart();
+    });
+</script>
+<footer class="bg-white dark:bg-[#152e2b] border-t border-gray-200 dark:border-gray-800 mt-12">
+    <div class="max-w-[1600px] mx-auto px-4 py-12 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 text-sm">
+        <div class="col-span-2 lg:col-span-1">
+            <a class="flex items-center gap-2 mb-4" href="index.html">
+                <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-background-dark">
+                    <span class="material-icons text-sm">shopping_bag</span>
+                </div>
+                <span class="text-xl font-bold tracking-tight text-gray-900 dark:text-white">Cairo<span class="text-primary">Cart</span></span>
+            </a>
+            <p class="text-gray-500 dark:text-gray-400 mb-4">The premium destination for all your shopping needs.</p>
+        </div>
+        <div>
+            <h4 class="font-bold text-gray-900 dark:text-white mb-4 uppercase text-xs tracking-wider">Shop</h4>
+            <ul class="space-y-2 text-gray-600 dark:text-gray-400">
+                <li><a class="hover:text-primary" href="shop.html">Electronics</a></li>
+                <li><a class="hover:text-primary" href="shop.html">Computers</a></li>
+
+            </ul>
+        </div>
+        <div>
+            <h4 class="font-bold text-gray-900 dark:text-white mb-4 uppercase text-xs tracking-wider">Support</h4>
+            <ul class="space-y-2 text-gray-600 dark:text-gray-400">
+                <li><a class="hover:text-primary" href="support.html">Contact Us</a></li>
+                <li><a class="hover:text-primary" href="support.html">FAQs</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="font-bold text-gray-900 dark:text-white mb-4 uppercase text-xs tracking-wider">Account</h4>
+            <ul class="space-y-2 text-gray-600 dark:text-gray-400">
+                <li><a class="hover:text-primary" href="login.html">My Profile</a></li>
+                <li><a class="hover:text-primary" href="track-order.html">Orders</a></li>
+                <li><a class="hover:text-primary" href="wishlist.html">Wishlist</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="font-bold text-gray-900 dark:text-white mb-4 uppercase text-xs tracking-wider">Download App</h4>
+            <p class="text-gray-500 dark:text-gray-400 mb-4 text-xs">Get access to exclusive offers on our mobile app.</p>
+        </div>
+    </div>
+    <div class="border-t border-gray-200 dark:border-gray-800 py-6 text-center text-sm text-gray-500 dark:text-gray-500">
+        <p>© 2023 Cairo Cart Inc. All rights reserved.</p>
+    </div>
+</footer>
+<script>
+    (function () {
+        const transparentPixel = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==";
+
+        document.querySelectorAll("img").forEach((img) => {
+            if (!img.getAttribute("src")) {
+                img.style.display = "none";
+            }
+        });
+
+        document.addEventListener("error", function (event) {
+            const target = event.target;
+            if (target && target.tagName === "IMG") {
+                target.onerror = null;
+                target.src = transparentPixel;
+                target.style.display = "none";
+            }
+        }, true);
+    })();
+</script>
+<script>
+    function updateWishlistBadge() {
+        const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+        const badge = document.querySelector('a[href="wishlist.html"] span.absolute');
+        if (badge) badge.textContent = wishlist.length;
+    }
+    window.addEventListener('load', updateWishlistBadge);
+</script>
+<script src="cart-client.js"></script>
+<script src="catalog-search.js"></script>
+</body></html>

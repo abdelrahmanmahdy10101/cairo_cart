@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Cairo Cart - My Profile</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ecda",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#102220",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#182e2c",
+                        "text-primary-light": "#1f2937",
+                        "text-primary-dark": "#e5e7eb",
+                        "text-secondary-light": "#6b7280",
+                        "text-secondary-dark": "#9ca3af"
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "sans-serif"]
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen flex flex-col antialiased text-text-primary-light dark:text-text-primary-dark">
+    <header class="w-full bg-surface-light dark:bg-surface-dark border-b border-gray-200 dark:border-gray-800 py-4 px-6 md:px-12 flex justify-between items-center shadow-sm z-10">
+        <a class="flex items-center gap-2" href="index.html">
+            <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-background-dark font-bold text-xl">C</div>
+            <span class="text-xl font-bold tracking-tight">Cairo Cart</span>
+        </a>
+        <a class="text-sm font-medium text-primary hover:underline" href="index.html">Back to Home</a>
+    </header>
+
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6 lg:p-8 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+            <div class="absolute top-[-10%] left-[-5%] w-96 h-96 bg-primary/10 rounded-full blur-3xl opacity-60"></div>
+            <div class="absolute bottom-[-10%] right-[-5%] w-[30rem] h-[30rem] bg-primary/5 rounded-full blur-3xl opacity-60"></div>
+        </div>
+
+        <div class="w-full max-w-xl bg-surface-light dark:bg-surface-dark rounded-xl shadow-xl border border-gray-100 dark:border-gray-800 overflow-hidden">
+            <div class="h-1.5 w-full bg-primary"></div>
+            <div class="p-8 sm:p-10">
+                <div class="mb-8">
+                    <h1 class="text-2xl sm:text-3xl font-bold mb-2">My Profile</h1>
+                    <p class="text-text-secondary-light dark:text-text-secondary-dark text-sm">Update your contact and address details to keep your account current.</p>
+                </div>
+
+                <form class="space-y-5" id="profile-form" novalidate>
+                    <div>
+                        <label class="block text-sm font-medium mb-1.5" for="profile-email">Email Address</label>
+                        <input class="w-full py-3 px-4 bg-gray-100 dark:bg-background-dark border border-gray-200 dark:border-gray-700 rounded-lg outline-none text-sm" id="profile-email" readonly type="email"/>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-1.5" for="profile-fullname">Full Name</label>
+                        <input class="w-full py-3 px-4 bg-gray-50 dark:bg-background-dark border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none text-sm" id="profile-fullname" type="text"/>
+                        <p class="mt-1 text-xs text-red-600 hidden" id="profile-fullname-error"></p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-1.5" for="profile-phone">Phone Number</label>
+                        <input class="w-full py-3 px-4 bg-gray-50 dark:bg-background-dark border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none text-sm" id="profile-phone" placeholder="201234567890" type="text"/>
+                        <p class="mt-1 text-xs text-red-600 hidden" id="profile-phone-error"></p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-1.5" for="profile-address">Address</label>
+                        <textarea class="w-full py-3 px-4 bg-gray-50 dark:bg-background-dark border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none text-sm" id="profile-address" placeholder="Street, City, Country" rows="4"></textarea>
+                        <p class="mt-1 text-xs text-red-600 hidden" id="profile-address-error"></p>
+                    </div>
+
+                    <button class="w-full py-3.5 px-4 rounded-lg text-sm font-bold text-background-dark bg-primary hover:bg-primary/90 transition-colors disabled:cursor-not-allowed disabled:opacity-70" id="save-profile-btn" type="submit">Save Changes</button>
+                    <p class="text-sm hidden rounded-lg px-3 py-2" id="profile-message" role="status"></p>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="profile.js?v=20260414-us41"></script>
+</body>
+</html>

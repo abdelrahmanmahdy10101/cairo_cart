@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Cairo Cart - Track Order</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ecda",
+                        "primary-dark": "#0ebcb0",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#102220",
+                        "accent-orange": "#f97316",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background-color: #e5e7eb; border-radius: 20px; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-100 min-h-screen flex flex-col">
+<!-- Header / Navbar -->
+<header class="bg-white dark:bg-[#152e2b] shadow-sm sticky top-0 z-50">
+    <div class="bg-background-dark text-white text-xs py-1.5 px-4 hidden md:block">
+        <div class="max-w-[1600px] mx-auto flex justify-between items-center">
+            <div class="flex space-x-4">
+                <span>Call Us: +20 123 456 7890</span>
+                <span>English</span>
+            </div>
+            <div class="flex space-x-4">
+                
+                <a class="hover:text-primary transition-colors" href="track-order.html">Track Order</a>
+                <a class="hover:text-primary transition-colors" href="support.html">Help Center</a>
+            </div>
+        </div>
+    </div>
+    <div class="border-b border-gray-100 dark:border-gray-800">
+        <div class="max-w-[1600px] mx-auto px-4 py-3 flex items-center justify-between gap-6">
+            <a class="flex-shrink-0 flex items-center gap-2 group" href="index.html">
+                <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-background-dark">
+                    <span class="material-icons">shopping_bag</span>
+                </div>
+                <span class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white group-hover:text-primary transition-colors">Cairo<span class="text-primary">Cart</span></span>
+            </a>
+            <div class="flex-1 max-w-3xl relative hidden md:block">
+                <div class="flex">
+                    <div class="relative w-full">
+                        <input class="block p-2.5 w-full z-20 text-sm text-gray-900 bg-gray-50 rounded-lg border-l-gray-50 border-l-2 border border-gray-300 focus:ring-primary focus:border-primary dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:border-primary" id="search-dropdown" placeholder="Search for products, brands and categories..." required="" type="search"/>
+                        <button class="absolute top-0 right-0 p-2.5 text-sm font-medium h-full text-background-dark bg-primary rounded-r-lg hover:bg-primary-dark focus:ring-4 focus:outline-none focus:ring-primary/30" type="submit">
+                            <span class="material-icons">search</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center space-x-6 flex-shrink-0">
+                <a class="flex flex-col items-center group" href="login.html">
+                    <span class="material-icons text-gray-600 dark:text-gray-300 group-hover:text-primary transition-colors">person_outline</span>
+                    <span class="text-xs font-medium mt-1">Sign In</span>
+                </a>
+                                <a class="flex flex-col items-center group relative" href="wishlist.html">
+                    <span class="material-icons text-gray-600 dark:text-gray-300 group-hover:text-primary transition-colors">favorite_border</span>
+                    <span class="text-xs font-medium mt-1">Wishlist</span>
+                    <span class="absolute -top-1 -right-1 w-4 h-4 bg-accent-orange text-white text-[10px] flex items-center justify-center rounded-full">0</span>
+                </a>
+                <a class="flex flex-col items-center group relative" href="cart.html">
+                    <span class="material-icons text-gray-600 dark:text-gray-300 group-hover:text-primary transition-colors">shopping_cart</span>
+                    <span class="text-xs font-medium mt-1">Cart</span>
+                    <span class="absolute -top-1 -right-1 w-4 h-4 bg-primary text-background-dark text-[10px] font-bold flex items-center justify-center rounded-full">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="bg-white dark:bg-[#152e2b] border-b border-gray-200 dark:border-gray-800 hidden md:block">
+        <div class="max-w-[1600px] mx-auto px-4 flex items-center space-x-8 text-sm font-medium text-gray-600 dark:text-gray-300 py-2">
+            <a class="hover:text-primary" href="index.html">Home</a>
+            <a class="flex items-center gap-1 hover:text-primary" href="shop.html">
+                <span class="material-icons text-base">menu</span>
+                All Categories
+            </a>
+            <a class="hover:text-primary" href="deals.html">Today's Deals</a>
+            <a class="hover:text-primary" href="support.html">Customer Service</a>
+
+            <div class="flex-grow"></div>
+            <a class="text-accent-orange font-bold hover:underline" href="prime.html">New: Cairo Prime</a>
+        </div>
+    </div>
+</header>
+<main class="flex-grow max-w-[1600px] mx-auto w-full px-4 py-6">
+        <section class="max-w-6xl mx-auto space-y-8">
+            <div class="rounded-[2rem] bg-gradient-to-br from-[#112522] via-[#173531] to-[#214844] px-8 py-10 text-white shadow-2xl shadow-black/10">
+                <div class="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+                    <div>
+                        <div class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-primary">
+                            <span class="material-icons text-sm">local_shipping</span>
+                            Track Order
+                        </div>
+                        <h1 class="mt-5 text-4xl font-bold tracking-tight">Check your delivery in seconds</h1>
+                        <p class="mt-4 max-w-2xl text-sm leading-7 text-gray-200">
+                            Enter the order number from Cairo Cart confirmation and we will show the latest order stage, shipping address, and the expected delivery date. Orders are currently estimated to arrive within 3 days from purchase.
+                        </p>
+                    </div>
+                    <div class="grid gap-4 sm:grid-cols-2">
+                        <div class="rounded-2xl border border-white/10 bg-white/10 p-5 backdrop-blur">
+                            <p class="text-xs font-bold uppercase tracking-[0.18em] text-primary/90">Delivery Window</p>
+                            <p class="mt-3 text-2xl font-bold">3 Days</p>
+                            <p class="mt-2 text-sm text-gray-200">Estimated from the moment the order is placed.</p>
+                        </div>
+                        <div class="rounded-2xl border border-white/10 bg-white/10 p-5 backdrop-blur">
+                            <p class="text-xs font-bold uppercase tracking-[0.18em] text-primary/90">Need Help?</p>
+                            <a href="support.html" class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-primary">
+                                <span class="material-icons text-base">mail</span>
+                                Contact Help Center
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tracking-message" class="hidden rounded-2xl px-4 py-3 text-sm font-medium"></div>
+
+            <div class="grid gap-8 xl:grid-cols-[0.78fr_1.22fr]">
+                <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-[#152e2b]">
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Find your order</h2>
+                    <p class="mt-2 text-sm text-gray-500 dark:text-gray-300">Use the Cairo Cart order number you received after checkout.</p>
+
+                    <form id="track-order-form" class="mt-6 space-y-5">
+                        <div>
+                            <label class="mb-2 block text-sm font-semibold text-gray-900 dark:text-white" for="track-order-number">Order Number</label>
+                            <input id="track-order-number" class="w-full rounded-xl border-gray-200 bg-gray-50 px-4 py-3 text-sm focus:border-primary focus:ring-primary dark:border-gray-700 dark:bg-gray-800 dark:text-white" type="text" placeholder="Example: ORD-20260415-ABC123"/>
+                            <p id="track-order-number-error" class="mt-2 hidden text-sm text-red-600"></p>
+                        </div>
+                        <button id="track-order-submit" type="submit" class="w-full rounded-xl bg-primary py-3 text-sm font-bold text-background-dark transition-colors hover:bg-primary-dark">
+                            Track Order
+                        </button>
+                    </form>
+
+                    <div class="mt-6 rounded-2xl bg-gray-50 p-4 text-sm text-gray-600 dark:bg-[#112522] dark:text-gray-300">
+                        <p class="font-semibold text-gray-900 dark:text-white">Tip</p>
+                        <p class="mt-2">If you just placed an order, the last Cairo Cart order number is automatically remembered and will be pre-filled here.</p>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-[#152e2b]">
+                    <div id="tracking-empty-state" class="rounded-2xl border border-dashed border-gray-200 bg-gray-50 px-6 py-14 text-center dark:border-gray-700 dark:bg-[#112522]">
+                        <span class="material-icons text-6xl text-primary">package_2</span>
+                        <h2 class="mt-4 text-2xl font-bold text-gray-900 dark:text-white">Tracking details will appear here</h2>
+                        <p class="mt-3 text-sm text-gray-500 dark:text-gray-300">Enter an order number to view the delivery timeline, expected arrival date, and shipping details.</p>
+                    </div>
+
+                    <div id="tracking-result" class="hidden space-y-6">
+                        <div class="grid gap-4 md:grid-cols-3">
+                            <div class="rounded-2xl bg-gray-50 p-5 dark:bg-[#112522]">
+                                <p class="text-xs font-bold uppercase tracking-[0.18em] text-primary">Order Number</p>
+                                <p id="result-order-number" class="mt-3 text-lg font-bold text-gray-900 dark:text-white">-</p>
+                            </div>
+                            <div class="rounded-2xl bg-gray-50 p-5 dark:bg-[#112522]">
+                                <p class="text-xs font-bold uppercase tracking-[0.18em] text-primary">Current Status</p>
+                                <p id="result-status" class="mt-3 text-lg font-bold text-gray-900 dark:text-white">-</p>
+                            </div>
+                            <div class="rounded-2xl bg-gray-50 p-5 dark:bg-[#112522]">
+                                <p class="text-xs font-bold uppercase tracking-[0.18em] text-primary">Expected Delivery</p>
+                                <p id="result-delivery-date" class="mt-3 text-lg font-bold text-gray-900 dark:text-white">-</p>
+                            </div>
+                        </div>
+
+                        <div class="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+                            <div class="rounded-2xl border border-gray-100 p-5 dark:border-gray-700">
+                                <div class="flex items-center justify-between gap-4">
+                                    <div>
+                                        <h3 class="text-lg font-bold text-gray-900 dark:text-white">Delivery timeline</h3>
+                                        <p id="result-status-caption" class="mt-1 text-sm text-gray-500 dark:text-gray-300">-</p>
+                                    </div>
+                                    <span id="result-days-remaining" class="rounded-full bg-primary/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-primary">-</span>
+                                </div>
+
+                                <div class="mt-6 space-y-5" id="timeline-steps">
+                                    <div class="flex gap-4">
+                                        <div class="mt-1 h-4 w-4 rounded-full bg-primary"></div>
+                                        <div>
+                                            <p class="font-semibold text-gray-900 dark:text-white">Order Confirmed</p>
+                                            <p class="text-sm text-gray-500 dark:text-gray-300">Your order was received successfully.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-4">
+                                        <div class="mt-1 h-4 w-4 rounded-full bg-gray-300 dark:bg-gray-600"></div>
+                                        <div>
+                                            <p class="font-semibold text-gray-900 dark:text-white">Processing</p>
+                                            <p class="text-sm text-gray-500 dark:text-gray-300">We are preparing your order for shipment.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-4">
+                                        <div class="mt-1 h-4 w-4 rounded-full bg-gray-300 dark:bg-gray-600"></div>
+                                        <div>
+                                            <p class="font-semibold text-gray-900 dark:text-white">In Transit</p>
+                                            <p class="text-sm text-gray-500 dark:text-gray-300">Your package is on the way.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-4">
+                                        <div class="mt-1 h-4 w-4 rounded-full bg-gray-300 dark:bg-gray-600"></div>
+                                        <div>
+                                            <p class="font-semibold text-gray-900 dark:text-white">Delivered</p>
+                                            <p class="text-sm text-gray-500 dark:text-gray-300">Delivery is complete after the 3-day window.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div class="rounded-2xl bg-gray-50 p-5 dark:bg-[#112522]">
+                                    <p class="text-xs font-bold uppercase tracking-[0.18em] text-primary">Placed On</p>
+                                    <p id="result-created-at" class="mt-3 text-base font-semibold text-gray-900 dark:text-white">-</p>
+                                </div>
+                                <div class="rounded-2xl bg-gray-50 p-5 dark:bg-[#112522]">
+                                    <p class="text-xs font-bold uppercase tracking-[0.18em] text-primary">Shipping Address</p>
+                                    <p id="result-shipping-address" class="mt-3 text-sm leading-6 text-gray-700 dark:text-gray-300">-</p>
+                                </div>
+                                <div class="rounded-2xl bg-gray-50 p-5 dark:bg-[#112522]">
+                                    <p class="text-xs font-bold uppercase tracking-[0.18em] text-primary">Items</p>
+                                    <div id="result-items" class="mt-3 space-y-3"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+</main>
+<footer class="bg-white dark:bg-[#152e2b] border-t border-gray-200 dark:border-gray-800 mt-12">
+    <div class="bg-primary/10 py-8">
+        <div class="max-w-[1600px] mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-white dark:bg-background-dark rounded-full flex items-center justify-center text-primary shadow-sm">
+                    <span class="material-icons">email</span>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg text-gray-900 dark:text-white">Subscribe to our newsletter</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Get the latest updates on new products and upcoming sales.</p>
+                </div>
+            </div>
+            <div class="flex w-full md:w-auto gap-2">
+                <input class="flex-1 md:w-80 rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-white focus:ring-primary focus:border-primary" placeholder="Your email address" type="email"/>
+                <button class="bg-primary hover:bg-primary-dark text-background-dark font-bold px-6 py-2 rounded-lg transition-colors">Subscribe</button>
+            </div>
+        </div>
+    </div>
+    <div class="max-w-[1600px] mx-auto px-4 py-12 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 text-sm">
+        <div class="col-span-2 lg:col-span-1">
+            <a class="flex items-center gap-2 mb-4" href="index.html">
+                <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-background-dark">
+                    <span class="material-icons text-sm">shopping_bag</span>
+                </div>
+                <span class="text-xl font-bold tracking-tight text-gray-900 dark:text-white">Cairo<span class="text-primary">Cart</span></span>
+            </a>
+            <p class="text-gray-500 dark:text-gray-400 mb-4">The premium destination for all your shopping needs.</p>
+        </div>
+        <div>
+            <h4 class="font-bold text-gray-900 dark:text-white mb-4 uppercase text-xs tracking-wider">Shop</h4>
+            <ul class="space-y-2 text-gray-600 dark:text-gray-400">
+                <li><a class="hover:text-primary" href="shop.html">Electronics</a></li>
+                <li><a class="hover:text-primary" href="shop.html">Computers</a></li>
+
+            </ul>
+        </div>
+        <div>
+            <h4 class="font-bold text-gray-900 dark:text-white mb-4 uppercase text-xs tracking-wider">Support</h4>
+            <ul class="space-y-2 text-gray-600 dark:text-gray-400">
+                <li><a class="hover:text-primary" href="support.html">Contact Us</a></li>
+                <li><a class="hover:text-primary" href="support.html">FAQs</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="font-bold text-gray-900 dark:text-white mb-4 uppercase text-xs tracking-wider">Account</h4>
+            <ul class="space-y-2 text-gray-600 dark:text-gray-400">
+                <li><a class="hover:text-primary" href="login.html">My Profile</a></li>
+                <li><a class="hover:text-primary" href="track-order.html">Orders</a></li>
+                <li><a class="hover:text-primary" href="wishlist.html">Wishlist</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="font-bold text-gray-900 dark:text-white mb-4 uppercase text-xs tracking-wider">Download App</h4>
+            <p class="text-gray-500 dark:text-gray-400 mb-4 text-xs">Get access to exclusive offers on our mobile app.</p>
+        </div>
+    </div>
+    <div class="border-t border-gray-200 dark:border-gray-800 py-6 text-center text-sm text-gray-500 dark:text-gray-500">
+        <p>© 2023 Cairo Cart Inc. All rights reserved.</p>
+    </div>
+</footer>
+<script>
+    (function () {
+        const transparentPixel = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==";
+
+        document.querySelectorAll("img").forEach((img) => {
+            if (!img.getAttribute("src")) {
+                img.style.display = "none";
+            }
+        });
+
+        document.addEventListener("error", function (event) {
+            const target = event.target;
+            if (target && target.tagName === "IMG") {
+                target.onerror = null;
+                target.src = transparentPixel;
+                target.style.display = "none";
+            }
+        }, true);
+    })();
+</script>
+<script src="cart-client.js"></script>
+<script src="track-order.js"></script>
+<script src="catalog-search.js"></script>
+</body></html>

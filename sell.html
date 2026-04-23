@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Cairo Cart - Sell</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ecda",
+                        "primary-dark": "#0ebcb0",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#102220",
+                        "accent-orange": "#f97316",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background-color: #e5e7eb; border-radius: 20px; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-100 min-h-screen flex flex-col">
+<!-- Header / Navbar -->
+<header class="bg-white dark:bg-[#152e2b] shadow-sm sticky top-0 z-50">
+    <div class="bg-background-dark text-white text-xs py-1.5 px-4 hidden md:block">
+        <div class="max-w-[1600px] mx-auto flex justify-between items-center">
+            <div class="flex space-x-4">
+                <span>Call Us: +20 123 456 7890</span>
+                <span>English</span>
+            </div>
+            <div class="flex space-x-4">
+                
+                <a class="hover:text-primary transition-colors" href="track-order.html">Track Order</a>
+                <a class="hover:text-primary transition-colors" href="support.html">Help Center</a>
+            </div>
+        </div>
+    </div>
+    <div class="border-b border-gray-100 dark:border-gray-800">
+        <div class="max-w-[1600px] mx-auto px-4 py-3 flex items-center justify-between gap-6">
+            <a class="flex-shrink-0 flex items-center gap-2 group" href="index.html">
+                <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-background-dark">
+                    <span class="material-icons">shopping_bag</span>
+                </div>
+                <span class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white group-hover:text-primary transition-colors">Cairo<span class="text-primary">Cart</span></span>
+            </a>
+            <div class="flex-1 max-w-3xl relative hidden md:block">
+                <div class="flex">
+                    <div class="relative w-full">
+                        <input class="block p-2.5 w-full z-20 text-sm text-gray-900 bg-gray-50 rounded-lg border-l-gray-50 border-l-2 border border-gray-300 focus:ring-primary focus:border-primary dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:border-primary" id="search-dropdown" placeholder="Search for products, brands and categories..." required="" type="search"/>
+                        <button class="absolute top-0 right-0 p-2.5 text-sm font-medium h-full text-background-dark bg-primary rounded-r-lg hover:bg-primary-dark focus:ring-4 focus:outline-none focus:ring-primary/30" type="submit">
+                            <span class="material-icons">search</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center space-x-6 flex-shrink-0">
+                <a class="flex flex-col items-center group" href="login.html">
+                    <span class="material-icons text-gray-600 dark:text-gray-300 group-hover:text-primary transition-colors">person_outline</span>
+                    <span class="text-xs font-medium mt-1">Sign In</span>
+                </a>
+                <a class="flex flex-col items-center group relative" href="wishlist.html">
+                    <span class="material-icons text-gray-600 dark:text-gray-300 group-hover:text-primary transition-colors">favorite_border</span>
+                    <span class="text-xs font-medium mt-1">Wishlist</span>
+                    <span class="absolute -top-1 -right-1 w-4 h-4 bg-accent-orange text-white text-[10px] flex items-center justify-center rounded-full">2</span>
+                </a>
+                <a class="flex flex-col items-center group relative" href="cart.html">
+                    <span class="material-icons text-gray-600 dark:text-gray-300 group-hover:text-primary transition-colors">shopping_cart</span>
+                    <span class="text-xs font-medium mt-1">Cart</span>
+                    <span class="absolute -top-1 -right-1 w-4 h-4 bg-primary text-background-dark text-[10px] font-bold flex items-center justify-center rounded-full">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="bg-white dark:bg-[#152e2b] border-b border-gray-200 dark:border-gray-800 hidden md:block">
+        <div class="max-w-[1600px] mx-auto px-4 flex items-center space-x-8 text-sm font-medium text-gray-600 dark:text-gray-300 py-2">
+            <a class="hover:text-primary" href="index.html">Home</a>
+            <a class="flex items-center gap-1 hover:text-primary" href="shop.html">
+                <span class="material-icons text-base">menu</span>
+                All Categories
+            </a>
+            <a class="hover:text-primary" href="deals.html">Today's Deals</a>
+            <a class="hover:text-primary" href="support.html">Customer Service</a>
+
+            <div class="flex-grow"></div>
+            <a class="text-accent-orange font-bold hover:underline" href="prime.html">New: Cairo Prime</a>
+        </div>
+    </div>
+</header>
+<main class="flex-grow max-w-[1600px] mx-auto w-full px-4 py-6">
+
+        <div class="text-center py-16 bg-background-dark text-white rounded-xl mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">Start Selling on Cairo Cart</h1>
+            <p class="text-xl text-gray-300 max-w-2xl mx-auto mb-8">Reach millions of customers and grow your business with our world-class e-commerce tools.</p>
+            <button class="bg-primary hover:bg-primary-dark text-background-dark font-bold py-4 px-8 rounded-lg text-lg">Calculate Potential Earnings</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 py-8">
+            <div class="text-center p-6">
+                <span class="material-icons text-5xl text-primary mb-4">storefront</span>
+                <h3 class="text-xl font-bold mb-2">Create Your Store</h3>
+                <p class="text-gray-600">Easy setup with no coding required. Customize your storefront.</p>
+            </div>
+            <div class="text-center p-6">
+                <span class="material-icons text-5xl text-primary mb-4">local_shipping</span>
+                <h3 class="text-xl font-bold mb-2">We Handle Shipping</h3>
+                <p class="text-gray-600">Use our fulfillment network to deliver products fast.</p>
+            </div>
+            <div class="text-center p-6">
+                <span class="material-icons text-5xl text-primary mb-4">payments</span>
+                <h3 class="text-xl font-bold mb-2">Get Paid Fast</h3>
+                <p class="text-gray-600">Secure payments directly to your bank account.</p>
+            </div>
+        </div>
+    
+</main>
+<footer class="bg-white dark:bg-[#152e2b] border-t border-gray-200 dark:border-gray-800 mt-12">
+    <div class="max-w-[1600px] mx-auto px-4 py-12 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 text-sm">
+        <div class="col-span-2 lg:col-span-1">
+            <a class="flex items-center gap-2 mb-4" href="index.html">
+                <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-background-dark">
+                    <span class="material-icons text-sm">shopping_bag</span>
+                </div>
+                <span class="text-xl font-bold tracking-tight text-gray-900 dark:text-white">Cairo<span class="text-primary">Cart</span></span>
+            </a>
+            <p class="text-gray-500 dark:text-gray-400 mb-4">The premium destination for all your shopping needs.</p>
+        </div>
+        <div>
+            <h4 class="font-bold text-gray-900 dark:text-white mb-4 uppercase text-xs tracking-wider">Shop</h4>
+            <ul class="space-y-2 text-gray-600 dark:text-gray-400">
+                <li><a class="hover:text-primary" href="shop.html">Electronics</a></li>
+                <li><a class="hover:text-primary" href="shop.html">Computers</a></li>
+
+            </ul>
+        </div>
+        <div>
+            <h4 class="font-bold text-gray-900 dark:text-white mb-4 uppercase text-xs tracking-wider">Support</h4>
+            <ul class="space-y-2 text-gray-600 dark:text-gray-400">
+                <li><a class="hover:text-primary" href="support.html">Contact Us</a></li>
+                <li><a class="hover:text-primary" href="support.html">FAQs</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="font-bold text-gray-900 dark:text-white mb-4 uppercase text-xs tracking-wider">Account</h4>
+            <ul class="space-y-2 text-gray-600 dark:text-gray-400">
+                <li><a class="hover:text-primary" href="login.html">My Profile</a></li>
+                <li><a class="hover:text-primary" href="track-order.html">Orders</a></li>
+                <li><a class="hover:text-primary" href="wishlist.html">Wishlist</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="font-bold text-gray-900 dark:text-white mb-4 uppercase text-xs tracking-wider">Download App</h4>
+            <p class="text-gray-500 dark:text-gray-400 mb-4 text-xs">Get access to exclusive offers on our mobile app.</p>
+        </div>
+    </div>
+    <div class="border-t border-gray-200 dark:border-gray-800 py-6 text-center text-sm text-gray-500 dark:text-gray-500">
+        <p>© 2023 Cairo Cart Inc. All rights reserved.</p>
+    </div>
+</footer>
+<script>
+    (function () {
+        const transparentPixel = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==";
+
+        document.querySelectorAll("img").forEach((img) => {
+            if (!img.getAttribute("src")) {
+                img.style.display = "none";
+            }
+        });
+
+        document.addEventListener("error", function (event) {
+            const target = event.target;
+            if (target && target.tagName === "IMG") {
+                target.onerror = null;
+                target.src = transparentPixel;
+                target.style.display = "none";
+            }
+        }, true);
+    })();
+</script>
+<script src="catalog-search.js"></script>
+</body></html>

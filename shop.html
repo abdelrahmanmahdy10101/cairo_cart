@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Cairo Cart - Shop</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ecda",
+                        "primary-dark": "#0ebcb0",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#102220",
+                        "accent-orange": "#f97316",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background-color: #e5e7eb; border-radius: 20px; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-100 min-h-screen flex flex-col">
+<!-- Header / Navbar -->
+<header class="bg-white dark:bg-[#152e2b] shadow-sm sticky top-0 z-50">
+    <div class="bg-background-dark text-white text-xs py-1.5 px-4 hidden md:block">
+        <div class="max-w-[1600px] mx-auto flex justify-between items-center">
+            <div class="flex space-x-4">
+                <span>Call Us: +20 123 456 7890</span>
+                <span>English</span>
+            </div>
+            <div class="flex space-x-4">
+                
+                <a class="hover:text-primary transition-colors" href="index.html">Track Order</a>
+                <a class="hover:text-primary transition-colors" href="index.html">Help Center</a>
+            </div>
+        </div>
+    </div>
+    <div class="border-b border-gray-100 dark:border-gray-800">
+        <div class="max-w-[1600px] mx-auto px-4 py-3 flex items-center justify-between gap-6">
+            <a class="flex-shrink-0 flex items-center gap-2 group" href="index.html">
+                <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-background-dark">
+                    <span class="material-icons">shopping_bag</span>
+                </div>
+                <span class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white group-hover:text-primary transition-colors">Cairo<span class="text-primary">Cart</span></span>
+            </a>
+            <div class="flex-1 max-w-3xl relative hidden md:block">
+                <div class="flex">
+                    <div class="relative w-full">
+                        <input class="block p-2.5 w-full z-20 text-sm text-gray-900 bg-gray-50 rounded-lg border-l-gray-50 border-l-2 border border-gray-300 focus:ring-primary focus:border-primary dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:border-primary" id="search-dropdown" placeholder="Search for products, brands and categories..." required="" type="search"/>
+                        <button class="absolute top-0 right-0 p-2.5 text-sm font-medium h-full text-background-dark bg-primary rounded-r-lg hover:bg-primary-dark focus:ring-4 focus:outline-none focus:ring-primary/30" type="submit">
+                            <span class="material-icons">search</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center space-x-6 flex-shrink-0">
+                <a class="flex flex-col items-center group" href="login.html">
+                    <span class="material-icons text-gray-600 dark:text-gray-300 group-hover:text-primary transition-colors">person_outline</span>
+                    <span class="text-xs font-medium mt-1">Sign In</span>
+                </a>
+                                <a class="flex flex-col items-center group relative" href="wishlist.html">
+                    <span class="material-icons text-gray-600 dark:text-gray-300 group-hover:text-primary transition-colors">favorite_border</span>
+                    <span class="text-xs font-medium mt-1">Wishlist</span>
+                    <span class="absolute -top-1 -right-1 w-4 h-4 bg-accent-orange text-white text-[10px] flex items-center justify-center rounded-full">0</span>
+                </a>
+                <a class="flex flex-col items-center group relative" href="cart.html">
+                    <span class="material-icons text-gray-600 dark:text-gray-300 group-hover:text-primary transition-colors">shopping_cart</span>
+                    <span class="text-xs font-medium mt-1">Cart</span>
+                    <span class="absolute -top-1 -right-1 w-4 h-4 bg-primary text-background-dark text-[10px] font-bold flex items-center justify-center rounded-full">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="bg-white dark:bg-[#152e2b] border-b border-gray-200 dark:border-gray-800 hidden md:block">
+        <div class="max-w-[1600px] mx-auto px-4 flex items-center space-x-8 text-sm font-medium text-gray-600 dark:text-gray-300 py-2">
+            <a class="hover:text-primary" href="index.html">Home</a>
+            <a class="flex items-center text-primary font-bold gap-1 hover:text-primary-dark" href="shop.html">
+                <span class="material-icons text-base">menu</span>
+                All Categories
+            </a>
+            <a class="hover:text-primary" href="deals.html">Today's Deals</a>
+            <a class="hover:text-primary" href="support.html">Customer Service</a>
+
+            <div class="flex-grow"></div>
+            <a class="text-accent-orange font-bold hover:underline" href="prime.html">New: Cairo Prime</a>
+        </div>
+    </div>
+</header>
+<main class="flex-grow max-w-[1600px] mx-auto w-full px-4 py-6">
+    <div class="flex flex-col md:flex-row gap-8">
+        <!-- Sidebar Filters -->
+        <aside class="w-full md:w-64 flex-shrink-0">
+            <div class="bg-white dark:bg-[#152e2b] p-4 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 sticky top-24">
+                <h3 class="font-bold text-lg mb-4">Categories</h3>
+                <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400" id="category-list">
+                    <li class="text-gray-400 text-sm">Loading categories...</li>
+                </ul>
+
+                <hr class="my-6 border-gray-100 dark:border-gray-800">
+                
+                <h3 class="font-bold text-lg mb-4">Price Range</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" name="price_range" value="0-1000" onchange="renderProducts()" class="rounded border-gray-300 text-primary focus:ring-primary">
+                        <span class="text-sm text-gray-600 dark:text-gray-400">Under EGP 1,000</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" name="price_range" value="1000-5000" onchange="renderProducts()" class="rounded border-gray-300 text-primary focus:ring-primary">
+                        <span class="text-sm text-gray-600 dark:text-gray-400">EGP 1,000 - 5,000</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" name="price_range" value="5000-10000" onchange="renderProducts()" class="rounded border-gray-300 text-primary focus:ring-primary">
+                        <span class="text-sm text-gray-600 dark:text-gray-400">EGP 5,000 - 10,000</span>
+                    </label>
+                     <label class="flex items-center space-x-2">
+                        <input type="checkbox" name="price_range" value="10000-20000" onchange="renderProducts()" class="rounded border-gray-300 text-primary focus:ring-primary">
+                        <span class="text-sm text-gray-600 dark:text-gray-400">EGP 10,000 - 20,000</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" name="price_range" value="20000-1000000" onchange="renderProducts()" class="rounded border-gray-300 text-primary focus:ring-primary">
+                        <span class="text-sm text-gray-600 dark:text-gray-400">Above EGP 20,000</span>
+                    </label>
+                </div>
+
+                <hr class="my-6 border-gray-100 dark:border-gray-800">
+
+                <h3 class="font-bold text-lg mb-4">Minimum Rating</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-2">
+                        <input checked type="radio" name="rating_min" value="0" onchange="renderProducts()" class="border-gray-300 text-primary focus:ring-primary">
+                        <span class="text-sm text-gray-600 dark:text-gray-400">All ratings</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="radio" name="rating_min" value="4" onchange="renderProducts()" class="border-gray-300 text-primary focus:ring-primary">
+                        <span class="text-sm text-gray-600 dark:text-gray-400">4 stars & up</span>
+                    </label>
+                    <label class="flex items-center space-x-2">
+                        <input type="radio" name="rating_min" value="4.5" onchange="renderProducts()" class="border-gray-300 text-primary focus:ring-primary">
+                        <span class="text-sm text-gray-600 dark:text-gray-400">4.5 stars & up</span>
+                    </label>
+                </div>
+
+                <hr class="my-6 border-gray-100 dark:border-gray-800">
+
+                <div class="flex items-center justify-between mb-4 gap-3">
+                    <h3 class="font-bold text-lg">Brands</h3>
+                    <button type="button" onclick="resetAllProductFilters()" class="text-xs font-semibold text-primary hover:underline">Clear filters</button>
+                </div>
+                <div class="space-y-2 max-h-64 overflow-y-auto custom-scrollbar pr-1" id="brand-filter-list">
+                    <p class="text-sm text-gray-400">Loading brands...</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Product Grid -->
+        <div class="flex-1">
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <h1 class="text-2xl font-bold capitalize" id="page-title">All Products</h1>
+                    <p class="text-sm text-gray-500" id="result-count">Showing all products</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-sm text-gray-500">Sort by:</span>
+                    <select id="sort-select" onchange="renderProducts()" class="text-sm border-gray-300 rounded-lg focus:ring-primary focus:border-primary dark:bg-gray-800 dark:border-gray-700">
+                        <option value="featured">Featured</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="newest">Newest Arrivals</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Products Container -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Products will be injected here by JavaScript -->
+            </div>
+            
+             <!-- Empty State (Hidden by default) -->
+            <div id="empty-state" class="hidden text-center py-20">
+                <span class="material-icons text-6xl text-gray-300 mb-4">search_off</span>
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white">No products found</h3>
+                <p class="text-gray-500 dark:text-gray-400">Try selecting a different category.</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    const CATALOG_CONFIG = {
+        productsEndpoint: (window.AUTH_CONFIG && window.AUTH_CONFIG.catalogProductsEndpoint) || "http://localhost:5001/api/catalog/products",
+        categoriesEndpoint: (window.AUTH_CONFIG && window.AUTH_CONFIG.catalogCategoriesEndpoint) || "http://localhost:5001/api/catalog/categories",
+    };
+    let isBackendCatalogReady = false;
+    let latestSearchQuery = "";
+    let categoriesCache = [
+        { key: "all", label: "All Products", count: 0 },
+        { key: "electronics", label: "Electronics", count: 0 },
+        { key: "computers", label: "Computers", count: 0 },
+        { key: "home-living", label: "Home & Living", count: 0 },
+        { key: "fashion", label: "Fashion", count: 0 },
+        { key: "beauty", label: "Beauty", count: 0 },
+        { key: "sports", label: "Sports & Outdoors", count: 0 },
+    ];
+
+    // 1. Define the Mock Data - 50 Products
+    let products = [
+        // --- Flash Deals (From Deals Page) ---
+        { id: 101, name: "Apple Watch Series 9 GPS 41mm Midnight Aluminum Case", brand: "Apple", category: "electronics", price: 10580.00, image: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500&q=80", rating: 4.8, reviews: 1200, discount: 25 },
+        { id: 102, name: "Apple AirPods Pro (2nd Generation) with MagSafe Case", brand: "Apple", category: "electronics", price: 4980.00, image: "https://images.unsplash.com/photo-1603351154351-5cf23309275b?w=500&q=80", rating: 5.0, reviews: 8500, discount: 20 },
+        { id: 103, name: "Garmin Venu 2 Plus GPS Smartwatch Slate", brand: "Garmin", category: "electronics", price: 8999.80, image: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=500&q=80", rating: 4.5, reviews: 420, discount: 10 },
+        { id: 104, name: "Sony DualSense Wireless Controller for PS5", brand: "Sony", category: "electronics", price: 1499.80, image: "https://images.unsplash.com/photo-1606318801954-d46d46d3360a?w=500&q=80", rating: 4.7, reviews: 5600, discount: 8 },
+
+        // --- Electronics (1-8) ---
+        { id: 1, name: "Wireless Noise-Cancelling Headphones", brand: "Sony", category: "electronics", price: 5999.80, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80", rating: 4.8, reviews: 128, discount: 20 },
+        { id: 2, name: "4K Action Camera Waterproof", brand: "GoPro", category: "electronics", price: 2990.00, image: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500&q=80", rating: 4.5, reviews: 85, discount: 15 },
+        { id: 3, name: "Bluetooth Portable Speaker", brand: "JBL", category: "electronics", price: 1199.80, image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500&q=80", rating: 4.2, reviews: 340 },
+        { id: 4, name: "Professional DSLR Camera Body", brand: "Canon", category: "electronics", price: 25980.00, image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500&q=80", rating: 4.9, reviews: 56, discount: 10 },
+        { id: 5, name: "Gaming Console 500GB", brand: "Sony", category: "electronics", price: 9980.00, image: "https://images.unsplash.com/photo-1481434051968-3796e772ea81?w=500&q=80", rating: 4.8, reviews: 890 },
+        { id: 6, name: "65-inch 4K Smart TV", brand: "Samsung", category: "electronics", price: 15980.00, image: "https://images.unsplash.com/photo-1593784991095-a20506948430?w=500&q=80", rating: 4.6, reviews: 210, discount: 25 },
+        { id: 7, name: "VR Headset", brand: "Oculus", category: "electronics", price: 5980.00, image: "https://images.unsplash.com/photo-1622979135228-5b1ed3172c91?w=500&q=80", rating: 4.7, reviews: 150 },
+        { id: 8, name: "Drone with 4K Camera", brand: "DJI", category: "electronics", price: 17980.00, image: "https://images.unsplash.com/photo-1507582020474-9a35b7d455d3?w=500&q=80", rating: 4.8, reviews: 95 },
+
+        // --- Computers (9-16) ---
+        { id: 9, name: "Ultra-Slim Laptop 13-inch", brand: "Dell", category: "computers", price: 19980.00, image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&q=80", rating: 4.7, reviews: 210, discount: 12 },
+        { id: 10, name: "27-inch 4K Monitor", brand: "LG", category: "computers", price: 6999.80, image: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=500&q=80", rating: 4.6, reviews: 112 },
+        { id: 11, name: "Mechanical Gaming Keyboard", brand: "Razer", category: "computers", price: 1799.80, image: "https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?w=500&q=80", rating: 4.8, reviews: 455, discount: 30 },
+        { id: 12, name: "Wireless Ergonomic Mouse", brand: "Logitech", category: "computers", price: 900.00, image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=500&q=80", rating: 4.3, reviews: 89, discount: 28 },
+        { id: 13, name: "Pro Tablet 11-inch", brand: "Apple", category: "computers", price: 15980.00, image: "https://images.unsplash.com/photo-1585790050230-5dd28404ccb9?w=500&q=80", rating: 4.9, reviews: 320 },
+        { id: 14, name: "External SSD 1TB", brand: "Samsung", category: "computers", price: 2580.00, image: "https://images.unsplash.com/photo-1628151016008-5491f6874e0f?w=500&q=80", rating: 4.8, reviews: 156, discount: 40 },
+        { id: 15, name: "Graphics Card RTX 4080", brand: "NVIDIA", category: "computers", price: 23980.00, image: "https://images.unsplash.com/photo-1591488320449-011701bb6704?w=500&q=80", rating: 4.9, reviews: 80 },
+        { id: 16, name: "High-Performance Router", brand: "Asus", category: "computers", price: 3980.00, image: "https://images.unsplash.com/photo-1544197150-b99a580bb7f8?w=500&q=80", rating: 4.5, reviews: 230 },
+
+        // --- Fashion (24-32) ---
+        { id: 24, name: "Classic Leather Watch", brand: "Fossil", category: "fashion", price: 3980.00, image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500&q=80", rating: 4.7, reviews: 67, discount: 35 },
+        { id: 25, name: "Designer Sunglasses", brand: "Ray-Ban", category: "fashion", price: 3000.00, image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500&q=80", rating: 4.4, reviews: 45 },
+        { id: 26, name: "Running Sneakers", brand: "Nike", category: "fashion", price: 2400.00, image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80", rating: 4.8, reviews: 450 },
+        { id: 27, name: "Leather Backpack", brand: "Herschel", category: "fashion", price: 1700.00, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&q=80", rating: 4.5, reviews: 78 },
+        { id: 28, name: "Denim Jacket", brand: "Levi's", category: "fashion", price: 1790.00, image: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=500&q=80", rating: 4.6, reviews: 120 },
+        { id: 29, name: "Cotton Hoodie", brand: "Champion", category: "fashion", price: 1100.00, image: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=500&q=80", rating: 4.4, reviews: 200 },
+        { id: 30, name: "Summer Dress", brand: "Zara", category: "fashion", price: 998.00, image: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500&q=80", rating: 4.3, reviews: 85, discount: 20 },
+        { id: 31, name: "Men's Formal Suit", brand: "Hugo Boss", category: "fashion", price: 9980.00, image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=500&q=80", rating: 4.8, reviews: 30 },
+        { id: 32, name: "Canvas Tote Bag", brand: "Madewell", category: "fashion", price: 700.00, image: "https://images.unsplash.com/photo-1597484661643-2f6f332063f3?w=500&q=80", rating: 4.2, reviews: 55 },
+
+        // --- Home & Living (33-41) ---
+        { id: 33, name: "Modern Table Lamp", brand: "Article", category: "home-living", price: 900.00, image: "https://images.unsplash.com/photo-1507473888900-52e1adad54cd?w=500&q=80", rating: 4.6, reviews: 88 },
+        { id: 34, name: "Ceramic Vase Set", brand: "West Elm", category: "home-living", price: 680.00, image: "https://images.unsplash.com/photo-1612196808214-b7e239e5f6b7?w=500&q=80", rating: 4.8, reviews: 42 },
+        { id: 35, name: "Soft Throw Blanket", brand: "Pottery Barn", category: "home-living", price: 599.80, image: "https://images.unsplash.com/photo-1580301762395-9c64265e9c5d?w=500&q=80", rating: 4.9, reviews: 150 },
+        { id: 36, name: "Velvet Accent Chair", brand: "Wayfair", category: "home-living", price: 3780.00, image: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=500&q=80", rating: 4.5, reviews: 65, discount: 15 },
+        { id: 37, name: "Wooden Coffee Table", brand: "IKEA", category: "home-living", price: 2580.00, image: "https://images.unsplash.com/photo-1532372320572-cda25653a26d?w=500&q=80", rating: 4.4, reviews: 200 },
+        { id: 38, name: "Potted Indoor Plant", brand: "The Sill", category: "home-living", price: 500.00, image: "https://images.unsplash.com/photo-1520412099551-62b6bafeb5bb?w=500&q=80", rating: 4.7, reviews: 300 },
+        { id: 39, name: "Luxury Bed Sheets", brand: "Brooklinen", category: "home-living", price: 2980.00, image: "https://images.unsplash.com/photo-1522771753035-7a5887592a84?w=500&q=80", rating: 4.8, reviews: 500, discount: 25 },
+        { id: 40, name: "Aromatherapy Diffuser", brand: "Muji", category: "home-living", price: 790.00, image: "https://images.unsplash.com/photo-1602928321679-560bb453f190?w=500&q=80", rating: 4.6, reviews: 120 },
+        { id: 41, name: "Wall Art Abstract", brand: "Society6", category: "home-living", price: 1500.00, image: "https://images.unsplash.com/photo-1582201943021-e8e6444cf12d?w=500&q=80", rating: 4.5, reviews: 40 },
+
+        // --- Beauty (42-45) ---
+        { id: 42, name: "Luxury Face Cream", brand: "La Mer", category: "beauty", price: 7000.00, image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500&q=80", rating: 4.9, reviews: 200, discount: 10 },
+        { id: 43, name: "Matte Lipstick Set", brand: "MAC", category: "beauty", price: 900.00, image: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=500&q=80", rating: 4.7, reviews: 340 },
+        { id: 44, name: "Organic Shampoo", brand: "Aesop", category: "beauty", price: 700.00, image: "https://images.unsplash.com/photo-1626015565561-bf96b7973c71?w=500&q=80", rating: 4.5, reviews: 110 },
+        { id: 45, name: "Perfume Eau de Parfum", brand: "Chanel", category: "beauty", price: 2700.00, image: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=500&q=80", rating: 4.8, reviews: 560 },
+
+        // --- Sports & Outdoors (46-50) ---
+        { id: 46, name: "Yoga Mat Non-Slip", brand: "Lululemon", category: "sports", price: 1360.00, image: "https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=500&q=80", rating: 4.9, reviews: 800, discount: 15 },
+        { id: 47, name: "Dumbbell Set 20lbs", brand: "Bowflex", category: "sports", price: 1199.80, image: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500&q=80", rating: 4.6, reviews: 200 },
+        { id: 48, name: "Hiking Backpack 40L", brand: "Osprey", category: "sports", price: 2800.00, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&q=80", rating: 4.8, reviews: 150 },
+        { id: 49, name: "Running Water Bottle", brand: "Hydro Flask", category: "sports", price: 700.00, image: "https://images.unsplash.com/photo-1602143407151-011141959809?w=500&q=80", rating: 4.7, reviews: 1200 },
+        { id: 50, name: "Tennis Racket Pro", brand: "Wilson", category: "sports", price: 3780.00, image: "https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?w=500&q=80", rating: 4.8, reviews: 90 },        
+        // --- Extra Flash Deals (Synced from Deals Page) ---
+        { id: 51, name: "Bluetooth Party Speaker", brand: "JBL", category: "electronics", price: 3799.80, image: "https://images.unsplash.com/photo-1589003077984-894e133dabab?w=500&q=80", rating: 4.6, reviews: 311, discount: 22 },
+        { id: 52, name: "Portable Mini Projector", brand: "Anker", category: "electronics", price: 6980.00, image: "https://images.unsplash.com/photo-1571415060716-baff5f717c37?w=500&q=80", rating: 4.4, reviews: 129, discount: 18 },
+        { id: 53, name: "Slim Fit Denim Jacket", brand: "Levi's", category: "fashion", price: 1980.00, image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500&q=80", rating: 4.7, reviews: 178, discount: 35 },
+        { id: 54, name: "Running Sneakers", brand: "Adidas", category: "fashion", price: 2580.00, image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80", rating: 4.8, reviews: 540, discount: 32 },
+        { id: 55, name: "Minimal Table Lamp", brand: "IKEA", category: "home-living", price: 780.00, image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500&q=80", rating: 4.4, reviews: 291, discount: 18 },
+        { id: 56, "name": "Air Purifier Pro", brand: "Levoit", category: "electronics", price: 4580.00, image: "https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=500&q=80", rating: 4.6, reviews: 364, discount: 27 },
+        { id: 57, name: "Vitamin C Brightening Serum", brand: "The Ordinary", category: "beauty", price: 480.00, image: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=500&q=80", rating: 4.7, reviews: 982, discount: 22 },
+        { id: 58, name: "Hydrating Sheet Mask Pack", brand: "Innisfree", category: "beauty", price: 380.00, image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500&q=80", rating: 4.5, reviews: 430, discount: 15 },
+        { id: 59, name: "Adjustable Dumbbell Set", brand: "Bowflex", category: "sports", price: 7980.00, image: "https://images.unsplash.com/photo-1517963879433-6ad2b056d712?w=500&q=80", rating: 4.8, reviews: 220, discount: 25 },
+        { id: 60, name: "Fitness Tracker Band", brand: "Fitbit", category: "sports", price: 2580.00, image: "https://images.unsplash.com/photo-1576243345690-4e4b79b63288?w=500&q=80", rating: 4.6, reviews: 701, discount: 20 },
+        { id: 61, name: "27-inch 165Hz Gaming Monitor", brand: "MSI", "category": "computers", "price": 5980.00, image: "https://images.unsplash.com/photo-1546538915-a9e2c8d9d77e?w=500&q=80", rating: 4.7, reviews: 273, discount: 20 }    ];
+
+    const FLASH_DEAL_PRODUCT_NAMES = new Set([
+        "Apple Watch Series 9 GPS 41mm Midnight Aluminum Case",
+        "Apple AirPods Pro (2nd Generation) with MagSafe Case",
+        "Garmin Venu 2 Plus GPS Smartwatch Slate",
+        "Sony DualSense Wireless Controller for PS5",
+        "Wireless Noise-Cancelling Headphones",
+        "4K Action Camera Waterproof",
+        "Professional DSLR Camera Body",
+        "65-inch 4K Smart TV",
+        "Ultra-Slim Laptop 13-inch",
+        "Mechanical Gaming Keyboard",
+        "Wireless Ergonomic Mouse",
+        "External SSD 1TB",
+        "Classic Leather Watch",
+        "Summer Dress",
+        "Velvet Accent Chair",
+        "Luxury Bed Sheets",
+        "Luxury Face Cream",
+        "Yoga Mat Non-Slip",
+        "Bluetooth Party Speaker",
+        "Portable Mini Projector",
+        "Slim Fit Denim Jacket",
+        "Running Sneakers",
+        "Minimal Table Lamp",
+        "Air Purifier Pro",
+        "Vitamin C Brightening Serum",
+        "Hydrating Sheet Mask Pack",
+        "Adjustable Dumbbell Set",
+        "Fitness Tracker Band",
+        "27-inch 165Hz Gaming Monitor"
+    ]);
+
+    products = products.map((product) => ({
+        ...product,
+        discount: FLASH_DEAL_PRODUCT_NAMES.has(product.name) ? Number(product.discount || 0) : 0,
+    }));
+
+    // 2. Function to Get Query Parameter
+    function getQueryParam(param) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(param);
+    }
+
+    function getCurrentCategory() {
+        return (getQueryParam("category") || "all").toLowerCase();
+    }
+
+    function getCurrentSearchQuery() {
+        return (getQueryParam("q") || "").trim();
+    }
+
+    function setCurrentCategory(category) {
+        const params = new URLSearchParams(window.location.search);
+        params.set("category", category);
+        const nextUrl = `${window.location.pathname}?${params.toString()}`;
+        window.history.pushState({}, "", nextUrl);
+    }
+
+    function setCurrentSearchQuery(query, historyMode = "replace") {
+        const params = new URLSearchParams(window.location.search);
+        const trimmed = (query || "").trim();
+        if (trimmed) {
+            params.set("q", trimmed);
+        } else {
+            params.delete("q");
+        }
+        const nextUrl = params.toString() ? `${window.location.pathname}?${params.toString()}` : window.location.pathname;
+        if (historyMode === "push") {
+            window.history.pushState({}, "", nextUrl);
+        } else {
+            window.history.replaceState({}, "", nextUrl);
+        }
+    }
+
+    function renderCategoryMenu(activeCategory) {
+        const categoryList = document.getElementById("category-list");
+        if (!categoryList) {
+            return;
+        }
+
+        categoryList.innerHTML = categoriesCache
+            .map((category) => {
+                const isActive = category.key === activeCategory;
+                const emphasis = isActive ? "text-primary font-bold" : "";
+                const countText = Number.isInteger(category.count) ? ` (${category.count})` : "";
+                return `
+                    <li>
+                        <a href="shop.html?category=${category.key}" data-category-link="true" data-category-key="${category.key}" class="block hover:text-primary transition-colors ${emphasis}">
+                            ${category.label}${countText}
+                        </a>
+                    </li>
+                `;
+            })
+            .join("");
+    }
+
+    function syncDisplayedProductCount() {
+        const grid = document.getElementById("product-grid");
+        const count = document.getElementById("result-count");
+        const activeCategory = getCurrentCategory();
+        if (!grid || !count) {
+            return;
+        }
+
+        const visibleCount = grid.querySelectorAll('[data-product-card="true"]').length;
+        count.textContent = `Showing ${visibleCount} results`;
+
+        if (!latestSearchQuery) {
+            const categoryEntry = categoriesCache.find((item) => item.key === activeCategory);
+            if (categoryEntry) {
+                categoryEntry.count = visibleCount;
+            }
+
+            if (activeCategory === "all") {
+                const allEntry = categoriesCache.find((item) => item.key === "all");
+                if (allEntry) {
+                    allEntry.count = visibleCount;
+                }
+            }
+
+            renderCategoryMenu(activeCategory);
+        }
+    }
+
+    function getSelectedPriceRanges() {
+        return Array.from(document.querySelectorAll('input[name="price_range"]:checked')).map((checkbox) => {
+            const parts = checkbox.value.split("-");
+            return { min: Number(parts[0]), max: Number(parts[1]) };
+        });
+    }
+
+    function getSelectedBrands() {
+        return Array.from(document.querySelectorAll('input[name="brand_filter"]:checked')).map((checkbox) => checkbox.value);
+    }
+
+    function getSelectedMinimumRating() {
+        const selected = document.querySelector('input[name="rating_min"]:checked');
+        return selected ? Number(selected.value) : 0;
+    }
+
+    function renderBrandFilterOptions(productPool) {
+        const brandList = document.getElementById("brand-filter-list");
+        if (!brandList) {
+            return;
+        }
+
+        const previouslySelectedBrands = new Set(getSelectedBrands());
+        const brandCounts = new Map();
+
+        productPool.forEach((product) => {
+            const brand = (product.brand || "").trim();
+            if (!brand) {
+                return;
+            }
+            brandCounts.set(brand, (brandCounts.get(brand) || 0) + 1);
+        });
+
+        const sortedBrands = Array.from(brandCounts.entries()).sort((left, right) => {
+            return left[0].localeCompare(right[0]);
+        });
+
+        if (!sortedBrands.length) {
+            brandList.innerHTML = '<p class="text-sm text-gray-400">No brands available.</p>';
+            return;
+        }
+
+        brandList.innerHTML = sortedBrands
+            .map(([brand, count]) => {
+                const isChecked = previouslySelectedBrands.has(brand) ? "checked" : "";
+                return `
+                    <label class="flex items-center justify-between gap-3">
+                        <span class="flex items-center space-x-2">
+                            <input type="checkbox" name="brand_filter" value="${brand}" ${isChecked} onchange="renderProducts()" class="rounded border-gray-300 text-primary focus:ring-primary">
+                            <span class="text-sm text-gray-600 dark:text-gray-400">${brand}</span>
+                        </span>
+                        <span class="text-xs text-gray-400">${count}</span>
+                    </label>
+                `;
+            })
+            .join("");
+    }
+
+    function resetAllProductFilters() {
+        document.querySelectorAll('input[name="price_range"]').forEach((checkbox) => {
+            checkbox.checked = false;
+        });
+        const defaultRating = document.querySelector('input[name="rating_min"][value="0"]');
+        if (defaultRating) {
+            defaultRating.checked = true;
+        }
+        document.querySelectorAll('input[name="brand_filter"]').forEach((checkbox) => {
+            checkbox.checked = false;
+        });
+        renderProducts(getCurrentSearchQuery());
+    }
+
+    function setupCategoryNavigation() {
+        const categoryList = document.getElementById("category-list");
+        if (!categoryList) {
+            return;
+        }
+
+        categoryList.addEventListener("click", (event) => {
+            const link = event.target.closest("[data-category-link='true']");
+            if (!link) {
+                return;
+            }
+
+            event.preventDefault();
+            const category = link.getAttribute("data-category-key") || "all";
+            setCurrentCategory(category);
+            renderProducts(latestSearchQuery);
+        });
+    }
+
+    async function fetchCatalogCategories() {
+        const response = await fetch(CATALOG_CONFIG.categoriesEndpoint);
+        if (!response.ok) {
+            throw new Error("Unable to load categories.");
+        }
+        const body = await response.json();
+        if (Array.isArray(body.categories) && body.categories.length > 0) {
+            categoriesCache = body.categories;
+        }
+    }
+
+    async function fetchProductsFromBackend(category, searchQuery) {
+        const params = new URLSearchParams();
+        if (category && category !== "all") {
+            params.set("category", category);
+        }
+        if (searchQuery) {
+            params.set("q", searchQuery);
+        }
+
+        const url = `${CATALOG_CONFIG.productsEndpoint}?${params.toString()}`;
+        const response = await fetch(url);
+        if (!response.ok) {
+            throw new Error("Unable to load products.");
+        }
+
+        const body = await response.json();
+        if (Array.isArray(body.products)) {
+            return body.products;
+        }
+        return [];
+    }
+
+    function buildProductDetailsUrl(product) {
+        const params = new URLSearchParams({
+            name: product.name,
+            brand: product.brand,
+            category: product.category,
+            price: product.price.toFixed(2),
+            image: product.image,
+            rating: product.rating,
+            reviews: product.reviews
+        });
+        return `productdetails.html?${params.toString()}`;
+    }
+
+    // 4. Render Products
+    async function renderProducts(searchQuery = null) {
+        latestSearchQuery = typeof searchQuery === "string" ? searchQuery.trim() : getCurrentSearchQuery();
+        const category = getCurrentCategory();
+        const grid = document.getElementById('product-grid');
+        const title = document.getElementById('page-title');
+        const count = document.getElementById('result-count');
+        const emptyState = document.getElementById('empty-state');
+        const emptyTitle = emptyState ? emptyState.querySelector('h3') : null;
+        const emptyDescription = emptyState ? emptyState.querySelector('p') : null;
+        renderCategoryMenu(category);
+
+        let backendProducts = [];
+        try {
+            backendProducts = await fetchProductsFromBackend(category, latestSearchQuery);
+            if (backendProducts.length > 0) {
+                isBackendCatalogReady = true;
+            }
+        } catch (error) {
+            isBackendCatalogReady = false;
+        }
+
+        // Filter Data
+        let filteredProducts = isBackendCatalogReady ? backendProducts : products;
+
+        // In fallback mode (no backend), category/search filtering stays local.
+        if (!isBackendCatalogReady && category !== "all") {
+            filteredProducts = filteredProducts.filter((p) => p.category === category);
+        }
+        if (!isBackendCatalogReady && latestSearchQuery) {
+            filteredProducts = filteredProducts.filter((p) =>
+                p.name.toLowerCase().includes(latestSearchQuery) ||
+                p.brand.toLowerCase().includes(latestSearchQuery) ||
+                p.category.toLowerCase().includes(latestSearchQuery)
+            );
+        }
+
+        renderBrandFilterOptions(filteredProducts);
+
+        if (latestSearchQuery) {
+            title.textContent = `Search Results: "${latestSearchQuery}"`;
+        } else if (category !== "all") {
+            const active = categoriesCache.find((c) => c.key === category);
+            title.textContent = active ? active.label : category.replace(/-/g, " ");
+        } else {
+            title.textContent = "All Products";
+        }
+
+        // Apply Price Filter
+        const selectedRanges = getSelectedPriceRanges();
+        if (selectedRanges.length > 0) {
+            filteredProducts = filteredProducts.filter(p => {
+                const effectivePrice = p.discount ? p.price * (1 - p.discount/100) : p.price;
+                return selectedRanges.some(range => effectivePrice >= range.min && effectivePrice <= range.max);
+            });
+        }
+
+        const minimumRating = getSelectedMinimumRating();
+        if (minimumRating > 0) {
+            filteredProducts = filteredProducts.filter((product) => Number(product.rating || 0) >= minimumRating);
+        }
+
+        const selectedBrands = getSelectedBrands();
+        if (selectedBrands.length > 0) {
+            filteredProducts = filteredProducts.filter((product) => selectedBrands.includes(product.brand));
+        }
+
+        // --- Sorting Logic Start ---
+        const sortValue = document.getElementById('sort-select').value;
+        if (sortValue) {
+            filteredProducts.sort((a, b) => {
+                const priceA = a.discount ? a.price * (1 - a.discount / 100) : a.price;
+                const priceB = b.discount ? b.price * (1 - b.discount / 100) : b.price;
+
+                if (sortValue === 'price-asc') {
+                    return priceA - priceB;
+                } else if (sortValue === 'price-desc') {
+                    return priceB - priceA;
+                } else if (sortValue === 'newest') {
+                    return b.id - a.id;
+                }
+                return 0; // Default: Featured (no specific sort)
+            });
+        }
+        // --- Sorting Logic End ---
+
+        count.textContent = `Showing ${filteredProducts.length} results`;
+        grid.innerHTML = ''; // Clear existing
+
+        if (filteredProducts.length === 0) {
+            if (emptyTitle) {
+                emptyTitle.textContent = latestSearchQuery ? 'No results found' : 'No products found';
+            }
+            if (emptyDescription) {
+                emptyDescription.textContent = latestSearchQuery
+                    ? `No products matched "${latestSearchQuery}". Try another keyword.`
+                    : 'Try selecting a different category.';
+            }
+            emptyState.classList.remove('hidden');
+            return;
+        } else {
+            emptyState.classList.add('hidden');
+        }
+
+        // Generate Cards
+        filteredProducts.forEach(product => {
+            // Calculate detailed prices if discount exists
+            let displayPrice = product.price;
+            let oldPriceHtml = '';
+            let discountBadgeHtml = '';
+
+            if (product.discount) {
+                const discountedPrice = product.price * (1 - product.discount / 100);
+                displayPrice = discountedPrice;
+                oldPriceHtml = `<span class="text-xs text-gray-400 line-through ml-2">EGP ${product.price.toFixed(2)}</span>`;
+                discountBadgeHtml = `<span class="absolute top-2 left-2 z-10 bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded">-${product.discount}%</span>`;
+            }
+
+            // Pass oldPrice/discount to details URL if needed
+            // NOTE: buildProductDetailsUrl might need updates if we care about passing these args
+            // For now, we rely on the product details page to infer or we could update the URL builder.
+            // Let's update the URL builder usage slightly in this block if possible, or leave as is.
+            // Since product details usually uses the price passed in URL, we should pass the DISPLAY price.
+            
+            // Re-build params carefully locally here to override price with discounted price
+            const params = new URLSearchParams({
+                name: product.name,
+                brand: product.brand,
+                category: product.category,
+                price: displayPrice.toFixed(2), // Use sale price
+                oldPrice: product.discount ? product.price.toFixed(2) : '',
+                discount: product.discount || '',
+                image: product.image,
+                rating: product.rating,
+                reviews: product.reviews
+            });
+            const productDetailsUrl = `productdetails.html?${params.toString()}`;
+
+            const card = document.createElement('div');
+            card.className = "bg-white dark:bg-[#152e2b] rounded-xl border border-gray-100 dark:border-gray-800 overflow-hidden hover:shadow-lg transition-all group";
+            card.setAttribute('data-product-card', 'true');
+            card.innerHTML = `
+                <div class="relative h-48 overflow-hidden bg-gray-100">
+                    <a href="${productDetailsUrl}" class="block w-full h-full">
+                        <img src="${product.image}" alt="${product.name}" data-remove-card-on-error="true" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </a>
+                    <div class="absolute top-3 left-3 flex flex-col gap-1">
+                        ${product.id % 3 === 0 && !product.discount ? '<span class="bg-accent-orange text-white text-[10px] font-bold px-2 py-1 rounded w-max">HOT</span>' : ''}
+                        ${discountBadgeHtml}
+                    </div>
+                    <button onclick="addToWishlist('${product.name.replace(/'/g, "\\'")}', ${displayPrice}, '${product.image}', '${product.category}')" class="absolute top-3 right-3 w-8 h-8 bg-white/80 dark:bg-black/50 rounded-full flex items-center justify-center hover:bg-white text-gray-500 hover:text-red-500 transition-colors">
+                        <span class="material-icons text-sm">favorite_border</span>
+                    </button>
+                    <!-- Brand Badge -->
+                    <div class="absolute bottom-0 left-0 bg-black/60 backdrop-blur-sm text-white text-xs px-3 py-1 font-medium rounded-tr-lg">
+                        ${product.brand}
+                    </div>
+                </div>
+                <div class="p-4">
+                    <div class="flex items-center gap-1 mb-2">
+                        <span class="material-icons text-yellow-400 text-sm">star</span>
+                        <span class="text-xs font-bold text-gray-700 dark:text-gray-300">${product.rating}</span>
+                        <span class="text-xs text-gray-400">(${product.reviews})</span>
+                        <span class="text-xs text-gray-300 mx-2">|</span>
+                         <span class="text-xs text-primary font-medium uppercase tracking-wide">${product.category.replace(/-/g, ' ')}</span>
+                    </div>
+                    <a href="${productDetailsUrl}" class="block text-base font-semibold text-gray-900 dark:text-white hover:text-primary mb-2 line-clamp-2">${product.name}</a>
+                    <div class="flex items-center justify-between mt-4">
+                        <div class="flex flex-col">
+                            <span class="text-lg font-bold text-gray-900 dark:text-white">EGP ${displayPrice.toFixed(2)}</span>
+                            ${oldPriceHtml}
+                        </div>
+                        <button onclick="addToCart('${product.name}', ${displayPrice})" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-800 text-primary flex items-center justify-center hover:bg-primary hover:text-background-dark transition-all">
+                            <span class="material-icons">add_shopping_cart</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+
+        syncDisplayedProductCount();
+    }
+
+    // 5. Simple Cart Logic (Visual Only)
+    // Wishlist Logic
+    function addToWishlist(name, price, image, category) {
+        let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+        
+        // Check if item already exists
+        const exists = wishlist.some(item => item.name === name);
+        
+        if (exists) {
+            alert(`${name} is already in your wishlist!`);
+            return;
+        }
+        
+        wishlist.push({ name, price, image, category });
+        localStorage.setItem('wishlist', JSON.stringify(wishlist));
+        
+        // Update badge
+        const badge = document.querySelector('a[href="wishlist.html"] span.absolute');
+        if(badge) badge.textContent = wishlist.length;
+        
+        alert(`${name} added to your wishlist!`);
+    }
+
+    async function addToCart(name, price) {
+        const product = products.find((item) => item.name === name) || {
+            id: Date.now(),
+            name,
+            price,
+            image: '',
+            category: 'uncategorized',
+            brand: '',
+        };
+
+        if (!window.CartClient) {
+            return;
+        }
+
+        await window.CartClient.addProductToCart(
+            {
+                id: product.id,
+                name: product.name,
+                price: price,
+                image: product.image,
+                category: product.category,
+                brand: product.brand,
+            },
+            1
+        );
+    }
+
+    // Run on Load
+    window.addEventListener('DOMContentLoaded', async () => {
+        setupCategoryNavigation();
+
+        try {
+            await fetchCatalogCategories();
+        } catch (error) {
+            // Keep local fallback menu if backend is unavailable.
+        }
+
+        const searchInput = document.getElementById('search-dropdown');
+        if (searchInput) {
+            searchInput.value = getCurrentSearchQuery();
+        }
+
+        renderCategoryMenu(getCurrentCategory());
+        await renderProducts(getCurrentSearchQuery());
+    });
+
+    window.addEventListener("popstate", () => {
+        const searchInput = document.getElementById('search-dropdown');
+        if (searchInput) {
+            searchInput.value = getCurrentSearchQuery();
+        }
+        renderCategoryMenu(getCurrentCategory());
+        renderProducts(getCurrentSearchQuery());
+    });
+
+    window.handleCatalogSearchInput = function (query) {
+        setCurrentSearchQuery(query, "replace");
+        renderProducts(query);
+    };
+
+    window.handleCatalogSearchSubmit = function (query) {
+        setCurrentSearchQuery(query, "push");
+        renderProducts(query);
+    };
+</script>
+<script src="cart-client.js"></script>
+<footer class="bg-white dark:bg-[#152e2b] border-t border-gray-200 dark:border-gray-800 mt-12">
+    <div class="max-w-[1600px] mx-auto px-4 py-12 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 text-sm">
+        <div class="col-span-2 lg:col-span-1">
+            <a class="flex items-center gap-2 mb-4" href="index.html">
+                <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-background-dark">
+                    <span class="material-icons text-sm">shopping_bag</span>
+                </div>
+                <span class="text-xl font-bold tracking-tight text-gray-900 dark:text-white">Cairo<span class="text-primary">Cart</span></span>
+            </a>
+            <p class="text-gray-500 dark:text-gray-400 mb-4">The premium destination for all your shopping needs.</p>
+        </div>
+        <div>
+            <h4 class="font-bold text-gray-900 dark:text-white mb-4 uppercase text-xs tracking-wider">Shop</h4>
+            <ul class="space-y-2 text-gray-600 dark:text-gray-400">
+                <li><a class="hover:text-primary" href="shop.html?category=electronics">Electronics</a></li>
+                <li><a class="hover:text-primary" href="shop.html?category=computers">Computers</a></li>
+
+            </ul>
+        </div>
+        <div>
+            <h4 class="font-bold text-gray-900 dark:text-white mb-4 uppercase text-xs tracking-wider">Support</h4>
+            <ul class="space-y-2 text-gray-600 dark:text-gray-400">
+                <li><a class="hover:text-primary" href="index.html">Contact Us</a></li>
+                <li><a class="hover:text-primary" href="index.html">FAQs</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="font-bold text-gray-900 dark:text-white mb-4 uppercase text-xs tracking-wider">Account</h4>
+            <ul class="space-y-2 text-gray-600 dark:text-gray-400">
+                <li><a class="hover:text-primary" href="login.html">My Profile</a></li>
+                <li><a class="hover:text-primary" href="index.html">Orders</a></li>
+                <li><a class="hover:text-primary" href="wishlist.html">Wishlist</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="font-bold text-gray-900 dark:text-white mb-4 uppercase text-xs tracking-wider">Download App</h4>
+            <p class="text-gray-500 dark:text-gray-400 mb-4 text-xs">Get access to exclusive offers on our mobile app.</p>
+        </div>
+    </div>
+    <div class="border-t border-gray-200 dark:border-gray-800 py-6 text-center text-sm text-gray-500 dark:text-gray-500">
+        <p>© 2023 Cairo Cart Inc. All rights reserved.</p>
+    </div>
+</footer>
+<script>
+    (function () {
+        document.querySelectorAll("img").forEach((img) => {
+            if (!img.getAttribute("src")) {
+                const card = img.closest('[data-product-card="true"]');
+                if (card) {
+                    card.remove();
+                }
+            }
+        });
+
+        if (typeof syncDisplayedProductCount === "function") {
+            syncDisplayedProductCount();
+        }
+
+        document.addEventListener("error", function (event) {
+            const target = event.target;
+            if (target && target.tagName === "IMG") {
+                const card = target.closest('[data-product-card="true"]');
+
+                if (card) {
+                    card.remove();
+                }
+
+                if (typeof syncDisplayedProductCount === "function") {
+                    syncDisplayedProductCount();
+                }
+            }
+        }, true);
+    })();
+</script>
+<script>
+    function updateWishlistBadge() {
+        const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+        const badge = document.querySelector('a[href="wishlist.html"] span.absolute');
+        if (badge) badge.textContent = wishlist.length;
+    }
+    window.addEventListener('load', updateWishlistBadge);
+</script>
+<script src="catalog-search.js"></script>
+</body></html>
