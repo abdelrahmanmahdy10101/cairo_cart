@@ -400,18 +400,6 @@
         count.textContent = `Showing ${visibleCount} results`;
 
         if (!latestSearchQuery) {
-            const categoryEntry = categoriesCache.find((item) => item.key === activeCategory);
-            if (categoryEntry) {
-                categoryEntry.count = visibleCount;
-            }
-
-            if (activeCategory === "all") {
-                const allEntry = categoriesCache.find((item) => item.key === "all");
-                if (allEntry) {
-                    allEntry.count = visibleCount;
-                }
-            }
-
             renderCategoryMenu(activeCategory);
         }
     }
@@ -740,23 +728,13 @@
     // 5. Simple Cart Logic (Visual Only)
     // Wishlist Logic
     function addToWishlist(name, price, image, category) {
-        let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
-        
-        // Check if item already exists
-        const exists = wishlist.some(item => item.name === name);
-        
-        if (exists) {
+        const added = window.WishlistStorage.addItem({ name, price, image, category });
+
+        if (!added) {
             alert(`${name} is already in your wishlist!`);
             return;
         }
-        
-        wishlist.push({ name, price, image, category });
-        localStorage.setItem('wishlist', JSON.stringify(wishlist));
-        
-        // Update badge
-        const badge = document.querySelector('a[href="wishlist.html"] span.absolute');
-        if(badge) badge.textContent = wishlist.length;
-        
+
         alert(`${name} added to your wishlist!`);
     }
 
@@ -826,6 +804,7 @@
     };
 </script>
 <script src="cart-client.js"></script>
+<script src="wishlist-storage.js"></script>
 <footer class="bg-white dark:bg-[#152e2b] border-t border-gray-200 dark:border-gray-800 mt-12">
     <div class="max-w-[1600px] mx-auto px-4 py-12 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 text-sm">
         <div class="col-span-2 lg:col-span-1">
@@ -856,7 +835,7 @@
             <h4 class="font-bold text-gray-900 dark:text-white mb-4 uppercase text-xs tracking-wider">Account</h4>
             <ul class="space-y-2 text-gray-600 dark:text-gray-400">
                 <li><a class="hover:text-primary" href="login.html">My Profile</a></li>
-                <li><a class="hover:text-primary" href="index.html">Orders</a></li>
+                <li><a class="hover:text-primary" href="order.html">Orders</a></li>
                 <li><a class="hover:text-primary" href="wishlist.html">Wishlist</a></li>
             </ul>
         </div>
@@ -873,38 +852,21 @@
     (function () {
         document.querySelectorAll("img").forEach((img) => {
             if (!img.getAttribute("src")) {
-                const card = img.closest('[data-product-card="true"]');
-                if (card) {
-                    card.remove();
-                }
+                img.style.display = "none";
             }
         });
-
-        if (typeof syncDisplayedProductCount === "function") {
-            syncDisplayedProductCount();
-        }
 
         document.addEventListener("error", function (event) {
             const target = event.target;
             if (target && target.tagName === "IMG") {
-                const card = target.closest('[data-product-card="true"]');
-
-                if (card) {
-                    card.remove();
-                }
-
-                if (typeof syncDisplayedProductCount === "function") {
-                    syncDisplayedProductCount();
-                }
+                target.style.display = "none";
             }
         }, true);
     })();
 </script>
 <script>
     function updateWishlistBadge() {
-        const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
-        const badge = document.querySelector('a[href="wishlist.html"] span.absolute');
-        if (badge) badge.textContent = wishlist.length;
+        window.WishlistStorage.updateBadge();
     }
     window.addEventListener('load', updateWishlistBadge);
 </script>

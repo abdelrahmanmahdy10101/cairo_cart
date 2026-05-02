@@ -1,14 +1,19 @@
 <!DOCTYPE html>
 
-<html lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Cairo Cart Premium Homepage</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Cairo Cart Premium Homepage</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script>
         tailwind.config = {
             darkMode: "class",
             theme: {
@@ -23,527 +28,719 @@
                     fontFamily: {
                         "display": ["Work Sans", "sans-serif"]
                     },
-                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
                 },
             },
         }
     </script>
-<style>
+    <style>
         /* Custom scrollbar for sidebar */
         .custom-scrollbar::-webkit-scrollbar {
             width: 6px;
         }
+
         .custom-scrollbar::-webkit-scrollbar-track {
             background: transparent;
         }
+
         .custom-scrollbar::-webkit-scrollbar-thumb {
             background-color: #e5e7eb;
             border-radius: 20px;
         }
     </style>
 </head>
-<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-100 min-h-screen flex flex-col">
-<!-- Header / Navbar -->
-<header class="bg-white dark:bg-[#152e2b] shadow-sm sticky top-0 z-50">
-<!-- Top Utility Bar -->
-<div class="bg-background-dark text-white text-xs py-1.5 px-4 hidden md:block">
-<div class="max-w-[1600px] mx-auto flex justify-between items-center">
-<div class="flex space-x-4">
-<span>Call Us: +20 123 456 7890</span>
-<span>English</span>
-</div>
-<div class="flex space-x-4">
 
-<a class="hover:text-primary transition-colors" href="track-order.html">Track Order</a>
-<a class="hover:text-primary transition-colors" href="support.html">Help Center</a>
-</div>
-</div>
-</div>
-<!-- Main Navbar -->
-<div class="border-b border-gray-100 dark:border-gray-800">
-<div class="max-w-[1600px] mx-auto px-4 py-3 flex items-center justify-between gap-6">
-<!-- Logo + Auth -->
-<div class="flex-shrink-0 flex items-center gap-5">
-<a class="flex items-center gap-2 group" href="login.html" id="auth-link">
-<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-background-dark">
-<span class="material-icons">shopping_bag</span>
-</div>
-<div class="flex flex-col leading-tight">
-<span class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white group-hover:text-primary transition-colors">Cairo<span class="text-primary">Cart</span></span>
-<span class="text-xs font-semibold text-gray-700 dark:text-gray-300 group-hover:text-primary transition-colors whitespace-nowrap" id="auth-label">Sign In</span>
-</div>
-</a>
-</div>
-<!-- Search Bar -->
-<div class="flex-1 max-w-3xl relative hidden md:block">
-<div class="flex">
-<div class="relative w-full">
-<input class="block p-2.5 w-full z-20 text-sm text-gray-900 bg-gray-50 rounded-lg border-l-gray-50 border-l-2 border border-gray-300 focus:ring-primary focus:border-primary dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:border-primary" id="search-dropdown" placeholder="Search for products, brands and categories..." required="" type="search"/>
-<button class="absolute top-0 right-0 p-2.5 text-sm font-medium h-full text-background-dark bg-primary rounded-r-lg hover:bg-primary-dark focus:ring-4 focus:outline-none focus:ring-primary/30" type="submit">
-<svg aria-hidden="true" class="w-4 h-4" fill="none" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-<path d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
-</svg>
-<span class="sr-only">Search</span>
-</button>
-</div>
-</div>
-</div>
-<!-- Account & Actions -->
-<div class="flex items-center space-x-6 flex-shrink-0">
-                <a class="flex flex-col items-center group relative" href="wishlist.html">
-                    <span class="material-icons text-gray-600 dark:text-gray-300 group-hover:text-primary transition-colors">favorite_border</span>
-                    <span class="text-xs font-medium mt-1">Wishlist</span>
-                    <span class="absolute -top-1 -right-1 w-4 h-4 bg-accent-orange text-white text-[10px] flex items-center justify-center rounded-full">0</span>
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-100 min-h-screen flex flex-col">
+    <!-- Header / Navbar -->
+    <header class="bg-white dark:bg-[#152e2b] shadow-sm sticky top-0 z-50">
+        <!-- Top Utility Bar -->
+        <div class="bg-background-dark text-white text-xs py-1.5 px-4 hidden md:block">
+            <div class="max-w-[1600px] mx-auto flex justify-between items-center">
+                <div class="flex space-x-4">
+                    <span>Call Us: +20 123 456 7890</span>
+                    <span>English</span>
+                </div>
+                <div class="flex space-x-4">
+
+                    <a class="hover:text-primary transition-colors" href="track-order.html">Track Order</a>
+                    <a class="hover:text-primary transition-colors" href="support.html">Help Center</a>
+                </div>
+            </div>
+        </div>
+        <!-- Main Navbar -->
+        <div class="border-b border-gray-100 dark:border-gray-800">
+            <div class="max-w-[1600px] mx-auto px-4 py-3 flex items-center justify-between gap-6">
+                <!-- Logo + Auth -->
+                <div class="flex-shrink-0 flex items-center gap-5">
+                    <a class="flex items-center gap-2 group" href="login.html" id="auth-link">
+                        <div
+                            class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-background-dark">
+                            <span class="material-icons">shopping_bag</span>
+                        </div>
+                        <div class="flex flex-col leading-tight">
+                            <span
+                                class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white group-hover:text-primary transition-colors">Cairo<span
+                                    class="text-primary">Cart</span></span>
+                            <span
+                                class="text-xs font-semibold text-gray-700 dark:text-gray-300 group-hover:text-primary transition-colors whitespace-nowrap"
+                                id="auth-label">Sign In</span>
+                        </div>
+                    </a>
+                </div>
+                <!-- Search Bar -->
+                <div class="flex-1 max-w-3xl relative hidden md:block">
+                    <div class="flex">
+                        <div class="relative w-full">
+                            <input
+                                class="block p-2.5 w-full z-20 text-sm text-gray-900 bg-gray-50 rounded-lg border-l-gray-50 border-l-2 border border-gray-300 focus:ring-primary focus:border-primary dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:border-primary"
+                                id="search-dropdown" placeholder="Search for products, brands and categories..."
+                                required="" type="search" />
+                            <button
+                                class="absolute top-0 right-0 p-2.5 text-sm font-medium h-full text-background-dark bg-primary rounded-r-lg hover:bg-primary-dark focus:ring-4 focus:outline-none focus:ring-primary/30"
+                                type="submit">
+                                <svg aria-hidden="true" class="w-4 h-4" fill="none" viewbox="0 0 20 20"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" stroke="currentColor"
+                                        stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                                </svg>
+                                <span class="sr-only">Search</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Account & Actions -->
+                <div class="flex items-center space-x-6 flex-shrink-0">
+                    <a class="flex flex-col items-center group relative" href="wishlist.html">
+                        <span
+                            class="material-icons text-gray-600 dark:text-gray-300 group-hover:text-primary transition-colors">favorite_border</span>
+                        <span class="text-xs font-medium mt-1">Wishlist</span>
+                        <span
+                            class="absolute -top-1 -right-1 w-4 h-4 bg-accent-orange text-white text-[10px] flex items-center justify-center rounded-full">0</span>
+                    </a>
+                    <a class="flex flex-col items-center group relative" href="cart.html">
+                        <span
+                            class="material-icons text-gray-600 dark:text-gray-300 group-hover:text-primary transition-colors">shopping_cart</span>
+                        <span class="text-xs font-medium mt-1">Cart</span>
+                        <span
+                            class="absolute -top-1 -right-1 w-4 h-4 bg-primary text-background-dark text-[10px] font-bold flex items-center justify-center rounded-full">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Secondary Nav (Categories) -->
+        <div class="bg-white dark:bg-[#152e2b] border-b border-gray-200 dark:border-gray-800 hidden md:block">
+            <div
+                class="max-w-[1600px] mx-auto px-4 flex items-center space-x-8 text-sm font-medium text-gray-600 dark:text-gray-300 py-2">
+                <a class="text-primary font-bold hover:text-primary-dark" href="index.html">Home</a>
+                <a class="flex items-center gap-1 hover:text-primary" href="shop.html">
+                    <span class="material-icons text-base">menu</span>
+                    All Categories
                 </a>
-<a class="flex flex-col items-center group relative" href="cart.html">
-<span class="material-icons text-gray-600 dark:text-gray-300 group-hover:text-primary transition-colors">shopping_cart</span>
-<span class="text-xs font-medium mt-1">Cart</span>
-<span class="absolute -top-1 -right-1 w-4 h-4 bg-primary text-background-dark text-[10px] font-bold flex items-center justify-center rounded-full">0</span>
-</a>
-</div>
-</div>
-</div>
-<!-- Secondary Nav (Categories) -->
-<div class="bg-white dark:bg-[#152e2b] border-b border-gray-200 dark:border-gray-800 hidden md:block">
-<div class="max-w-[1600px] mx-auto px-4 flex items-center space-x-8 text-sm font-medium text-gray-600 dark:text-gray-300 py-2">
-            <a class="text-primary font-bold hover:text-primary-dark" href="index.html">Home</a>
-            <a class="flex items-center gap-1 hover:text-primary" href="shop.html">
-                <span class="material-icons text-base">menu</span>
-                All Categories
-            </a>
-<a class="hover:text-primary" href="deals.html">Today's Deals</a>
-<a class="hover:text-primary" href="support.html">Customer Service</a>
+                <a class="hover:text-primary" href="deals.html">Today's Deals</a>
+                <a class="hover:text-primary" href="support.html">Customer Service</a>
 
-<div class="flex-grow"></div>
-<a class="text-accent-orange font-bold hover:underline" href="prime.html">New: Cairo Prime</a>
-</div>
-</div>
-</header>
-<!-- Main Content Area -->
-<main class="flex-grow max-w-[1600px] mx-auto w-full px-4 py-6 grid grid-cols-12 gap-6">
-<!-- Sidebar Navigation -->
-<aside class="hidden lg:block col-span-2 space-y-6">
-<div class="bg-white dark:bg-[#152e2b] rounded-lg shadow-sm overflow-hidden sticky top-36">
-<div class="bg-gray-100 dark:bg-gray-800 px-4 py-3 font-bold border-b border-gray-200 dark:border-gray-700">
+                <div class="flex-grow"></div>
+                <a class="text-accent-orange font-bold hover:underline" href="prime.html">New: Cairo Prime</a>
+            </div>
+        </div>
+    </header>
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-[1600px] mx-auto w-full px-4 py-6 grid grid-cols-12 gap-6">
+        <!-- Sidebar Navigation -->
+        <aside class="hidden lg:block col-span-2 space-y-6">
+            <div class="bg-white dark:bg-[#152e2b] rounded-lg shadow-sm overflow-hidden sticky top-36">
+                <div
+                    class="bg-gray-100 dark:bg-gray-800 px-4 py-3 font-bold border-b border-gray-200 dark:border-gray-700">
                     Top Categories
                 </div>
-<ul class="py-2 custom-scrollbar max-h-[calc(100vh-250px)] overflow-y-auto">
-                        <li class="mb-1"><a class="flex items-center justify-between px-4 py-2.5 text-sm hover:bg-primary/10 hover:text-primary transition-colors group" href="shop.html?category=electronics"><span class="flex items-center gap-3"><span class="material-icons text-gray-400 group-hover:text-primary text-base">devices</span>Electronics</span><span class="material-icons text-xs opacity-0 group-hover:opacity-100">chevron_right</span></a></li>
-                        <li class="mb-1"><a class="flex items-center justify-between px-4 py-2.5 text-sm hover:bg-primary/10 hover:text-primary transition-colors group" href="shop.html?category=fashion"><span class="flex items-center gap-3"><span class="material-icons text-gray-400 group-hover:text-primary text-base">checkroom</span>Fashion</span><span class="material-icons text-xs opacity-0 group-hover:opacity-100">chevron_right</span></a></li>
-                        <li class="mb-1"><a class="flex items-center justify-between px-4 py-2.5 text-sm hover:bg-primary/10 hover:text-primary transition-colors group" href="shop.html?category=home-living"><span class="flex items-center gap-3"><span class="material-icons text-gray-400 group-hover:text-primary text-base">weekend</span>Home & Living</span><span class="material-icons text-xs opacity-0 group-hover:opacity-100">chevron_right</span></a></li>
-                        <li class="mb-1"><a class="flex items-center justify-between px-4 py-2.5 text-sm hover:bg-primary/10 hover:text-primary transition-colors group" href="shop.html?category=beauty"><span class="flex items-center gap-3"><span class="material-icons text-gray-400 group-hover:text-primary text-base">face</span>Beauty</span><span class="material-icons text-xs opacity-0 group-hover:opacity-100">chevron_right</span></a></li>
-                        <li class="mb-1"><a class="flex items-center justify-between px-4 py-2.5 text-sm hover:bg-primary/10 hover:text-primary transition-colors group" href="shop.html?category=sports"><span class="flex items-center gap-3"><span class="material-icons text-gray-400 group-hover:text-primary text-base">fitness_center</span>Sports & Outdoors</span><span class="material-icons text-xs opacity-0 group-hover:opacity-100">chevron_right</span></a></li>
-                        <li><a class="flex items-center justify-between px-4 py-2.5 text-sm hover:bg-primary/10 hover:text-primary transition-colors group" href="shop.html?category=computers"><span class="flex items-center gap-3"><span class="material-icons text-gray-400 group-hover:text-primary text-base">computer</span>Computers</span><span class="material-icons text-xs opacity-0 group-hover:opacity-100">chevron_right</span></a></li>
-</ul>
-</div>
-<!-- Sidebar Ad -->
-<div class="rounded-lg overflow-hidden shadow-sm relative h-64 group cursor-pointer">
-<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Modern headphones dark background" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80"/>
-<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-4">
-<p class="text-primary font-bold text-sm mb-1">New Arrival</p>
-<h3 class="text-white font-bold text-lg leading-tight">Sony WH-1000XM5</h3>
-<button class="mt-3 bg-white/20 backdrop-blur-sm text-white text-xs py-1.5 px-3 rounded hover:bg-primary hover:text-background-dark transition-colors w-max">Shop Now</button>
-</div>
-</div>
-</aside>
-<!-- Main Content Column -->
-<div class="col-span-12 lg:col-span-10 space-y-8">
-<!-- Hero Slider -->
-<section class="relative rounded-lg overflow-hidden shadow-md h-[400px] group">
-<img class="absolute inset-0 w-full h-full object-cover" data-alt="Abstract colorful shopping bags gradient" src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1000&q=80"/>
-<div class="absolute inset-0 bg-gradient-to-r from-background-dark/90 via-background-dark/40 to-transparent flex items-center">
-<div class="pl-12 max-w-xl text-white">
-<span class="bg-accent-orange text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wider mb-4 inline-block">Flash Deal</span>
-<h1 class="text-5xl font-bold mb-4 leading-tight">Mega Electronics Sale <br/><span class="text-primary">Up to 50% Off</span></h1>
-<p class="text-gray-200 mb-8 text-lg">Upgrade your tech with the latest gadgets. Limited time offer ends in 12 hours.</p>
-<div class="flex gap-4">
-<a class="bg-primary hover:bg-primary-dark text-background-dark font-bold py-3 px-8 rounded-lg transition-colors shadow-lg shadow-primary/30 inline-block" href="deals.html">Shop Deals</a>
-</div>
-</div>
-</div>
-<!-- Slider Controls -->
-<button class="absolute left-4 top-1/2 -translate-y-1/2 bg-black/30 hover:bg-primary text-white hover:text-background-dark p-2 rounded-full backdrop-blur-sm transition-all opacity-0 group-hover:opacity-100">
-<span class="material-icons">chevron_left</span>
-</button>
-<button class="absolute right-4 top-1/2 -translate-y-1/2 bg-black/30 hover:bg-primary text-white hover:text-background-dark p-2 rounded-full backdrop-blur-sm transition-all opacity-0 group-hover:opacity-100">
-<span class="material-icons">chevron_right</span>
-</button>
-</section>
-<!-- Personalized "Continue Shopping" Section -->
-<section>
-<div class="flex items-center justify-between mb-4">
-<h2 class="text-xl font-bold text-gray-900 dark:text-white">Pick up where you left off</h2>
-<a class="text-primary text-sm font-medium hover:underline" href="#">View History</a>
-</div>
-<div class="bg-white dark:bg-[#152e2b] p-6 rounded-lg shadow-sm border border-gray-100 dark:border-gray-800">
-<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-<!-- History Item 1 -->
-<div class="group cursor-pointer" data-product-card="true">
-<div class="aspect-square bg-gray-50 dark:bg-gray-800 rounded-lg mb-2 overflow-hidden border border-gray-100 dark:border-gray-700 relative">
-<img class="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-300" data-alt="Red sneaker shoe" data-remove-card-on-error="true" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200&q=80"/>
-</div>
-<p class="text-sm font-medium truncate text-gray-700 dark:text-gray-300 group-hover:text-primary"><a href="productdetails.html?name=Nike%20Air%20Max%2090&category=fashion&price=2400.00&brand=Nike&rating=4.8&reviews=450&image=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1542291026-7eec264c27ff%3Fw%3D200%26q%3D80">Nike Air Max 90</a></p>
-</div>
-<!-- History Item 2 -->
-<div class="group cursor-pointer" data-product-card="true">
-<div class="aspect-square bg-gray-50 dark:bg-gray-800 rounded-lg mb-2 overflow-hidden border border-gray-100 dark:border-gray-700 relative">
-<img class="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-300" data-alt="Headphones product shot" data-remove-card-on-error="true" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&q=80"/>
-</div>
-<p class="text-sm font-medium truncate text-gray-700 dark:text-gray-300 group-hover:text-primary"><a href="productdetails.html?name=Sony%20Headphones&category=electronics&price=5980.00&brand=Sony&rating=4.8&reviews=128&image=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1505740420928-5e560c06d30e%3Fw%3D200%26q%3D80">Sony Headphones</a></p>
-</div>
-<!-- History Item 3 -->
-<div class="group cursor-pointer" data-product-card="true">
-<div class="aspect-square bg-gray-50 dark:bg-gray-800 rounded-lg mb-2 overflow-hidden border border-gray-100 dark:border-gray-700 relative">
-<img class="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-300" data-alt="Polaroid camera" data-remove-card-on-error="true" src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=200&q=80"/>
-</div>
-<p class="text-sm font-medium truncate text-gray-700 dark:text-gray-300 group-hover:text-primary"><a href="productdetails.html?name=Instax%20Mini%2011&category=electronics&price=2990.00&brand=Fujifilm&rating=4.5&reviews=85&image=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1526170375885-4d8ecf77b99f%3Fw%3D200%26q%3D80">Instax Mini 11</a></p>
-</div>
-<!-- History Item 4 -->
-<div class="group cursor-pointer" data-product-card="true">
-<div class="aspect-square bg-gray-50 dark:bg-gray-800 rounded-lg mb-2 overflow-hidden border border-gray-100 dark:border-gray-700 relative">
-<img class="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-300" data-alt="iPhone 12 blue back" data-remove-card-on-error="true" src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=200&q=80"/>
-</div>
-<p class="text-sm font-medium truncate text-gray-700 dark:text-gray-300 group-hover:text-primary"><a href="productdetails.html?name=iPhone%2013%20Blue&category=electronics&price=15980.00&brand=Apple&rating=4.9&reviews=320&image=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1592750475338-74b7b21085ab%3Fw%3D200%26q%3D80">iPhone 13 Blue</a></p>
-</div>
-</div>
-</div>
-</section>
-<!-- Featured Products Grid -->
-<section>
-<div class="flex items-center justify-between mb-4">
-<div class="flex items-baseline gap-4">
-<h2 class="text-2xl font-bold text-gray-900 dark:text-white">Flash Deals</h2>
-<span class="text-sm text-gray-500">Ends in 04:23:11</span>
-</div>
-<a class="text-primary font-medium hover:underline flex items-center" href="deals.html">
+                <ul class="py-2 custom-scrollbar max-h-[calc(100vh-250px)] overflow-y-auto">
+                    <li class="mb-1"><a
+                            class="flex items-center justify-between px-4 py-2.5 text-sm hover:bg-primary/10 hover:text-primary transition-colors group"
+                            href="shop.html?category=electronics"><span class="flex items-center gap-3"><span
+                                    class="material-icons text-gray-400 group-hover:text-primary text-base">devices</span>Electronics</span><span
+                                class="material-icons text-xs opacity-0 group-hover:opacity-100">chevron_right</span></a>
+                    </li>
+                    <li class="mb-1"><a
+                            class="flex items-center justify-between px-4 py-2.5 text-sm hover:bg-primary/10 hover:text-primary transition-colors group"
+                            href="shop.html?category=fashion"><span class="flex items-center gap-3"><span
+                                    class="material-icons text-gray-400 group-hover:text-primary text-base">checkroom</span>Fashion</span><span
+                                class="material-icons text-xs opacity-0 group-hover:opacity-100">chevron_right</span></a>
+                    </li>
+                    <li class="mb-1"><a
+                            class="flex items-center justify-between px-4 py-2.5 text-sm hover:bg-primary/10 hover:text-primary transition-colors group"
+                            href="shop.html?category=home-living"><span class="flex items-center gap-3"><span
+                                    class="material-icons text-gray-400 group-hover:text-primary text-base">weekend</span>Home
+                                & Living</span><span
+                                class="material-icons text-xs opacity-0 group-hover:opacity-100">chevron_right</span></a>
+                    </li>
+                    <li class="mb-1"><a
+                            class="flex items-center justify-between px-4 py-2.5 text-sm hover:bg-primary/10 hover:text-primary transition-colors group"
+                            href="shop.html?category=beauty"><span class="flex items-center gap-3"><span
+                                    class="material-icons text-gray-400 group-hover:text-primary text-base">face</span>Beauty</span><span
+                                class="material-icons text-xs opacity-0 group-hover:opacity-100">chevron_right</span></a>
+                    </li>
+                    <li class="mb-1"><a
+                            class="flex items-center justify-between px-4 py-2.5 text-sm hover:bg-primary/10 hover:text-primary transition-colors group"
+                            href="shop.html?category=sports"><span class="flex items-center gap-3"><span
+                                    class="material-icons text-gray-400 group-hover:text-primary text-base">fitness_center</span>Sports
+                                & Outdoors</span><span
+                                class="material-icons text-xs opacity-0 group-hover:opacity-100">chevron_right</span></a>
+                    </li>
+                    <li><a class="flex items-center justify-between px-4 py-2.5 text-sm hover:bg-primary/10 hover:text-primary transition-colors group"
+                            href="shop.html?category=computers"><span class="flex items-center gap-3"><span
+                                    class="material-icons text-gray-400 group-hover:text-primary text-base">computer</span>Computers</span><span
+                                class="material-icons text-xs opacity-0 group-hover:opacity-100">chevron_right</span></a>
+                    </li>
+                </ul>
+            </div>
+            <!-- Sidebar Ad -->
+            <div class="rounded-lg overflow-hidden shadow-sm relative h-64 group cursor-pointer">
+                <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    data-alt="Modern headphones dark background"
+                    src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80" />
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-4">
+                    <p class="text-primary font-bold text-sm mb-1">New Arrival</p>
+                    <h3 class="text-white font-bold text-lg leading-tight">Sony WH-1000XM5</h3>
+                    <button
+                        class="mt-3 bg-white/20 backdrop-blur-sm text-white text-xs py-1.5 px-3 rounded hover:bg-primary hover:text-background-dark transition-colors w-max">Shop
+                        Now</button>
+                </div>
+            </div>
+        </aside>
+        <!-- Main Content Column -->
+        <div class="col-span-12 lg:col-span-10 space-y-8">
+            <!-- Hero Slider -->
+            <section class="relative rounded-lg overflow-hidden shadow-md h-[400px] group">
+                <img class="absolute inset-0 w-full h-full object-cover"
+                    data-alt="Abstract colorful shopping bags gradient"
+                    src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1000&q=80" />
+                <div
+                    class="absolute inset-0 bg-gradient-to-r from-background-dark/90 via-background-dark/40 to-transparent flex items-center">
+                    <div class="pl-12 max-w-xl text-white">
+                        <span
+                            class="bg-accent-orange text-white text-xs font-bold px-2 py-1 rounded uppercase tracking-wider mb-4 inline-block">Flash
+                            Deal</span>
+                        <h1 class="text-5xl font-bold mb-4 leading-tight">Mega Electronics Sale <br /><span
+                                class="text-primary">Up to 50% Off</span></h1>
+                        <p class="text-gray-200 mb-8 text-lg">Upgrade your tech with the latest gadgets. Limited time
+                            offer ends in 12 hours.</p>
+                        <div class="flex gap-4">
+                            <a class="bg-primary hover:bg-primary-dark text-background-dark font-bold py-3 px-8 rounded-lg transition-colors shadow-lg shadow-primary/30 inline-block"
+                                href="deals.html">Shop Deals</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slider Controls -->
+                <button
+                    class="absolute left-4 top-1/2 -translate-y-1/2 bg-black/30 hover:bg-primary text-white hover:text-background-dark p-2 rounded-full backdrop-blur-sm transition-all opacity-0 group-hover:opacity-100">
+                    <span class="material-icons">chevron_left</span>
+                </button>
+                <button
+                    class="absolute right-4 top-1/2 -translate-y-1/2 bg-black/30 hover:bg-primary text-white hover:text-background-dark p-2 rounded-full backdrop-blur-sm transition-all opacity-0 group-hover:opacity-100">
+                    <span class="material-icons">chevron_right</span>
+                </button>
+            </section>
+            <!-- Personalized "Continue Shopping" Section -->
+            <section>
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white">Low in Stock</h2>
+                    <a class="text-primary text-sm font-medium hover:underline" href="shop.html">View All</a>
+                </div>
+                <div
+                    class="bg-white dark:bg-[#152e2b] p-6 rounded-lg shadow-sm border border-gray-100 dark:border-gray-800">
+                    <div id="low-stock-grid"
+                        class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                        <!-- Dynamic Low Stock Items -->
+                    </div>
+                </div>
+            </section>
+            <!-- Featured Products Grid -->
+            <section>
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-baseline gap-4">
+                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Flash Deals</h2>
+                        <span class="text-sm text-gray-500">Ends in 04:23:11</span>
+                    </div>
+                    <a class="text-primary font-medium hover:underline flex items-center" href="deals.html">
                         See All Deals <span class="material-icons text-sm ml-1">arrow_forward</span>
-</a>
-</div>
-<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-<!-- Product Card 1 -->
-<div class="bg-white dark:bg-[#152e2b] rounded-lg shadow-sm hover:shadow-lg transition-shadow border border-gray-100 dark:border-gray-800 overflow-hidden flex flex-col group relative" data-product-card="true">
-<div class="absolute top-2 left-2 z-10 bg-accent-orange text-white text-[10px] font-bold px-2 py-0.5 rounded">-25%</div>
-<div class="relative aspect-[4/5] overflow-hidden bg-gray-50 dark:bg-gray-800 p-4 flex items-center justify-center">
-<img class="object-contain w-full h-full group-hover:scale-110 transition-transform duration-500" data-alt="Digital smart watch" data-remove-card-on-error="true" src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400&q=80"/>
-<!-- Quick Add Overlay -->
-<button class="absolute bottom-4 left-1/2 -translate-x-1/2 translate-y-12 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300 bg-primary hover:bg-primary-dark text-background-dark font-bold text-sm py-2 px-6 rounded-full shadow-lg w-max whitespace-nowrap">
+                    </a>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                    <!-- Product Card 1 -->
+                    <div class="bg-white dark:bg-[#152e2b] rounded-lg shadow-sm hover:shadow-lg transition-shadow border border-gray-100 dark:border-gray-800 overflow-hidden flex flex-col group relative"
+                        data-product-card="true">
+                        <div
+                            class="absolute top-2 left-2 z-10 bg-accent-orange text-white text-[10px] font-bold px-2 py-0.5 rounded">
+                            -25%</div>
+                        <div
+                            class="relative aspect-[4/5] overflow-hidden bg-gray-50 dark:bg-gray-800 p-4 flex items-center justify-center">
+                            <img class="object-contain w-full h-full group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Digital smart watch" data-remove-card-on-error="true"
+                                src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400&q=80" />
+                            <!-- Quick Add Overlay -->
+                            <button
+                                class="absolute bottom-4 left-1/2 -translate-x-1/2 translate-y-12 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300 bg-primary hover:bg-primary-dark text-background-dark font-bold text-sm py-2 px-6 rounded-full shadow-lg w-max whitespace-nowrap">
                                 Quick Add
                             </button>
-</div>
-<div class="p-4 flex flex-col flex-grow">
-<h3 class="text-sm font-medium text-gray-800 dark:text-gray-100 line-clamp-2 mb-1 group-hover:text-primary transition-colors"><a href="productdetails.html?name=Apple%20Watch%20Series%209%20GPS%2041mm%20Midnight%20Aluminum%20Case&category=electronics&brand=Apple&price=7980.00&oldPrice=10580.00&discount=25&image=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1546868871-7041f2a55e12%3Fw%3D400%26q%3D80&rating=4.8&reviews=1200">Apple Watch Series 9 GPS 41mm Midnight Aluminum Case</a></h3>
-<div class="flex items-center mb-2">
-<div class="flex text-accent-orange text-xs">
-<span class="material-icons text-[14px]">star</span>
-<span class="material-icons text-[14px]">star</span>
-<span class="material-icons text-[14px]">star</span>
-<span class="material-icons text-[14px]">star</span>
-<span class="material-icons text-[14px]">star_half</span>
-</div>
-<span class="text-xs text-gray-400 ml-1">(1.2k)</span>
-</div>
-<div class="mt-auto">
-<span class="text-lg font-bold text-gray-900 dark:text-white">EGP 7,980.00</span>
-<span class="text-xs text-gray-400 line-through ml-2">EGP 10,580.00</span>
-</div>
-</div>
-</div>
-<!-- Product Card 2 -->
-<div class="bg-white dark:bg-[#152e2b] rounded-lg shadow-sm hover:shadow-lg transition-shadow border border-gray-100 dark:border-gray-800 overflow-hidden flex flex-col group relative" data-product-card="true">
-<div class="relative aspect-[4/5] overflow-hidden bg-gray-50 dark:bg-gray-800 p-4 flex items-center justify-center">
-<img class="object-contain w-full h-full group-hover:scale-110 transition-transform duration-500" data-alt="Apple Airpods Pro case open" data-remove-card-on-error="true" src="https://images.unsplash.com/photo-1603351154351-5cf23309275b?w=400&q=80"/>
-<button class="absolute bottom-4 left-1/2 -translate-x-1/2 translate-y-12 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300 bg-primary hover:bg-primary-dark text-background-dark font-bold text-sm py-2 px-6 rounded-full shadow-lg w-max whitespace-nowrap">
+                        </div>
+                        <div class="p-4 flex flex-col flex-grow">
+                            <h3
+                                class="text-sm font-medium text-gray-800 dark:text-gray-100 line-clamp-2 mb-1 group-hover:text-primary transition-colors">
+                                <a
+                                    href="productdetails.html?name=Apple%20Watch%20Series%209%20GPS%2041mm%20Midnight%20Aluminum%20Case&category=electronics&brand=Apple&price=7980.00&oldPrice=10580.00&discount=25&image=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1546868871-7041f2a55e12%3Fw%3D400%26q%3D80&rating=4.8&reviews=1200">Apple
+                                    Watch Series 9 GPS 41mm Midnight Aluminum Case</a></h3>
+                            <div class="flex items-center mb-2">
+                                <div class="flex text-accent-orange text-xs">
+                                    <span class="material-icons text-[14px]">star</span>
+                                    <span class="material-icons text-[14px]">star</span>
+                                    <span class="material-icons text-[14px]">star</span>
+                                    <span class="material-icons text-[14px]">star</span>
+                                    <span class="material-icons text-[14px]">star_half</span>
+                                </div>
+                                <span class="text-xs text-gray-400 ml-1">(1.2k)</span>
+                            </div>
+                            <div class="mt-auto">
+                                <span class="text-lg font-bold text-gray-900 dark:text-white">EGP 7,980.00</span>
+                                <span class="text-xs text-gray-400 line-through ml-2">EGP 10,580.00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product Card 2 -->
+                    <div class="bg-white dark:bg-[#152e2b] rounded-lg shadow-sm hover:shadow-lg transition-shadow border border-gray-100 dark:border-gray-800 overflow-hidden flex flex-col group relative"
+                        data-product-card="true">
+                        <div
+                            class="relative aspect-[4/5] overflow-hidden bg-gray-50 dark:bg-gray-800 p-4 flex items-center justify-center">
+                            <img class="object-contain w-full h-full group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Apple Airpods Pro case open" data-remove-card-on-error="true"
+                                src="https://images.unsplash.com/photo-1603351154351-5cf23309275b?w=400&q=80" />
+                            <button
+                                class="absolute bottom-4 left-1/2 -translate-x-1/2 translate-y-12 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300 bg-primary hover:bg-primary-dark text-background-dark font-bold text-sm py-2 px-6 rounded-full shadow-lg w-max whitespace-nowrap">
                                 Quick Add
                             </button>
-</div>
-<div class="p-4 flex flex-col flex-grow">
-<h3 class="text-sm font-medium text-gray-800 dark:text-gray-100 line-clamp-2 mb-1 group-hover:text-primary transition-colors"><a href="productdetails.html?name=Apple%20AirPods%20Pro%20(2nd%20Generation)%20with%20MagSafe%20Case&category=electronics&brand=Apple&price=3980.00&oldPrice=4980.00&discount=20&image=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1603351154351-5cf23309275b%3Fw%3D400%26q%3D80&rating=5.0&reviews=8500">Apple AirPods Pro (2nd Generation) with MagSafe Case</a></h3>
-<div class="flex items-center mb-2">
-<div class="flex text-accent-orange text-xs">
-<span class="material-icons text-[14px]">star</span>
-<span class="material-icons text-[14px]">star</span>
-<span class="material-icons text-[14px]">star</span>
-<span class="material-icons text-[14px]">star</span>
-<span class="material-icons text-[14px]">star</span>
-</div>
-<span class="text-xs text-gray-400 ml-1">(8.5k)</span>
-</div>
-<div class="mt-auto">
-<span class="text-lg font-bold text-gray-900 dark:text-white">EGP 3,980.00</span>
-<span class="text-xs text-gray-400 line-through ml-2">EGP 4,980.00</span>
-</div>
-</div>
-</div>
-<!-- Product Card 3 -->
-<div class="bg-white dark:bg-[#152e2b] rounded-lg shadow-sm hover:shadow-lg transition-shadow border border-gray-100 dark:border-gray-800 overflow-hidden flex flex-col group relative" data-product-card="true">
-<div class="absolute top-2 left-2 z-10 bg-accent-orange text-white text-[10px] font-bold px-2 py-0.5 rounded">-10%</div>
-<div class="relative aspect-[4/5] overflow-hidden bg-gray-50 dark:bg-gray-800 p-4 flex items-center justify-center">
-<img class="object-contain w-full h-full group-hover:scale-110 transition-transform duration-500" data-alt="Modern smart watch with black band" data-remove-card-on-error="true" src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=400&q=80"/>
-<button class="absolute bottom-4 left-1/2 -translate-x-1/2 translate-y-12 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300 bg-primary hover:bg-primary-dark text-background-dark font-bold text-sm py-2 px-6 rounded-full shadow-lg w-max whitespace-nowrap">
+                        </div>
+                        <div class="p-4 flex flex-col flex-grow">
+                            <h3
+                                class="text-sm font-medium text-gray-800 dark:text-gray-100 line-clamp-2 mb-1 group-hover:text-primary transition-colors">
+                                <a
+                                    href="productdetails.html?name=Apple%20AirPods%20Pro%20(2nd%20Generation)%20with%20MagSafe%20Case&category=electronics&brand=Apple&price=3980.00&oldPrice=4980.00&discount=20&image=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1603351154351-5cf23309275b%3Fw%3D400%26q%3D80&rating=5.0&reviews=8500">Apple
+                                    AirPods Pro (2nd Generation) with MagSafe Case</a></h3>
+                            <div class="flex items-center mb-2">
+                                <div class="flex text-accent-orange text-xs">
+                                    <span class="material-icons text-[14px]">star</span>
+                                    <span class="material-icons text-[14px]">star</span>
+                                    <span class="material-icons text-[14px]">star</span>
+                                    <span class="material-icons text-[14px]">star</span>
+                                    <span class="material-icons text-[14px]">star</span>
+                                </div>
+                                <span class="text-xs text-gray-400 ml-1">(8.5k)</span>
+                            </div>
+                            <div class="mt-auto">
+                                <span class="text-lg font-bold text-gray-900 dark:text-white">EGP 3,980.00</span>
+                                <span class="text-xs text-gray-400 line-through ml-2">EGP 4,980.00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product Card 3 -->
+                    <div class="bg-white dark:bg-[#152e2b] rounded-lg shadow-sm hover:shadow-lg transition-shadow border border-gray-100 dark:border-gray-800 overflow-hidden flex flex-col group relative"
+                        data-product-card="true">
+                        <div
+                            class="absolute top-2 left-2 z-10 bg-accent-orange text-white text-[10px] font-bold px-2 py-0.5 rounded">
+                            -10%</div>
+                        <div
+                            class="relative aspect-[4/5] overflow-hidden bg-gray-50 dark:bg-gray-800 p-4 flex items-center justify-center">
+                            <img class="object-contain w-full h-full group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Modern smart watch with black band" data-remove-card-on-error="true"
+                                src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=400&q=80" />
+                            <button
+                                class="absolute bottom-4 left-1/2 -translate-x-1/2 translate-y-12 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300 bg-primary hover:bg-primary-dark text-background-dark font-bold text-sm py-2 px-6 rounded-full shadow-lg w-max whitespace-nowrap">
                                 Quick Add
                             </button>
-</div>
-<div class="p-4 flex flex-col flex-grow">
-<h3 class="text-sm font-medium text-gray-800 dark:text-gray-100 line-clamp-2 mb-1 group-hover:text-primary transition-colors"><a href="productdetails.html?name=Garmin%20Venu%202%20Plus%20GPS%20Smartwatch%20Slate&category=electronics&brand=Garmin&price=7999.80&oldPrice=8999.80&discount=10&image=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1579586337278-3befd40fd17a%3Fw%3D400%26q%3D80&rating=4.5&reviews=420">Garmin Venu 2 Plus GPS Smartwatch Slate</a></h3>
-<div class="flex items-center mb-2">
-<div class="flex text-accent-orange text-xs">
-<span class="material-icons text-[14px]">star</span>
-<span class="material-icons text-[14px]">star</span>
-<span class="material-icons text-[14px]">star</span>
-<span class="material-icons text-[14px]">star</span>
-<span class="material-icons text-[14px]">star_border</span>
-</div>
-<span class="text-xs text-gray-400 ml-1">(420)</span>
-</div>
-<div class="mt-auto">
-<span class="text-lg font-bold text-gray-900 dark:text-white">EGP 7,999.80</span>
-<span class="text-xs text-gray-400 line-through ml-2">EGP 8,999.80</span>
-</div>
-</div>
-</div>
-<!-- Product Card 4 -->
-<div class="bg-white dark:bg-[#152e2b] rounded-lg shadow-sm hover:shadow-lg transition-shadow border border-gray-100 dark:border-gray-800 overflow-hidden flex flex-col group relative" data-product-card="true">
-<div class="relative aspect-[4/5] overflow-hidden bg-gray-50 dark:bg-gray-800 p-4 flex items-center justify-center">
-<img class="object-contain w-full h-full group-hover:scale-110 transition-transform duration-500" data-alt="Playstation 5 controller white" data-remove-card-on-error="true" src="https://images.unsplash.com/photo-1606318801954-d46d46d3360a?w=400&q=80"/>
-<button class="absolute bottom-4 left-1/2 -translate-x-1/2 translate-y-12 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300 bg-primary hover:bg-primary-dark text-background-dark font-bold text-sm py-2 px-6 rounded-full shadow-lg w-max whitespace-nowrap">
+                        </div>
+                        <div class="p-4 flex flex-col flex-grow">
+                            <h3
+                                class="text-sm font-medium text-gray-800 dark:text-gray-100 line-clamp-2 mb-1 group-hover:text-primary transition-colors">
+                                <a
+                                    href="productdetails.html?name=Garmin%20Venu%202%20Plus%20GPS%20Smartwatch%20Slate&category=electronics&brand=Garmin&price=7999.80&oldPrice=8999.80&discount=10&image=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1579586337278-3befd40fd17a%3Fw%3D400%26q%3D80&rating=4.5&reviews=420">Garmin
+                                    Venu 2 Plus GPS Smartwatch Slate</a></h3>
+                            <div class="flex items-center mb-2">
+                                <div class="flex text-accent-orange text-xs">
+                                    <span class="material-icons text-[14px]">star</span>
+                                    <span class="material-icons text-[14px]">star</span>
+                                    <span class="material-icons text-[14px]">star</span>
+                                    <span class="material-icons text-[14px]">star</span>
+                                    <span class="material-icons text-[14px]">star_border</span>
+                                </div>
+                                <span class="text-xs text-gray-400 ml-1">(420)</span>
+                            </div>
+                            <div class="mt-auto">
+                                <span class="text-lg font-bold text-gray-900 dark:text-white">EGP 7,999.80</span>
+                                <span class="text-xs text-gray-400 line-through ml-2">EGP 8,999.80</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product Card 4 -->
+                    <div class="bg-white dark:bg-[#152e2b] rounded-lg shadow-sm hover:shadow-lg transition-shadow border border-gray-100 dark:border-gray-800 overflow-hidden flex flex-col group relative"
+                        data-product-card="true">
+                        <div
+                            class="relative aspect-[4/5] overflow-hidden bg-gray-50 dark:bg-gray-800 p-4 flex items-center justify-center">
+                            <img class="object-contain w-full h-full group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Playstation 5 controller white" data-remove-card-on-error="true"
+                                src="https://images.unsplash.com/photo-1606318801954-d46d46d3360a?w=400&q=80" />
+                            <button
+                                class="absolute bottom-4 left-1/2 -translate-x-1/2 translate-y-12 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300 bg-primary hover:bg-primary-dark text-background-dark font-bold text-sm py-2 px-6 rounded-full shadow-lg w-max whitespace-nowrap">
                                 Quick Add
                             </button>
-</div>
-<div class="p-4 flex flex-col flex-grow">
-<h3 class="text-sm font-medium text-gray-800 dark:text-gray-100 line-clamp-2 mb-1 group-hover:text-primary transition-colors"><a href="productdetails.html?name=Sony%20DualSense%20Wireless%20Controller%20for%20PS5&category=electronics&brand=Sony&price=1380.00&image=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1606318801954-d46d46d3360a%3Fw%3D400%26q%3D80&rating=4.7&reviews=5600">Sony DualSense Wireless Controller for PS5</a></h3>
-<div class="flex items-center mb-2">
-<div class="flex text-accent-orange text-xs">
-<span class="material-icons text-[14px]">star</span>
-<span class="material-icons text-[14px]">star</span>
-<span class="material-icons text-[14px]">star</span>
-<span class="material-icons text-[14px]">star</span>
-<span class="material-icons text-[14px]">star_half</span>
-</div>
-<span class="text-xs text-gray-400 ml-1">(5.6k)</span>
-</div>
-<div class="mt-auto">
-<span class="text-lg font-bold text-gray-900 dark:text-white">EGP 1,380.00</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Secondary Banner Grid -->
+                        </div>
+                        <div class="p-4 flex flex-col flex-grow">
+                            <h3
+                                class="text-sm font-medium text-gray-800 dark:text-gray-100 line-clamp-2 mb-1 group-hover:text-primary transition-colors">
+                                <a
+                                    href="productdetails.html?name=Sony%20DualSense%20Wireless%20Controller%20for%20PS5&category=electronics&brand=Sony&price=1380.00&image=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1606318801954-d46d46d3360a%3Fw%3D400%26q%3D80&rating=4.7&reviews=5600">Sony
+                                    DualSense Wireless Controller for PS5</a></h3>
+                            <div class="flex items-center mb-2">
+                                <div class="flex text-accent-orange text-xs">
+                                    <span class="material-icons text-[14px]">star</span>
+                                    <span class="material-icons text-[14px]">star</span>
+                                    <span class="material-icons text-[14px]">star</span>
+                                    <span class="material-icons text-[14px]">star</span>
+                                    <span class="material-icons text-[14px]">star_half</span>
+                                </div>
+                                <span class="text-xs text-gray-400 ml-1">(5.6k)</span>
+                            </div>
+                            <div class="mt-auto">
+                                <span class="text-lg font-bold text-gray-900 dark:text-white">EGP 1,380.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </div>
+        </section>
+        <!-- Secondary Banner Grid -->
 
-</div>
-</main>
-<!-- Footer -->
-<footer class="bg-white dark:bg-[#152e2b] border-t border-gray-200 dark:border-gray-800 mt-12">
-<div class="max-w-[1600px] mx-auto px-4 py-12 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 text-sm">
-<div class="col-span-2 lg:col-span-1">
-<a class="flex items-center gap-2 mb-4" href="#">
-<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-background-dark">
-<span class="material-icons text-sm">shopping_bag</span>
-</div>
-<span class="text-xl font-bold tracking-tight text-gray-900 dark:text-white">Cairo<span class="text-primary">Cart</span></span>
-</a>
-<p class="text-gray-500 dark:text-gray-400 mb-4">The premium destination for all your shopping needs. Quality products, fast delivery.</p>
-<div class="flex gap-4 text-gray-400">
-<a class="hover:text-primary" href="#"><span class="material-icons">facebook</span></a>
-<a class="hover:text-primary" href="#"><span class="material-icons">check_circle</span></a> <!-- using check_circle as placeholder for twitter/x -->
-<a class="hover:text-primary" href="#"><span class="material-icons">camera_alt</span></a> <!-- using camera_alt as placeholder for instagram -->
-</div>
-</div>
-<div>
-<h4 class="font-bold text-gray-900 dark:text-white mb-4 uppercase text-xs tracking-wider">Shop</h4>
-<ul class="space-y-2 text-gray-600 dark:text-gray-400">
-<li><a class="hover:text-primary" href="shop.html?category=electronics">Electronics</a></li>
-<li><a class="hover:text-primary" href="shop.html?category=computers">Computers</a></li>
-<li><a class="hover:text-primary" href="shop.html?category=fashion">Fashion</a></li>
-</ul>
-</div>
-<div>
-<h4 class="font-bold text-gray-900 dark:text-white mb-4 uppercase text-xs tracking-wider">Support</h4>
-<ul class="space-y-2 text-gray-600 dark:text-gray-400">
-<li><a class="hover:text-primary" href="#">Contact Us</a></li>
-<li><a class="hover:text-primary" href="#">FAQs</a></li>
-<li><a class="hover:text-primary" href="#">Return Policy</a></li>
-<li><a class="hover:text-primary" href="#">Privacy Policy</a></li>
-</ul>
-</div>
-<div>
-<h4 class="font-bold text-gray-900 dark:text-white mb-4 uppercase text-xs tracking-wider">Account</h4>
-<ul class="space-y-2 text-gray-600 dark:text-gray-400">
-<li><a class="hover:text-primary" href="profile.html">My Profile</a></li>
-<li><a class="hover:text-primary" href="#">Orders</a></li>
-<li><a class="hover:text-primary" href="#">Wishlist</a></li>
-<li><a class="hover:text-primary" href="#">Rewards</a></li>
-</ul>
-</div>
-<div>
-<h4 class="font-bold text-gray-900 dark:text-white mb-4 uppercase text-xs tracking-wider">Download App</h4>
-<p class="text-gray-500 dark:text-gray-400 mb-4 text-xs">Get access to exclusive offers on our mobile app.</p>
-<div class="flex flex-col gap-2">
-<button class="bg-black text-white px-3 py-1.5 rounded flex items-center gap-2 hover:bg-gray-800 w-max">
-<span class="material-icons text-xl">apple</span>
-<div class="text-left leading-none">
-<span class="text-[8px] block uppercase">Download on the</span>
-<span class="text-xs font-bold">App Store</span>
-</div>
-</button>
-<button class="bg-black text-white px-3 py-1.5 rounded flex items-center gap-2 hover:bg-gray-800 w-max">
-<span class="material-icons text-xl">android</span>
-<div class="text-left leading-none">
-<span class="text-[8px] block uppercase">Get it on</span>
-<span class="text-xs font-bold">Google Play</span>
-</div>
-</button>
-</div>
-</div>
-</div>
-<div class="border-t border-gray-200 dark:border-gray-800 py-6 text-center text-sm text-gray-500 dark:text-gray-500">
-<p>© 2023 Cairo Cart Inc. All rights reserved.</p>
-</div>
-</footer>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-[#152e2b] border-t border-gray-200 dark:border-gray-800 mt-12">
+        <div class="max-w-[1600px] mx-auto px-4 py-12 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 text-sm">
+            <div class="col-span-2 lg:col-span-1">
+                <a class="flex items-center gap-2 mb-4" href="#">
+                    <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-background-dark">
+                        <span class="material-icons text-sm">shopping_bag</span>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight text-gray-900 dark:text-white">Cairo<span
+                            class="text-primary">Cart</span></span>
+                </a>
+                <p class="text-gray-500 dark:text-gray-400 mb-4">The premium destination for all your shopping needs.
+                    Quality products, fast delivery.</p>
+                <div class="flex gap-4 text-gray-400">
+                    <a class="hover:text-primary" href="#"><span class="material-icons">facebook</span></a>
+                    <a class="hover:text-primary" href="#"><span class="material-icons">check_circle</span></a>
+                    <!-- using check_circle as placeholder for twitter/x -->
+                    <a class="hover:text-primary" href="#"><span class="material-icons">camera_alt</span></a>
+                    <!-- using camera_alt as placeholder for instagram -->
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold text-gray-900 dark:text-white mb-4 uppercase text-xs tracking-wider">Shop</h4>
+                <ul class="space-y-2 text-gray-600 dark:text-gray-400">
+                    <li><a class="hover:text-primary" href="shop.html?category=electronics">Electronics</a></li>
+                    <li><a class="hover:text-primary" href="shop.html?category=computers">Computers</a></li>
+                    <li><a class="hover:text-primary" href="shop.html?category=fashion">Fashion</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-gray-900 dark:text-white mb-4 uppercase text-xs tracking-wider">Support</h4>
+                <ul class="space-y-2 text-gray-600 dark:text-gray-400">
+                    <li><a class="hover:text-primary" href="#">Contact Us</a></li>
+                    <li><a class="hover:text-primary" href="#">FAQs</a></li>
+                    <li><a class="hover:text-primary" href="#">Return Policy</a></li>
+                    <li><a class="hover:text-primary" href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-gray-900 dark:text-white mb-4 uppercase text-xs tracking-wider">Account</h4>
+                <ul class="space-y-2 text-gray-600 dark:text-gray-400">
+                    <li><a class="hover:text-primary" href="profile.html">My Profile</a></li>
+                    <li><a class="hover:text-primary" href="order.html">Orders</a></li>
+                    <li><a class="hover:text-primary" href="#">Wishlist</a></li>
+                    <li><a class="hover:text-primary" href="#">Rewards</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-gray-900 dark:text-white mb-4 uppercase text-xs tracking-wider">Download App
+                </h4>
+                <p class="text-gray-500 dark:text-gray-400 mb-4 text-xs">Get access to exclusive offers on our mobile
+                    app.</p>
+                <div class="flex flex-col gap-2">
+                    <button
+                        class="bg-black text-white px-3 py-1.5 rounded flex items-center gap-2 hover:bg-gray-800 w-max">
+                        <span class="material-icons text-xl">apple</span>
+                        <div class="text-left leading-none">
+                            <span class="text-[8px] block uppercase">Download on the</span>
+                            <span class="text-xs font-bold">App Store</span>
+                        </div>
+                    </button>
+                    <button
+                        class="bg-black text-white px-3 py-1.5 rounded flex items-center gap-2 hover:bg-gray-800 w-max">
+                        <span class="material-icons text-xl">android</span>
+                        <div class="text-left leading-none">
+                            <span class="text-[8px] block uppercase">Get it on</span>
+                            <span class="text-xs font-bold">Google Play</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div
+            class="border-t border-gray-200 dark:border-gray-800 py-6 text-center text-sm text-gray-500 dark:text-gray-500">
+            <p>© 2023 Cairo Cart Inc. All rights reserved.</p>
+        </div>
+    </footer>
 
-<script>
-    function updateAuthUi() {
-        const authLink = document.getElementById('auth-link');
-        const authLabel = document.getElementById('auth-label');
-        const authIcon = document.getElementById('auth-icon');
+    <script>
+        function updateAuthUi() {
+            const authLink = document.getElementById('auth-link');
+            const authLabel = document.getElementById('auth-label');
+            const authIcon = document.getElementById('auth-icon');
 
-        if (!authLink || !authLabel) {
-            return;
-        }
-
-        const authUserRaw = localStorage.getItem('authUser') || sessionStorage.getItem('authUser');
-        if (!authUserRaw) {
-            authLink.href = 'login.html';
-            authLabel.textContent = 'Sign In';
-            if (authIcon) {
-                authIcon.textContent = 'person_outline';
-            }
-            return;
-        }
-
-        try {
-            const authUser = JSON.parse(authUserRaw);
-            if (!authUser || !authUser.fullName) {
-                throw new Error('Invalid auth user');
+            if (!authLink || !authLabel) {
+                return;
             }
 
-            authLink.href = 'profile.html';
-            authLabel.textContent = `Welcome, ${authUser.fullName}`;
-            if (authIcon) {
-                authIcon.textContent = 'verified_user';
+            const authUserRaw = localStorage.getItem('authUser') || sessionStorage.getItem('authUser');
+            if (!authUserRaw) {
+                authLink.href = 'login.html';
+                authLabel.textContent = 'Sign In';
+                if (authIcon) {
+                    authIcon.textContent = 'person_outline';
+                }
+                return;
             }
-        } catch (error) {
-            localStorage.removeItem('authUser');
-            sessionStorage.removeItem('authUser');
-            authLink.href = 'login.html';
-            authLabel.textContent = 'Sign In';
-            if (authIcon) {
-                authIcon.textContent = 'person_outline';
-            }
-        }
-    }
 
-    // Global addToCart for any inline calls if they exist, or for consistency
-    async function addToCart(product) {
-        if (!window.CartClient) {
-            return;
-        }
-        await window.CartClient.addProductToCart(
-            {
-                id: product.id || Date.now(),
-                name: product.name,
-                price: parseFloat(product.price),
-                image: product.image,
-                category: product.category || 'uncategorized',
-                brand: product.brand || ''
-            },
-            1
-        );
-    }
+            try {
+                const authUser = JSON.parse(authUserRaw);
+                if (!authUser || !authUser.fullName) {
+                    throw new Error('Invalid auth user');
+                }
 
-    // Verify and Attach listeners to Quick Add buttons
-    document.addEventListener('DOMContentLoaded', () => {
-        updateAuthUi();
-
-        const cards = document.querySelectorAll('[data-product-card="true"]');
-        
-        cards.forEach(card => {
-            const button = card.querySelector('button'); // The Quick Add button
-            
-            // Only target the Quick Add button (which is usually locally scoped in the card)
-            if (button && button.textContent.trim() === 'Quick Add') {
-                const link = card.querySelector('a'); // The main link
-                if (link) {
-                    const href = link.getAttribute('href');
-                    try {
-                        const url = new URL(href, window.location.origin); // Ensure absolute URL for parsing
-                        const params = new URLSearchParams(url.search);
-                        
-                        const product = {
-                            name: params.get('name'),
-                            price: params.get('price'),
-                            image: params.get('image'),
-                            brand: params.get('brand'),
-                            category: params.get('category'),
-                            // Generate a unique ID for the cart item
-                            id: Date.now() + Math.random().toString(36).substr(2, 9)
-                        };
-                        
-                        // Remove existing listeners by cloning (optional, but safe)
-                        const newButton = button.cloneNode(true);
-                        button.parentNode.replaceChild(newButton, button);
-                        
-                        newButton.addEventListener('click', (e) => {
-                            e.preventDefault(); // Prevent bubbling if necessary
-                            e.stopPropagation();
-                            addToCart(product);
-                        });
-                    } catch (e) {
-                        console.error("Error parsing product URL:", e);
-                    }
+                authLink.href = 'profile.html';
+                authLabel.textContent = `Welcome, ${authUser.fullName}`;
+                if (authIcon) {
+                    authIcon.textContent = 'verified_user';
+                }
+            } catch (error) {
+                localStorage.removeItem('authUser');
+                sessionStorage.removeItem('authUser');
+                authLink.href = 'login.html';
+                authLabel.textContent = 'Sign In';
+                if (authIcon) {
+                    authIcon.textContent = 'person_outline';
                 }
             }
-        });
-        
-    });
-</script>
-<script>
-    (function () {
-        const transparentPixel = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==";
+        }
 
-        document.querySelectorAll("img").forEach((img) => {
-            if (!img.getAttribute("src")) {
-                img.style.display = "none";
+        // Global addToCart for any inline calls if they exist, or for consistency
+        async function addToCart(product) {
+            if (!window.CartClient) {
+                return;
             }
-        });
+            await window.CartClient.addProductToCart(
+                {
+                    id: product.id || Date.now(),
+                    name: product.name,
+                    price: parseFloat(product.price),
+                    image: product.image,
+                    category: product.category || 'uncategorized',
+                    brand: product.brand || ''
+                },
+                1
+            );
+        }
 
-        document.addEventListener("error", function (event) {
-            const target = event.target;
-            if (target && target.tagName === "IMG") {
-                if (target.dataset && target.dataset.removeCardOnError === "true") {
-                    const card = target.closest('[data-product-card="true"]');
-                    if (card) {
-                        card.remove();
-                        return;
+        // Verify and Attach listeners to Quick Add buttons
+        document.addEventListener('DOMContentLoaded', () => {
+            updateAuthUi();
+
+            const cards = document.querySelectorAll('[data-product-card="true"]');
+
+            cards.forEach(card => {
+                const button = card.querySelector('button'); // The Quick Add button
+
+                // Only target the Quick Add button (which is usually locally scoped in the card)
+                if (button && button.textContent.trim() === 'Quick Add') {
+                    const link = card.querySelector('a'); // The main link
+                    if (link) {
+                        const href = link.getAttribute('href');
+                        try {
+                            const url = new URL(href, window.location.origin); // Ensure absolute URL for parsing
+                            const params = new URLSearchParams(url.search);
+
+                            const product = {
+                                name: params.get('name'),
+                                price: params.get('price'),
+                                image: params.get('image'),
+                                brand: params.get('brand'),
+                                category: params.get('category'),
+                                // Generate a unique ID for the cart item
+                                id: Date.now() + Math.random().toString(36).substr(2, 9)
+                            };
+
+                            // Remove existing listeners by cloning (optional, but safe)
+                            const newButton = button.cloneNode(true);
+                            button.parentNode.replaceChild(newButton, button);
+
+                            newButton.addEventListener('click', (e) => {
+                                e.preventDefault(); // Prevent bubbling if necessary
+                                e.stopPropagation();
+                                addToCart(product);
+                            });
+                        } catch (e) {
+                            console.error("Error parsing product URL:", e);
+                        }
                     }
                 }
-                target.onerror = null;
-                target.src = transparentPixel;
-                target.style.display = "none";
+            });
+
+        });
+    </script>
+    <script>
+        (function () {
+            const transparentPixel = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==";
+
+            document.querySelectorAll("img").forEach((img) => {
+                if (!img.getAttribute("src")) {
+                    img.style.display = "none";
+                }
+            });
+
+            document.addEventListener("error", function (event) {
+                const target = event.target;
+                if (target && target.tagName === "IMG") {
+                    if (target.dataset && target.dataset.removeCardOnError === "true") {
+                        const card = target.closest('[data-product-card="true"]');
+                        if (card) {
+                            card.remove();
+                            return;
+                        }
+                    }
+                    target.onerror = null;
+                    target.src = transparentPixel;
+                    target.style.display = "none";
+                }
+            }, true);
+        })();
+    </script>
+    <script src="wishlist-storage.js"></script>
+    <script>
+        function updateWishlistBadge() {
+            window.WishlistStorage.updateBadge();
+        }
+        window.addEventListener('load', updateWishlistBadge);
+    </script>
+    <script src="cart-client.js"></script>
+    <script src="catalog-search.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const lowStockGrid = document.getElementById('low-stock-grid');
+            if (!lowStockGrid) return;
+
+            try {
+                const productsEndpoint = (window.AUTH_CONFIG && window.AUTH_CONFIG.catalogProductsEndpoint) || "http://localhost:5001/api/catalog/products";
+                const response = await fetch(productsEndpoint + '?limit=200');
+                if (!response.ok) throw new Error('Failed to fetch products');
+
+                const data = await response.json();
+                let products = Array.isArray(data.products) ? data.products : [];
+
+                // Calculate deterministic stock quantity for each product
+                products.forEach(p => {
+                    let seedValue = 0;
+                    const str = (p.name || '') + ':' + (p.brand || '');
+                    for (let i = 0; i < str.length; i++) {
+                        seedValue += str.charCodeAt(i);
+                    }
+                    p.stockQuantity = seedValue % 17;
+                });
+
+                // Sort by stock quantity ascending, exclude 0 stock just in case
+                products = products.filter(p => p.stockQuantity > 0);
+                products.sort((a, b) => a.stockQuantity - b.stockQuantity);
+
+                // Take first 5 items for the grid to fit nicely in 5 columns
+                const lowStockItems = products.slice(0, 5);
+
+                lowStockGrid.innerHTML = lowStockItems.map(product => {
+                    const params = new URLSearchParams({
+                        name: product.name || '',
+                        category: product.category || '',
+                        price: (product.price || 0).toFixed(2),
+                        brand: product.brand || '',
+                        rating: product.rating || 0,
+                        reviews: product.reviews || 0,
+                        image: product.image || ''
+                    });
+                    const url = `productdetails.html?${params.toString()}`;
+
+                    // Format price
+                    const priceNum = Number(product.price || 0);
+                    let priceHtml = `<span class="text-lg font-bold text-gray-900 dark:text-white">EGP ${priceNum.toFixed(2)}</span>`;
+                    if (product.discount && product.discount > 0) {
+                        const discounted = priceNum * (1 - product.discount / 100);
+                        priceHtml = `
+                        <span class="text-lg font-bold text-gray-900 dark:text-white">EGP ${discounted.toFixed(2)}</span>
+                        <span class="text-xs text-gray-400 line-through ml-2">EGP ${priceNum.toFixed(2)}</span>
+                    `;
+                    }
+
+                    // Generate stars
+                    const rating = Number(product.rating || 0);
+                    let starsHtml = '';
+                    for (let i = 1; i <= 5; i++) {
+                        if (rating >= i) starsHtml += '<span class="material-icons text-[14px]">star</span>';
+                        else if (rating >= i - 0.5) starsHtml += '<span class="material-icons text-[14px]">star_half</span>';
+                        else starsHtml += '<span class="material-icons text-[14px]">star_border</span>';
+                    }
+
+                    return `
+                    <div class="bg-white dark:bg-[#152e2b] rounded-lg shadow-sm hover:shadow-lg transition-shadow border border-gray-100 dark:border-gray-800 overflow-hidden flex flex-col group relative" data-product-card="true">
+                        <div class="absolute top-2 left-2 z-10 bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded flex items-center gap-1 shadow-sm">
+                            <span class="material-icons text-[10px]">error_outline</span> Only ${product.stockQuantity} left
+                        </div>
+                        <div class="relative aspect-[4/5] overflow-hidden bg-gray-50 dark:bg-gray-800 p-4 flex items-center justify-center">
+                            <a href="${url}" class="block w-full h-full">
+                                <img class="object-contain w-full h-full group-hover:scale-110 transition-transform duration-500" data-alt="${product.name}" src="${product.image}"/>
+                            </a>
+                            <!-- Quick Add Overlay -->
+                            <button onclick="addToCart('${(product.name || '').replace(/'/g, "\\'")}', ${priceNum})" class="absolute bottom-4 left-1/2 -translate-x-1/2 translate-y-12 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300 bg-primary hover:bg-primary-dark text-background-dark font-bold text-sm py-2 px-6 rounded-full shadow-lg w-max whitespace-nowrap z-20">
+                                Quick Add
+                            </button>
+                        </div>
+                        <div class="p-4 flex flex-col flex-grow">
+                            <h3 class="text-sm font-medium text-gray-800 dark:text-gray-100 line-clamp-2 mb-1 group-hover:text-primary transition-colors">
+                                <a href="${url}">${product.name}</a>
+                            </h3>
+                            <div class="flex items-center mb-2">
+                                <div class="flex text-accent-orange text-xs">
+                                    ${starsHtml}
+                                </div>
+                                <span class="text-xs text-gray-400 ml-1">(${product.reviews})</span>
+                            </div>
+                            <div class="mt-auto">
+                                ${priceHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                }).join('');
+
+            } catch (error) {
+                console.error('Error loading low stock items:', error);
+                lowStockGrid.innerHTML = '<p class="text-sm text-gray-500 col-span-full">Failed to load low stock items.</p>';
             }
-        }, true);
-    })();
-</script>
-<script>
-    function updateWishlistBadge() {
-        const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
-        const badge = document.querySelector('a[href="wishlist.html"] span.absolute');
-        if (badge) badge.textContent = wishlist.length;
-    }
-    window.addEventListener('load', updateWishlistBadge);
-</script>
-<script src="cart-client.js"></script>
-<script src="catalog-search.js"></script>
+        });
+    </script>
 </body>
+
 </html>

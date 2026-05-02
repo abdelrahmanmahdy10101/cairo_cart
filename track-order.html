@@ -112,7 +112,7 @@
                         </div>
                         <h1 class="mt-5 text-4xl font-bold tracking-tight">Check your delivery in seconds</h1>
                         <p class="mt-4 max-w-2xl text-sm leading-7 text-gray-200">
-                            Enter the order number from Cairo Cart confirmation and we will show the latest order stage, shipping address, and the expected delivery date. Orders are currently estimated to arrive within 3 days from purchase.
+                            Enter the order number from Cairo Cart confirmation and we will show the latest order stage, shipping address, and the expected delivery date. Orders are currently estimated to arrive within 3 days from the exact time they were confirmed.
                         </p>
                     </div>
                     <div class="grid gap-4 sm:grid-cols-2">
@@ -234,6 +234,13 @@
                                     <p class="text-xs font-bold uppercase tracking-[0.18em] text-primary">Items</p>
                                     <div id="result-items" class="mt-3 space-y-3"></div>
                                 </div>
+                                <div class="rounded-2xl bg-gray-50 p-5 dark:bg-[#112522]">
+                                    <p class="text-xs font-bold uppercase tracking-[0.18em] text-primary">Cancellation</p>
+                                    <p id="result-cancel-caption" class="mt-3 text-sm leading-6 text-gray-700 dark:text-gray-300">-</p>
+                                    <button id="result-cancel-order" type="button" class="mt-4 hidden w-full rounded-xl border border-red-300 px-4 py-3 text-sm font-bold text-red-600 transition-colors hover:bg-red-50 dark:border-red-700 dark:text-red-400">
+                                        Cancel Order
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -289,7 +296,7 @@
             <h4 class="font-bold text-gray-900 dark:text-white mb-4 uppercase text-xs tracking-wider">Account</h4>
             <ul class="space-y-2 text-gray-600 dark:text-gray-400">
                 <li><a class="hover:text-primary" href="login.html">My Profile</a></li>
-                <li><a class="hover:text-primary" href="track-order.html">Orders</a></li>
+                <li><a class="hover:text-primary" href="order.html">Orders</a></li>
                 <li><a class="hover:text-primary" href="wishlist.html">Wishlist</a></li>
             </ul>
         </div>

@@ -2,6 +2,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const orderDetailEndpoint =
         (window.AUTH_CONFIG && window.AUTH_CONFIG.orderDetailEndpoint) ||
         "http://localhost:5001/api/orders/detail";
+    const orderCancelEndpoint =
+        (window.AUTH_CONFIG && window.AUTH_CONFIG.orderCancelEndpoint) ||
+        "http://localhost:5001/api/orders/cancel";
 
     const form = document.getElementById("track-order-form");
     const orderNumberInput = document.getElementById("track-order-number");
@@ -10,6 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const messageBox = document.getElementById("tracking-message");
     const emptyState = document.getElementById("tracking-empty-state");
     const resultPanel = document.getElementById("tracking-result");
+    const cancelOrderButton = document.getElementById("result-cancel-order");
 
     const resultElements = {
         orderNumber: document.getElementById("result-order-number"),
@@ -21,6 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
         shippingAddress: document.getElementById("result-shipping-address"),
         items: document.getElementById("result-items"),
         timeline: document.getElementById("timeline-steps"),
+        cancelCaption: document.getElementById("result-cancel-caption"),
     };
 
     const ORDER_NUMBER_REGEX = /^ORD-[A-Z0-9\-]+$/i;
@@ -79,51 +84,37 @@ document.addEventListener("DOMContentLoaded", () => {
         return params.get("orderNumber") || sessionStorage.getItem("lastOrderNumber") || "";
     }
 
-    function addDays(date, numberOfDays) {
-        const copy = new Date(date.getTime());
-        copy.setDate(copy.getDate() + numberOfDays);
-        return copy;
+    function getAuthUser() {
+        try {
+            const raw = localStorage.getItem("authUser") || sessionStorage.getItem("authUser");
+            return raw ? JSON.parse(raw) : null;
+        } catch (error) {
+            return null;
+        }
     }
 
-    function differenceInDays(start, end) {
-        const millisecondsPerDay = 1000 * 60 * 60 * 24;
-        return Math.ceil((end.getTime() - start.getTime()) / millisecondsPerDay);
-    }
+    function formatRemainingTime(targetDateString) {
+        if (!targetDateString) {
+            return "Unavailable";
+        }
 
-    function buildTrackingStatus(createdAt) {
         const now = new Date();
-        const orderDate = new Date(createdAt);
-        const etaDate = addDays(orderDate, 3);
-        const dayOne = addDays(orderDate, 1);
-        const dayTwo = addDays(orderDate, 2);
+        const target = new Date(targetDateString);
+        const diff = target.getTime() - now.getTime();
 
-        let stepIndex = 1;
-        let statusLabel = "Order Confirmed";
-        let caption = "Your order has been received and is waiting for the next shipping update.";
-
-        if (now >= dayOne) {
-            stepIndex = 2;
-            statusLabel = "Processing";
-            caption = "Your order is being prepared carefully for dispatch.";
-        }
-        if (now >= dayTwo) {
-            stepIndex = 3;
-            statusLabel = "In Transit";
-            caption = "Your package is moving toward the delivery address.";
-        }
-        if (now >= etaDate) {
-            stepIndex = 4;
-            statusLabel = "Delivered";
-            caption = "The 3-day delivery window has completed for this order.";
+        if (Number.isNaN(target.getTime()) || diff <= 0) {
+            return "Expired";
         }
 
-        return {
-            orderDate,
-            etaDate,
-            stepIndex,
-            statusLabel,
-            caption,
-        };
+        const totalHours = Math.floor(diff / (1000 * 60 * 60));
+        const days = Math.floor(totalHours / 24);
+        const hours = totalHours % 24;
+
+        if (days > 0) {
+            return `${days}d ${hours}h remaining`;
+        }
+
+        return `${Math.max(hours, 0)}h remaining`;
     }
 
     function renderTimeline(stepIndex) {
@@ -149,19 +140,57 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    async function cancelCurrentOrder(order) {
+        const authUser = getAuthUser();
+        const email = authUser && authUser.email ? String(authUser.email).trim().toLowerCase() : "";
+
+        if (!email) {
+            setMessage("error", "Please sign in with the same account before cancelling this order.");
+            return;
+        }
+
+        try {
+            const response = await fetch(orderCancelEndpoint, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    email,
+                    orderNumber: order.orderNumber,
+                }),
+            });
+            const body = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(body.message || "Unable to cancel this order.");
+            }
+
+            setMessage("success", body.message || "Order cancelled successfully.");
+            renderOrder(body.order || order);
+        } catch (error) {
+            setMessage("error", error.message || "Unable to cancel this order.");
+        }
+    }
+
     function renderOrder(order) {
-        const tracking = buildTrackingStatus(order.createdAt);
-        const remainingDays = differenceInDays(new Date(), tracking.etaDate);
-        const hasDelivered = tracking.stepIndex === 4;
+        const timeline = order.timeline || {};
+        const createdAt = order.createdAt ? new Date(order.createdAt) : null;
+        const expectedDeliveryAt = timeline.expectedDeliveryAt ? new Date(timeline.expectedDeliveryAt) : null;
+        const isCancelled = order.status === "Cancelled";
+        const hasDelivered = order.status === "Delivered";
 
         emptyState.classList.add("hidden");
         resultPanel.classList.remove("hidden");
 
         resultElements.orderNumber.textContent = order.orderNumber || "-";
-        resultElements.status.textContent = tracking.statusLabel;
-        resultElements.deliveryDate.textContent = tracking.etaDate.toLocaleDateString();
-        resultElements.statusCaption.textContent = tracking.caption;
-        resultElements.createdAt.textContent = tracking.orderDate.toLocaleString();
+        resultElements.status.textContent = order.status || "-";
+        resultElements.deliveryDate.textContent = isCancelled
+            ? "Cancelled"
+            : expectedDeliveryAt
+                ? expectedDeliveryAt.toLocaleString()
+                : "-";
+        resultElements.statusCaption.textContent = timeline.statusCaption || "-";
+        resultElements.createdAt.textContent = createdAt ? createdAt.toLocaleString() : "-";
         resultElements.shippingAddress.innerHTML = `
             ${order.customer.fullName || ""}<br>
             ${order.shippingAddress.addressLine1 || ""}<br>
@@ -169,9 +198,11 @@ document.addEventListener("DOMContentLoaded", () => {
             ${order.shippingAddress.country || ""}
         `;
 
-        resultElements.daysRemaining.textContent = hasDelivered
-            ? "Delivered"
-            : `${Math.max(remainingDays, 0)} day${Math.max(remainingDays, 0) === 1 ? "" : "s"} remaining`;
+        resultElements.daysRemaining.textContent = isCancelled
+            ? "Cancelled"
+            : hasDelivered
+                ? "Delivered"
+                : formatRemainingTime(timeline.expectedDeliveryAt);
 
         resultElements.items.innerHTML = (order.items || []).map((item) => `
             <div class="rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm dark:border-gray-700 dark:bg-[#152e2b]">
@@ -183,10 +214,26 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
         `).join("");
 
-        renderTimeline(tracking.stepIndex);
-        setMessage("success", hasDelivered
-            ? `Order ${order.orderNumber} has reached the end of the 3-day delivery window.`
-            : `Order ${order.orderNumber} is on track for delivery within 3 days of purchase.`);
+        resultElements.cancelCaption.textContent = isCancelled
+            ? "This order has already been cancelled."
+            : timeline.canCancel
+                ? `You can cancel this order for ${formatRemainingTime(timeline.cancelUntil)}.`
+                : "The cancellation window is closed for this order.";
+
+        if (cancelOrderButton) {
+            cancelOrderButton.classList.toggle("hidden", !timeline.canCancel || isCancelled);
+            cancelOrderButton.onclick = () => cancelCurrentOrder(order);
+        }
+
+        renderTimeline(Number(timeline.stepIndex || 0));
+        setMessage(
+            "success",
+            isCancelled
+                ? `Order ${order.orderNumber} has been cancelled.`
+                : hasDelivered
+                    ? `Order ${order.orderNumber} has reached the end of the 3-day delivery window.`
+                    : `Order ${order.orderNumber} is on track for delivery within 3 days from the order time.`
+        );
     }
 
     async function loadOrder(orderNumber) {
@@ -212,6 +259,9 @@ document.addEventListener("DOMContentLoaded", () => {
         } catch (error) {
             emptyState.classList.remove("hidden");
             resultPanel.classList.add("hidden");
+            if (cancelOrderButton) {
+                cancelOrderButton.classList.add("hidden");
+            }
             setMessage("error", error.message || "Unable to find that order.");
         } finally {
             submitButton.disabled = false;

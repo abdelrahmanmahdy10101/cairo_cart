@@ -155,15 +155,36 @@
                     <div class="mb-6 flex items-center justify-between gap-4">
                         <div>
                             <h2 class="text-xl font-bold text-gray-900">Payment details</h2>
-                            <p class="mt-1 text-sm text-gray-500">Card details are validated on the client and verified again by the backend before the order is created.</p>
+                            <p class="mt-1 text-sm text-gray-500">Choose how you want to pay. Card details are only required when you select card payment.</p>
                         </div>
-                        <div class="hidden sm:flex items-center gap-2 rounded-full bg-gray-50 px-3 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-gray-700">
+                        <div id="payment-badge" class="hidden sm:flex items-center gap-2 rounded-full bg-gray-50 px-3 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-gray-700">
                             <span class="material-icons text-sm text-primary">credit_card</span>
                             Card payment
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+                    <div class="mb-6">
+                        <p class="mb-2 block text-sm font-semibold text-gray-800">Payment Method</p>
+                        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                            <label class="flex cursor-pointer items-start gap-3 rounded-2xl border border-gray-200 bg-gray-50 px-4 py-4 transition-colors hover:border-primary">
+                                <input id="payment-method-card" name="payment-method" class="mt-1 h-4 w-4 border-gray-300 text-primary focus:ring-primary" type="radio" value="card" checked/>
+                                <div>
+                                    <p class="text-sm font-bold text-gray-900">Card</p>
+                                    <p class="mt-1 text-xs text-gray-500">Pay now using debit or credit card.</p>
+                                </div>
+                            </label>
+                            <label class="flex cursor-pointer items-start gap-3 rounded-2xl border border-gray-200 bg-gray-50 px-4 py-4 transition-colors hover:border-primary">
+                                <input id="payment-method-cash" name="payment-method" class="mt-1 h-4 w-4 border-gray-300 text-primary focus:ring-primary" type="radio" value="cash_on_delivery"/>
+                                <div>
+                                    <p class="text-sm font-bold text-gray-900">Cash on Delivery</p>
+                                    <p class="mt-1 text-xs text-gray-500">Pay in cash when the order arrives.</p>
+                                </div>
+                            </label>
+                        </div>
+                        <p id="payment-method-error" class="mt-2 hidden text-sm text-red-600"></p>
+                    </div>
+
+                    <div id="payment-card-fields" class="grid grid-cols-1 gap-5 md:grid-cols-2">
                         <div class="md:col-span-2">
                             <label class="mb-2 block text-sm font-semibold text-gray-800" for="cardholder-name">Cardholder Name</label>
                             <input id="cardholder-name" class="w-full rounded-xl border-gray-200 bg-gray-50 px-4 py-3 text-sm focus:border-primary focus:ring-primary" type="text" placeholder="Name as shown on card"/>
