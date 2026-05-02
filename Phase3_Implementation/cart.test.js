@@ -1,6 +1,6 @@
 const { describe, it } = require('node:test');
 const assert = require('node:assert');
-const { addToCart } = require('./cart');
+const { addToCart, removeFromCart } = require('./cart');
 
 describe('addToCart Function', () => {
     
@@ -98,5 +98,48 @@ describe('addToCart Function', () => {
         assert.throws(() => addToCart(cart, product, 0), /positive integer/);
         assert.throws(() => addToCart(cart, product, 1.5), /positive integer/);
         assert.throws(() => addToCart(cart, product, "abc"), /positive integer/);
+    });
+});
+
+describe('removeFromCart Function', () => {
+    it('should decrease quantity when removing part of an existing cart item', () => {
+        const cart = [{ product: { id: 1, name: 'Laptop', price: 1000 }, quantity: 3 }];
+
+        const result = removeFromCart(cart, 1, 1);
+
+        assert.strictEqual(result.length, 1);
+        assert.strictEqual(result[0].quantity, 2);
+    });
+
+    it('should remove the product when the removed quantity matches the cart quantity', () => {
+        const cart = [{ product: { id: 2, name: 'Mouse', price: 50 }, quantity: 2 }];
+
+        const result = removeFromCart(cart, 2, 2);
+
+        assert.strictEqual(result.length, 0);
+    });
+
+    it('should leave the cart unchanged if the product does not exist', () => {
+        const cart = [{ product: { id: 3, name: 'Keyboard', price: 100 }, quantity: 1 }];
+
+        const result = removeFromCart(cart, 99, 1);
+
+        assert.deepStrictEqual(result, cart);
+        assert.notStrictEqual(result, cart);
+    });
+
+    it('should throw error if the product id or quantity is invalid', () => {
+        const cart = [{ product: { id: 1, name: 'Laptop', price: 1000 }, quantity: 1 }];
+
+        assert.throws(() => removeFromCart(cart, null, 1), /Invalid product id/);
+        assert.throws(() => removeFromCart(cart, 1, 0), /positive integer/);
+        assert.throws(() => removeFromCart(cart, 1, "abc"), /positive integer/);
+    });
+
+    // ==========================================
+    // Intentional Failure Demonstration
+    // ==========================================
+    it('INTENTIONAL FAILURE: This test is designed to fail so you can see the output', () => {
+        assert.strictEqual(1 + 1, 3, "Intentional failure: We expected 3, but got 2.");
     });
 });
