@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const POSTAL_CODE_REGEX = /^[A-Za-z0-9\-\s]{3,12}$/;
 
     const fields = {
+        paymentMethod: document.querySelector('input[name="payment-method"]:checked'),
         fullName: document.getElementById("full-name"),
         email: document.getElementById("email"),
         phone: document.getElementById("phone"),
@@ -29,6 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     const errors = {
+        paymentMethod: document.getElementById("payment-method-error"),
         fullName: document.getElementById("full-name-error"),
         email: document.getElementById("email-error"),
         phone: document.getElementById("phone-error"),
@@ -48,6 +50,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const summaryDetails = document.getElementById("checkout-summary-details");
     const checkoutItems = document.getElementById("checkout-items");
     const placeOrderButton = document.getElementById("place-order-button");
+    const paymentBadge = document.getElementById("payment-badge");
+    const paymentCardFields = document.getElementById("payment-card-fields");
 
     let checkoutSummary = null;
     let authUser = getAuthUser();
@@ -138,6 +142,35 @@ document.addEventListener("DOMContentLoaded", () => {
         return String(value || "").replace(/[^\d]/g, "");
     }
 
+    function getSelectedPaymentMethod() {
+        const selected = document.querySelector('input[name="payment-method"]:checked');
+        return selected ? selected.value : "";
+    }
+
+    function isCardPaymentSelected() {
+        return getSelectedPaymentMethod() === "card";
+    }
+
+    function syncPaymentMethodUI() {
+        const isCardPayment = isCardPaymentSelected();
+
+        if (paymentCardFields) {
+            paymentCardFields.classList.toggle("hidden", !isCardPayment);
+        }
+
+        if (paymentBadge) {
+            const label = paymentBadge.lastChild;
+            if (label && label.nodeType === Node.TEXT_NODE) {
+                label.textContent = isCardPayment ? " Card payment" : " Cash on delivery";
+            } else {
+                paymentBadge.innerHTML = `
+                    <span class="material-icons text-sm text-primary">${isCardPayment ? "credit_card" : "payments"}</span>
+                    ${isCardPayment ? "Card payment" : "Cash on delivery"}
+                `;
+            }
+        }
+    }
+
     function formatCardNumber(value) {
         return normalizeCardNumber(value).slice(0, 19).replace(/(.{4})/g, "$1 ").trim();
     }
@@ -179,6 +212,16 @@ document.addEventListener("DOMContentLoaded", () => {
             return { email: authUser.email };
         }
         return { items: getPayloadItems() };
+    }
+
+    async function hasCheckoutItems() {
+        if (authUser && authUser.email && window.CartClient && typeof window.CartClient.syncBadgeFromSource === "function") {
+            const serverCartItems = await window.CartClient.syncBadgeFromSource();
+            return Array.isArray(serverCartItems) && serverCartItems.length > 0;
+        }
+
+        const guestItems = getPayloadItems();
+        return Array.isArray(guestItems) && guestItems.length > 0;
     }
 
     function renderSummary(summary) {
@@ -234,6 +277,12 @@ document.addEventListener("DOMContentLoaded", () => {
         summaryState.textContent = "Loading your order summary...";
 
         try {
+            const hasItems = await hasCheckoutItems();
+            if (!hasItems) {
+                renderSummaryError("Your cart is empty. Add products before continuing to checkout.");
+                return;
+            }
+
             const summary = await requestJson(checkoutSummaryEndpoint, {
                 method: "POST",
                 headers: {
@@ -278,6 +327,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function collectFormValues() {
         return {
+            paymentMethod: getSelectedPaymentMethod(),
             fullName: fields.fullName.value.trim(),
             email: fields.email.value.trim().toLowerCase(),
             phone: fields.phone.value.trim(),
@@ -334,57 +384,91 @@ document.addEventListener("DOMContentLoaded", () => {
             setFieldError("country", "Country is required.");
             valid = false;
         }
-        if (!values.cardholderName) {
-            setFieldError("cardholderName", "Cardholder name is required.");
-            valid = false;
-        }
-        if (!values.cardNumber) {
-            setFieldError("cardNumber", "Card number is required.");
-            valid = false;
-        } else if (values.cardNumber.length < 13 || values.cardNumber.length > 19 || !luhnIsValid(values.cardNumber)) {
-            setFieldError("cardNumber", "Enter a valid card number.");
+        if (!values.paymentMethod) {
+            setFieldError("paymentMethod", "Please choose a payment method.");
             valid = false;
         }
 
-        const month = Number(values.expiryMonth);
-        let year = Number(values.expiryYear);
-        if (!values.expiryMonth) {
-            setFieldError("expiryMonth", "Expiry month is required.");
-            valid = false;
-        } else if (!Number.isInteger(month) || month < 1 || month > 12) {
-            setFieldError("expiryMonth", "Expiry month must be between 1 and 12.");
-            valid = false;
-        }
-        if (!values.expiryYear) {
-            setFieldError("expiryYear", "Expiry year is required.");
-            valid = false;
-        } else {
-            if (year < 100) {
-                year += 2000;
+        if (values.paymentMethod === "card") {
+            if (!values.cardholderName) {
+                setFieldError("cardholderName", "Cardholder name is required.");
+                valid = false;
             }
-            if (!Number.isInteger(year) || year < 2000) {
-                setFieldError("expiryYear", "Enter a valid expiry year.");
+            if (!values.cardNumber) {
+                setFieldError("cardNumber", "Card number is required.");
+                valid = false;
+            } else if (values.cardNumber.length < 13 || values.cardNumber.length > 19 || !luhnIsValid(values.cardNumber)) {
+                setFieldError("cardNumber", "Enter a valid card number.");
+                valid = false;
+            }
+
+            const month = Number(values.expiryMonth);
+            let year = Number(values.expiryYear);
+            if (!values.expiryMonth) {
+                setFieldError("expiryMonth", "Expiry month is required.");
+                valid = false;
+            } else if (!Number.isInteger(month) || month < 1 || month > 12) {
+                setFieldError("expiryMonth", "Expiry month must be between 1 and 12.");
+                valid = false;
+            }
+            if (!values.expiryYear) {
+                setFieldError("expiryYear", "Expiry year is required.");
                 valid = false;
             } else {
-                const now = new Date();
-                const currentYear = now.getFullYear();
-                const currentMonth = now.getMonth() + 1;
-                if (year < currentYear || (year === currentYear && month < currentMonth)) {
-                    setFieldError("expiryYear", "Card expiry date has passed.");
+                if (year < 100) {
+                    year += 2000;
+                }
+                if (!Number.isInteger(year) || year < 2000) {
+                    setFieldError("expiryYear", "Enter a valid expiry year.");
                     valid = false;
+                } else {
+                    const now = new Date();
+                    const currentYear = now.getFullYear();
+                    const currentMonth = now.getMonth() + 1;
+                    if (year < currentYear || (year === currentYear && month < currentMonth)) {
+                        setFieldError("expiryYear", "Card expiry date has passed.");
+                        valid = false;
+                    }
                 }
             }
-        }
 
-        if (!values.cvv) {
-            setFieldError("cvv", "CVV is required.");
-            valid = false;
-        } else if (!/^\d{3,4}$/.test(values.cvv)) {
-            setFieldError("cvv", "CVV must be 3 or 4 digits.");
-            valid = false;
+            if (!values.cvv) {
+                setFieldError("cvv", "CVV is required.");
+                valid = false;
+            } else if (!/^\d{3,4}$/.test(values.cvv)) {
+                setFieldError("cvv", "CVV must be 3 or 4 digits.");
+                valid = false;
+            }
+        } else {
+            setFieldError("cardholderName", "");
+            setFieldError("cardNumber", "");
+            setFieldError("expiryMonth", "");
+            setFieldError("expiryYear", "");
+            setFieldError("cvv", "");
         }
 
         return valid;
+    }
+
+    function buildOrderPayload(values) {
+        const payload = {
+            ...values,
+            items: getPayloadItems(),
+        };
+
+        if (values.paymentMethod !== "card") {
+            payload.cardholderName = "";
+            payload.cardNumber = "";
+            payload.expiryMonth = "";
+            payload.expiryYear = "";
+            payload.cvv = "";
+        }
+
+        if (authUser && authUser.email) {
+            payload.email = authUser.email;
+        }
+
+        return payload;
     }
 
     async function placeOrder() {
@@ -405,13 +489,7 @@ document.addEventListener("DOMContentLoaded", () => {
         placeOrderButton.textContent = "Placing Order...";
 
         try {
-            const payload = {
-                ...values,
-                items: getPayloadItems(),
-            };
-            if (authUser && authUser.email) {
-                payload.email = authUser.email;
-            }
+            const payload = buildOrderPayload(values);
 
             const result = await requestJson(checkoutPlaceOrderEndpoint, {
                 method: "POST",
@@ -455,6 +533,13 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
 
+        document.querySelectorAll('input[name="payment-method"]').forEach((input) => {
+            input.addEventListener("change", () => {
+                setFieldError("paymentMethod", "");
+                syncPaymentMethodUI();
+            });
+        });
+
         fields.cardNumber.addEventListener("input", () => {
             fields.cardNumber.value = formatCardNumber(fields.cardNumber.value);
         });
@@ -473,6 +558,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     attachFieldBehaviors();
+    syncPaymentMethodUI();
     preloadProfileData();
     loadCheckoutSummary();
 

@@ -40,36 +40,80 @@
     </style>
 </head>
 <body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased selection:bg-primary selection:text-background-dark">
-<!-- Navbar -->
-<nav class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between h-16 items-center">
-<div class="flex items-center">
-<a class="flex-shrink-0 flex items-center gap-2" href="#">
-<span class="material-icons text-primary text-3xl">shopping_bag</span>
-<span class="font-bold text-xl tracking-tight">Cairo Cart</span>
+<!-- Header / Navbar (unified with index.html) -->
+<header class="bg-white dark:bg-[#152e2b] shadow-sm sticky top-0 z-50">
+<!-- Top Utility Bar -->
+<div class="bg-background-dark text-white text-xs py-1.5 px-4 hidden md:block">
+<div class="max-w-[1600px] mx-auto flex justify-between items-center">
+<div class="flex space-x-4">
+<span>Call Us: +20 123 456 7890</span>
+<span>English</span>
+</div>
+<div class="flex space-x-4">
+<a class="hover:text-primary transition-colors" href="track-order.html">Track Order</a>
+<a class="hover:text-primary transition-colors" href="support.html">Help Center</a>
+</div>
+</div>
+</div>
+<!-- Main Navbar -->
+<div class="border-b border-gray-100 dark:border-gray-800">
+<div class="max-w-[1600px] mx-auto px-4 py-3 flex items-center justify-between gap-6">
+<!-- Logo + Auth -->
+<div class="flex-shrink-0 flex items-center gap-5">
+<a class="flex items-center gap-2 group" href="index.html" id="product-auth-link">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-background-dark">
+<span class="material-icons">shopping_bag</span>
+</div>
+<div class="flex flex-col leading-tight">
+<span class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white group-hover:text-primary transition-colors">Cairo<span class="text-primary">Cart</span></span>
+<span class="text-xs font-semibold text-gray-700 dark:text-gray-300 group-hover:text-primary transition-colors whitespace-nowrap" id="product-auth-icon">Sign In</span>
+</div>
 </a>
-<div class="hidden md:ml-10 md:flex md:space-x-8">
-    <a href="shop.html" class="text-gray-900 dark:text-white inline-flex items-center px-1 pt-1 border-b-2 border-primary text-sm font-medium">
-        Shop All
-    </a>
+</div>
+<!-- Search Bar -->
+<div class="flex-1 max-w-3xl relative hidden md:block">
+<div class="flex">
+<div class="relative w-full">
+<input class="block p-2.5 w-full z-20 text-sm text-gray-900 bg-gray-50 rounded-lg border-l-gray-50 border-l-2 border border-gray-300 focus:ring-primary focus:border-primary dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:border-primary" id="search-dropdown" placeholder="Search for products, brands and categories..." required="" type="search"/>
+<button class="absolute top-0 right-0 p-2.5 text-sm font-medium h-full text-background-dark bg-primary rounded-r-lg hover:bg-primary-dark focus:ring-4 focus:outline-none focus:ring-primary/30" type="submit">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="sr-only">Search</span>
+</button>
 </div>
 </div>
-<div class="flex items-center gap-4">
-<button class="p-2 rounded-full text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
-<span class="material-icons">search</span>
-</button>
-<button class="relative p-2 rounded-full text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
-<span class="material-icons">shopping_cart</span>
-<span class="absolute top-1 right-1 h-2 w-2 rounded-full bg-secondary-accent ring-2 ring-white dark:ring-background-dark"></span>
-</button>
-<a class="h-8 w-8 rounded-full bg-primary/20 flex items-center justify-center text-primary-dark transition-colors hover:bg-primary/30" href="login.html" id="product-auth-link" title="Account">
-<span class="material-icons text-base" id="product-auth-icon">person_outline</span>
+</div>
+<!-- Account & Actions -->
+<div class="flex items-center space-x-6 flex-shrink-0">
+<a class="flex flex-col items-center group relative" href="wishlist.html">
+<span class="material-icons text-gray-600 dark:text-gray-300 group-hover:text-primary transition-colors">favorite_border</span>
+<span class="text-xs font-medium mt-1">Wishlist</span>
+<span class="absolute -top-1 -right-1 w-4 h-4 bg-secondary-accent text-white text-[10px] flex items-center justify-center rounded-full">0</span>
+</a>
+<a class="flex flex-col items-center group relative" href="cart.html">
+<span class="material-icons text-gray-600 dark:text-gray-300 group-hover:text-primary transition-colors">shopping_cart</span>
+<span class="text-xs font-medium mt-1">Cart</span>
+<span class="absolute -top-1 -right-1 w-4 h-4 bg-primary text-background-dark text-[10px] font-bold flex items-center justify-center rounded-full">0</span>
 </a>
 </div>
 </div>
 </div>
-</nav>
+<!-- Secondary Nav (Categories) -->
+<div class="bg-white dark:bg-[#152e2b] border-b border-gray-200 dark:border-gray-800 hidden md:block">
+<div class="max-w-[1600px] mx-auto px-4 flex items-center space-x-8 text-sm font-medium text-gray-600 dark:text-gray-300 py-2">
+<a class="hover:text-primary" href="index.html">Home</a>
+<a class="flex items-center gap-1 hover:text-primary" href="shop.html">
+<span class="material-icons text-base">menu</span>
+All Categories
+</a>
+<a class="hover:text-primary" href="deals.html">Today's Deals</a>
+<a class="hover:text-primary" href="support.html">Customer Service</a>
+<div class="flex-grow"></div>
+<a class="text-secondary-accent font-bold hover:underline" href="prime.html">New: Cairo Prime</a>
+</div>
+</div>
+</header>
 <!-- Main Content -->
 <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
 <!-- Breadcrumbs -->
@@ -443,6 +487,7 @@
             </button>
 </div>
 </div>
+<script src="wishlist-storage.js"></script>
 <script>
     (function () {
         const products = [
@@ -881,80 +926,52 @@
             const wishlistButton = actionButtonContainer.querySelector('button'); // First button is heart
             if (wishlistButton) {
                 // Check if already in wishlist on load
-                let wishlistToCheck = JSON.parse(localStorage.getItem('wishlist')) || [];
                 const icon = wishlistButton.querySelector('span');
                 
-                if (wishlistToCheck.some(item => item.name === name)) {
+                if (window.WishlistStorage.hasItem(name)) {
                     icon.textContent = 'favorite';
                     icon.classList.add('text-red-500');
                 }
 
                 wishlistButton.addEventListener('click', () => {
-                    let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
-                    const exists = wishlist.some(item => item.name === name);
+                    const exists = window.WishlistStorage.hasItem(name);
                     
                     if (exists) {
                         // Remove if exists (toggle behavior)
-                        wishlist = wishlist.filter(item => item.name !== name);
+                        const wishlist = window.WishlistStorage.removeByName(name);
                         icon.textContent = 'favorite_border';
                         icon.classList.remove('text-red-500');
+                        window.WishlistStorage.updateBadge(wishlist.length);
                         alert(`${name} removed from your wishlist!`);
                     } else {
                         // Add if not exists
-                        wishlist.push({ 
+                        const added = window.WishlistStorage.addItem({
                             name: name, 
                             price: price, 
                             image: image, 
                             category: category 
                         });
+
+                        if (!added) {
+                            return;
+                        }
+
                         icon.textContent = 'favorite';
                         icon.classList.add('text-red-500');
+                        window.WishlistStorage.updateBadge();
                         alert(`${name} added to your wishlist!`);
                     }
-                    localStorage.setItem('wishlist', JSON.stringify(wishlist));
-                    
-                    // Update header badge if exists
-                    const headerBadge = document.querySelector('a[href="wishlist.html"] span.absolute');
-                    if(headerBadge) headerBadge.textContent = wishlist.length;
                 });
             }
         }
 
-        // Add Cart Functionality
-        async function addToCartHandler(qty = 1) {
-             if (!window.CartClient) {
-                return;
-             }
-
-             await window.CartClient.addProductToCart(
-                {
-                    id: Date.now() + Math.random().toString(36).substr(2, 9),
-                    name: name,
-                    price: price,
-                    image: image,
-                    category: category,
-                    brand: brand
-                },
-                qty
-             );
-        }
-
-        const buttons = document.querySelectorAll('button');
-        buttons.forEach(btn => {
-            if (btn.textContent.trim().includes('Add to Cart') && !btn.textContent.includes('Bundle')) {
-                // Remove any existing listeners if we can (we can't easily without AbortController or recreating element, but cloning is safer)
-                const newBtn = btn.cloneNode(true);
-                btn.parentNode.replaceChild(newBtn, btn);
-                newBtn.addEventListener('click', () => addToCartHandler());
-            }
-        });
+        // Cart functionality is now bound dynamically inside loadProductDetail() below
+        // so it uses the real product object from the API.
     })();
 </script>
 <script>
     function updateWishlistBadge() {
-        const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
-        const badge = document.querySelector('a[href="wishlist.html"] span.absolute');
-        if (badge) badge.textContent = wishlist.length;
+        window.WishlistStorage.updateBadge();
     }
     window.addEventListener('load', updateWishlistBadge);
 </script>
@@ -1053,13 +1070,18 @@
         function updateAddToCartAvailability(product) {
             const isInStock = Number(product.stockQuantity || 0) > 0;
             document.querySelectorAll("button").forEach((button) => {
-                if (!button.textContent.trim().includes("Add to Cart") || button.textContent.includes("Bundle")) {
+                const label = button.textContent.trim();
+                const isAddToCartButton = label.includes("Add to Cart") && !label.includes("Bundle");
+                const isBuyNowButton = label.includes("Buy Now");
+
+                if (!isAddToCartButton && !isBuyNowButton) {
                     return;
                 }
+
                 button.disabled = !isInStock;
                 button.classList.toggle("opacity-60", !isInStock);
                 button.classList.toggle("cursor-not-allowed", !isInStock);
-                if (!isInStock) {
+                if (!isInStock && isAddToCartButton) {
                     button.innerHTML = '<span class="material-icons">remove_shopping_cart</span>Out of Stock';
                 }
             });
@@ -1165,6 +1187,32 @@
                 updateProductBadges(product);
                 renderReviewCards(product.reviewList || []);
                 updateAddToCartAvailability(product);
+
+                // Bind Add to Cart buttons dynamically using the real product from the API
+                document.querySelectorAll('button').forEach(btn => {
+                    if (btn.textContent.trim().includes('Add to Cart') && !btn.textContent.includes('Bundle')) {
+                        const newBtn = btn.cloneNode(true);
+                        btn.parentNode.replaceChild(newBtn, btn);
+                        newBtn.addEventListener('click', async () => {
+                            if (!window.CartClient) return;
+                            await window.CartClient.addProductToCart(product, 1);
+                        });
+                    }
+                });
+
+                document.querySelectorAll('button').forEach(btn => {
+                    if (!btn.textContent.trim().includes('Buy Now')) {
+                        return;
+                    }
+
+                    const newBtn = btn.cloneNode(true);
+                    btn.parentNode.replaceChild(newBtn, btn);
+                    newBtn.addEventListener('click', async () => {
+                        if (!window.CartClient) return;
+                        await window.CartClient.addProductToCart(product, 1);
+                        window.location.href = 'cart.html';
+                    });
+                });
             } catch (error) {
                 console.error("Unable to load product detail", error);
             }

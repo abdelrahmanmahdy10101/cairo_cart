@@ -9,7 +9,7 @@ from urllib.parse import quote
 import certifi
 from django.conf import settings
 from django.contrib.auth.hashers import check_password, make_password
-from django.http import JsonResponse
+from django.http import HttpResponse, JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from pymongo import ASCENDING, MongoClient
 from pymongo.errors import DuplicateKeyError, OperationFailure, PyMongoError
@@ -18,6 +18,8 @@ EMAIL_REGEX = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
 STRONG_PASSWORD_REGEX = re.compile(r"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d]).{8,}$")
 PHONE_REGEX = re.compile(r"^\d{8,15}$")
 POSTAL_CODE_REGEX = re.compile(r"^[A-Za-z0-9\-\s]{3,12}$")
+DELIVERY_WINDOW_DAYS = 3
+CANCEL_WINDOW_HOURS = 12
 
 mongo_client = None
 
@@ -605,7 +607,13 @@ def orders_collection():
     return collection
 
 
+_catalog_seeded = False
+
 def seed_catalog_if_empty():
+    global _catalog_seeded
+    if _catalog_seeded:
+        return
+    _catalog_seeded = True
     collection = products_collection()
     now = datetime.now(timezone.utc)
 
@@ -706,15 +714,16 @@ def build_product_reviews(product):
 def build_product_detail_payload(product):
     stock_quantity = int(product.get("stockQuantity", generate_stock_quantity(product)))
     discount = int(product.get("discount", 0) or 0)
-    price = float(product.get("price", 0))
-    old_price = round(price / (1 - (discount / 100)), 2) if discount and discount < 100 else price
+    base_price = float(product.get("price", 0))
+    final_price = round(base_price * (1 - (discount / 100)), 2) if discount and discount < 100 else base_price
+    old_price = base_price if discount and discount < 100 else final_price
     review_list = build_product_reviews(product)
 
     return {
         "name": product.get("name", ""),
         "brand": product.get("brand", ""),
         "category": product.get("category", ""),
-        "price": price,
+        "price": final_price,
         "oldPrice": old_price,
         "discount": discount,
         "image": product.get("image", ""),
@@ -883,13 +892,17 @@ def build_checkout_summary(items):
 def build_order_response(order_doc):
     shipping_address = order_doc.get("shippingAddress", {})
     payment = order_doc.get("payment", {})
+    created_at = normalize_utc_datetime(order_doc.get("createdAt"))
+    cancelled_at = normalize_utc_datetime(order_doc.get("cancelledAt"))
+    timeline = build_order_timeline(order_doc)
 
     return {
         "order": {
             "id": order_doc.get("id") or order_doc.get("orderNumber", ""),
             "orderNumber": order_doc.get("orderNumber", ""),
-            "status": order_doc.get("status", "Processing"),
-            "createdAt": order_doc.get("createdAt").isoformat() if isinstance(order_doc.get("createdAt"), datetime) else "",
+            "status": timeline["status"],
+            "createdAt": created_at.isoformat() if isinstance(created_at, datetime) else "",
+            "cancelledAt": cancelled_at.isoformat() if isinstance(cancelled_at, datetime) else "",
             "customer": {
                 "fullName": order_doc.get("fullName", ""),
                 "email": order_doc.get("email", ""),
@@ -902,6 +915,7 @@ def build_order_response(order_doc):
                 "country": shipping_address.get("country", ""),
             },
             "payment": {
+                "method": payment.get("method", "card"),
                 "cardholderName": payment.get("cardholderName", ""),
                 "cardBrand": payment.get("cardBrand", ""),
                 "maskedCardNumber": payment.get("maskedCardNumber", ""),
@@ -911,13 +925,91 @@ def build_order_response(order_doc):
             "shipping": float(order_doc.get("shipping", 0)),
             "tax": float(order_doc.get("tax", 0)),
             "total": float(order_doc.get("total", 0)),
+            "timeline": timeline,
         }
+    }
+
+
+def normalize_utc_datetime(value):
+    if not isinstance(value, datetime):
+        return value
+
+    if value.tzinfo is None:
+        return value.replace(tzinfo=timezone.utc)
+
+    return value.astimezone(timezone.utc)
+
+
+def build_order_timeline(order_doc):
+    created_at = normalize_utc_datetime(order_doc.get("createdAt"))
+    cancelled_at = normalize_utc_datetime(order_doc.get("cancelledAt"))
+    stored_status = str(order_doc.get("status", "")).strip() or "Processing"
+    now = datetime.now(timezone.utc)
+
+    if not isinstance(created_at, datetime):
+        return {
+            "status": "Processing",
+            "statusCaption": "Order timeline is unavailable right now.",
+            "stepIndex": 2,
+            "expectedDeliveryAt": "",
+            "cancelUntil": "",
+            "canCancel": False,
+            "deliveryWindowDays": DELIVERY_WINDOW_DAYS,
+            "cancelWindowHours": CANCEL_WINDOW_HOURS,
+        }
+
+    expected_delivery_at = created_at + timedelta(days=DELIVERY_WINDOW_DAYS)
+    cancel_until = created_at + timedelta(hours=CANCEL_WINDOW_HOURS)
+    day_one = created_at + timedelta(days=1)
+    day_two = created_at + timedelta(days=2)
+
+    if stored_status.lower() == "cancelled":
+        return {
+            "status": "Cancelled",
+            "statusCaption": "This order was cancelled before shipment.",
+            "stepIndex": 0,
+            "expectedDeliveryAt": expected_delivery_at.isoformat(),
+            "cancelUntil": cancel_until.isoformat(),
+            "canCancel": False,
+            "deliveryWindowDays": DELIVERY_WINDOW_DAYS,
+            "cancelWindowHours": CANCEL_WINDOW_HOURS,
+        }
+
+    if now >= expected_delivery_at:
+        status = "Delivered"
+        caption = "The 3-day delivery window has completed for this order."
+        step_index = 4
+    elif now >= day_two:
+        status = "In Transit"
+        caption = "Your package is moving toward the delivery address."
+        step_index = 3
+    elif now >= day_one:
+        status = "Processing"
+        caption = "Your order is being prepared carefully for dispatch."
+        step_index = 2
+    else:
+        status = "Order Confirmed"
+        caption = "Your order has been received and the 3-day delivery timer started at the order time."
+        step_index = 1
+
+    can_cancel = now < cancel_until
+
+    return {
+        "status": status,
+        "statusCaption": caption,
+        "stepIndex": step_index,
+        "expectedDeliveryAt": expected_delivery_at.isoformat(),
+        "cancelUntil": cancel_until.isoformat(),
+        "canCancel": can_cancel,
+        "deliveryWindowDays": DELIVERY_WINDOW_DAYS,
+        "cancelWindowHours": CANCEL_WINDOW_HOURS,
     }
 
 
 def validate_checkout_payload(payload):
     field_errors = {}
 
+    payment_method = str(payload.get("paymentMethod", "card")).strip().lower()
     full_name = str(payload.get("fullName", "")).strip()
     email = str(payload.get("email", "")).strip().lower()
     phone = str(payload.get("phone", "")).strip()
@@ -952,50 +1044,56 @@ def validate_checkout_payload(payload):
     if not country:
         field_errors["country"] = "Country is required."
 
-    if not cardholder_name:
-        field_errors["cardholderName"] = "Cardholder name is required."
-    if not card_number:
-        field_errors["cardNumber"] = "Card number is required."
-    elif len(card_number) < 13 or len(card_number) > 19 or not luhn_is_valid(card_number):
-        field_errors["cardNumber"] = "Enter a valid card number."
+    if payment_method not in {"card", "cash_on_delivery"}:
+        field_errors["paymentMethod"] = "Please choose a valid payment method."
 
     expiry_month = None
     expiry_year = None
-    if not expiry_month_raw:
-        field_errors["expiryMonth"] = "Expiry month is required."
-    if not expiry_year_raw:
-        field_errors["expiryYear"] = "Expiry year is required."
 
-    if expiry_month_raw:
-        try:
-            expiry_month = int(expiry_month_raw)
-            if expiry_month < 1 or expiry_month > 12:
-                field_errors["expiryMonth"] = "Expiry month must be between 1 and 12."
-        except ValueError:
-            field_errors["expiryMonth"] = "Expiry month must be numeric."
+    if payment_method == "card":
+        if not cardholder_name:
+            field_errors["cardholderName"] = "Cardholder name is required."
+        if not card_number:
+            field_errors["cardNumber"] = "Card number is required."
+        elif len(card_number) < 13 or len(card_number) > 19 or not luhn_is_valid(card_number):
+            field_errors["cardNumber"] = "Enter a valid card number."
 
-    if expiry_year_raw:
-        try:
-            expiry_year = int(expiry_year_raw)
-            if expiry_year < 100:
-                expiry_year += 2000
-        except ValueError:
-            field_errors["expiryYear"] = "Expiry year must be numeric."
+        if not expiry_month_raw:
+            field_errors["expiryMonth"] = "Expiry month is required."
+        if not expiry_year_raw:
+            field_errors["expiryYear"] = "Expiry year is required."
 
-    if expiry_month and expiry_year:
-        now = datetime.now(timezone.utc)
-        current_year = now.year
-        current_month = now.month
-        if expiry_year < current_year or (expiry_year == current_year and expiry_month < current_month):
-            field_errors["expiryYear"] = "Card expiry date has passed."
+        if expiry_month_raw:
+            try:
+                expiry_month = int(expiry_month_raw)
+                if expiry_month < 1 or expiry_month > 12:
+                    field_errors["expiryMonth"] = "Expiry month must be between 1 and 12."
+            except ValueError:
+                field_errors["expiryMonth"] = "Expiry month must be numeric."
 
-    if not cvv:
-        field_errors["cvv"] = "CVV is required."
-    elif len(cvv) not in {3, 4}:
-        field_errors["cvv"] = "CVV must be 3 or 4 digits."
+        if expiry_year_raw:
+            try:
+                expiry_year = int(expiry_year_raw)
+                if expiry_year < 100:
+                    expiry_year += 2000
+            except ValueError:
+                field_errors["expiryYear"] = "Expiry year must be numeric."
+
+        if expiry_month and expiry_year:
+            now = datetime.now(timezone.utc)
+            current_year = now.year
+            current_month = now.month
+            if expiry_year < current_year or (expiry_year == current_year and expiry_month < current_month):
+                field_errors["expiryYear"] = "Card expiry date has passed."
+
+        if not cvv:
+            field_errors["cvv"] = "CVV is required."
+        elif len(cvv) not in {3, 4}:
+            field_errors["cvv"] = "CVV must be 3 or 4 digits."
 
     return {
         "fieldErrors": field_errors,
+        "paymentMethod": payment_method,
         "fullName": full_name,
         "email": email,
         "phone": phone,
@@ -1067,6 +1165,184 @@ def send_password_reset_email(target_email, otp_code):
         if settings.SMTP_USER and settings.SMTP_PASSWORD:
             smtp.login(settings.SMTP_USER, settings.SMTP_PASSWORD)
         smtp.send_message(message)
+
+
+def api_index(request):
+    if request.method != "GET":
+        return JsonResponse({"message": "Method not allowed."}, status=405)
+
+    get_endpoints = [
+        ("GET", "/api/health", "Health check"),
+        ("GET", "/api/catalog/categories", "List catalog categories"),
+        ("GET", "/api/catalog/products?limit=6", "List catalog products"),
+    ]
+    post_endpoints = [
+        ("POST", "/api/auth/signup", "Create account"),
+        ("POST", "/api/auth/signin", "Login endpoint"),
+        ("POST", "/api/auth/password-reset/request", "Request password reset"),
+        ("POST", "/api/auth/password-reset/verify-otp", "Verify reset OTP"),
+        ("POST", "/api/auth/password-reset/confirm", "Confirm password reset"),
+    ]
+    get_items = "".join(
+        f'<li><strong>{method}</strong> <a href="{path}">{path}</a> - {description}</li>'
+        for method, path, description in get_endpoints
+    )
+    post_items = "".join(
+        f"<li><strong>{method}</strong> <code>{path}</code> - {description}</li>"
+        for method, path, description in post_endpoints
+    )
+    html = f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Cairo Cart API</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {{
+      font-family: Arial, sans-serif;
+      margin: 2rem;
+      line-height: 1.5;
+      color: #1f2937;
+    }}
+    code {{
+      background: #f3f4f6;
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+    }}
+    .grid {{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }}
+    .card {{
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      padding: 1rem;
+      background: #ffffff;
+    }}
+    label {{
+      display: block;
+      font-weight: 600;
+      margin: 0.75rem 0 0.35rem;
+    }}
+    input {{
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.6rem 0.7rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+    }}
+    button {{
+      margin-top: 1rem;
+      padding: 0.7rem 1rem;
+      border: 0;
+      border-radius: 8px;
+      background: #0f766e;
+      color: #fff;
+      cursor: pointer;
+      font-weight: 700;
+    }}
+    pre {{
+      background: #111827;
+      color: #f9fafb;
+      padding: 0.75rem;
+      border-radius: 8px;
+      overflow: auto;
+      min-height: 96px;
+    }}
+    a {{
+      color: #0f766e;
+    }}
+  </style>
+</head>
+<body>
+  <h1>Cairo Cart API is running</h1>
+  <p>Open this page in the browser proxied through ZAP. Clicking a POST URL directly sends <code>GET</code> and returns <code>405</code>, so use the forms below for real signup and signin requests. The test forms intentionally use plain text inputs so the browser does not block security test payloads before they reach the API.</p>
+
+  <h2>GET endpoints</h2>
+  <ul>{get_items}</ul>
+
+  <h2>POST endpoints</h2>
+  <ul>{post_items}</ul>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Signup test</h2>
+      <form id="signup-form">
+        <label for="signup-name">Full name</label>
+        <input id="signup-name" name="fullName" type="text" value="ZAP Test User" required>
+        <label for="signup-email">Email</label>
+        <input id="signup-email" name="email" type="text" value="zap.test@example.com" required>
+        <label for="signup-password">Password</label>
+        <input id="signup-password" name="password" type="text" value="Test@1234" required>
+        <button type="submit">POST /api/auth/signup</button>
+      </form>
+      <pre id="signup-result">Waiting...</pre>
+    </section>
+
+    <section class="card">
+      <h2>Signin test</h2>
+      <form id="signin-form">
+        <label for="signin-email">Email</label>
+        <input id="signin-email" name="email" type="text" value="zap.test@example.com" required>
+        <label for="signin-password">Password</label>
+        <input id="signin-password" name="password" type="text" value="Test@1234" required>
+        <button type="submit">POST /api/auth/signin</button>
+      </form>
+      <pre id="signin-result">Waiting...</pre>
+    </section>
+  </div>
+
+  <script>
+    async function postJson(url, payload, outputId) {{
+      const output = document.getElementById(outputId);
+      output.textContent = "Loading...";
+      try {{
+        const response = await fetch(url, {{
+          method: "POST",
+          headers: {{
+            "Content-Type": "application/json"
+          }},
+          body: JSON.stringify(payload)
+        }});
+        const data = await response.json().catch(() => ({{ message: "Non-JSON response" }}));
+        output.textContent = JSON.stringify({{
+          status: response.status,
+          ok: response.ok,
+          data: data
+        }}, null, 2);
+      }} catch (error) {{
+        output.textContent = JSON.stringify({{
+          error: String(error)
+        }}, null, 2);
+      }}
+    }}
+
+    document.getElementById("signup-form").addEventListener("submit", function (event) {{
+      event.preventDefault();
+      postJson("/api/auth/signup", {{
+        fullName: document.getElementById("signup-name").value,
+        email: document.getElementById("signup-email").value,
+        password: document.getElementById("signup-password").value
+      }}, "signup-result");
+    }});
+
+    document.getElementById("signin-form").addEventListener("submit", function (event) {{
+      event.preventDefault();
+      postJson("/api/auth/signin", {{
+        email: document.getElementById("signin-email").value,
+        password: document.getElementById("signin-password").value
+      }}, "signin-result");
+    }});
+  </script>
+</body>
+</html>"""
+    return HttpResponse(html, content_type="text/html; charset=utf-8")
+
+
+def favicon(request):
+    return HttpResponse(status=204)
 
 
 def health(request):
@@ -1469,6 +1745,11 @@ def catalog_products(request):
         if limit:
             cursor = cursor.limit(limit)
         docs = list(cursor)
+
+        # Default limit: cap at 200 to avoid sending too many products
+        if not limit:
+            limit = 200
+        docs = docs[:limit]
         return JsonResponse({"products": docs, "count": len(docs)}, status=200)
     except PyMongoError as error:
         return mongo_error_response(error, "signin")
@@ -1711,9 +1992,10 @@ def checkout_place_order(request):
     try:
         source_items = get_checkout_source_items(email, items)
         summary = build_checkout_summary(source_items)
-        payment_ok, payment_message = simulate_payment_gateway(validation["cardNumber"])
-        if not payment_ok:
-            return JsonResponse({"message": payment_message}, status=402)
+        if validation["paymentMethod"] == "card":
+            payment_ok, payment_message = simulate_payment_gateway(validation["cardNumber"])
+            if not payment_ok:
+                return JsonResponse({"message": payment_message}, status=402)
 
         now = datetime.now(timezone.utc)
         order_number = generate_order_number()
@@ -1731,9 +2013,10 @@ def checkout_place_order(request):
                 "country": validation["country"],
             },
             "payment": {
+                "method": validation["paymentMethod"],
                 "cardholderName": validation["cardholderName"],
-                "cardBrand": detect_card_brand(validation["cardNumber"]),
-                "maskedCardNumber": mask_card_number(validation["cardNumber"]),
+                "cardBrand": detect_card_brand(validation["cardNumber"]) if validation["paymentMethod"] == "card" else "",
+                "maskedCardNumber": mask_card_number(validation["cardNumber"]) if validation["paymentMethod"] == "card" else "",
             },
             "items": summary["items"],
             "subtotal": summary["subtotal"],
@@ -1756,6 +2039,76 @@ def checkout_place_order(request):
         return JsonResponse({"message": "A similar order is already being processed. Please try again."}, status=409)
     except PyMongoError as error:
         return mongo_error_response(error, "checkout")
+
+
+@csrf_exempt
+def order_list(request):
+    if request.method != "GET":
+        return JsonResponse({"message": "Method not allowed."}, status=405)
+
+    email = str(request.GET.get("email", "")).strip().lower()
+    if not email or not EMAIL_REGEX.match(email):
+        return JsonResponse({"message": "Valid email is required."}, status=400)
+
+    try:
+        order_docs = list(orders_collection().find({"email": email}).sort("createdAt", -1))
+        orders = [build_order_response(order_doc)["order"] for order_doc in order_docs]
+        return JsonResponse({"orders": orders, "count": len(orders)}, status=200)
+    except PyMongoError as error:
+        return mongo_error_response(error, "order")
+
+
+@csrf_exempt
+def order_cancel(request):
+    if request.method != "POST":
+        return JsonResponse({"message": "Method not allowed."}, status=405)
+
+    payload = parse_json(request)
+    if payload is None:
+        return JsonResponse({"message": "Invalid JSON body."}, status=400)
+
+    email = str(payload.get("email", "")).strip().lower()
+    order_number = str(payload.get("orderNumber", "")).strip().upper()
+
+    if not email or not EMAIL_REGEX.match(email):
+        return JsonResponse({"message": "Valid email is required."}, status=400)
+    if not order_number:
+        return JsonResponse({"message": "Order number is required."}, status=400)
+
+    try:
+        order_doc = orders_collection().find_one({"orderNumber": order_number, "email": email})
+        if not order_doc:
+            return JsonResponse({"message": "Order not found."}, status=404)
+
+        timeline = build_order_timeline(order_doc)
+        if order_doc.get("status") == "Cancelled":
+            return JsonResponse({"message": "This order is already cancelled."}, status=409)
+        if not timeline.get("canCancel"):
+            return JsonResponse(
+                {
+                    "message": f"Orders can only be cancelled within {CANCEL_WINDOW_HOURS} hours of confirmation."
+                },
+                status=409,
+            )
+
+        cancelled_at = datetime.now(timezone.utc)
+        orders_collection().update_one(
+            {"orderNumber": order_number, "email": email},
+            {
+                "$set": {
+                    "status": "Cancelled",
+                    "cancelledAt": cancelled_at,
+                    "updatedAt": cancelled_at,
+                }
+            },
+        )
+
+        updated_order = orders_collection().find_one({"orderNumber": order_number, "email": email})
+        response = build_order_response(updated_order)
+        response["message"] = "Order cancelled successfully."
+        return JsonResponse(response, status=200)
+    except PyMongoError as error:
+        return mongo_error_response(error, "order")
 
 
 @csrf_exempt
