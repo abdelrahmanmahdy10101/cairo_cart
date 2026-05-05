@@ -5,6 +5,7 @@ from . import views
 urlpatterns = [
     path("signup", views.signup, name="signup"),
     path("signin", views.signin, name="signin"),
+    path("brute-force-toggle", views.brute_force_toggle, name="brute_force_toggle"),
     path("profile", views.profile_get, name="profile_get"),
     path("profile/update", views.profile_update, name="profile_update"),
     path("password-reset/request", views.password_reset_request, name="password_reset_request"),

@@ -21,6 +21,31 @@ POSTAL_CODE_REGEX = re.compile(r"^[A-Za-z0-9\-\s]{3,12}$")
 
 mongo_client = None
 
+# ── CTF: Brute-force vulnerability toggle ─────────────────────────────
+# When True  → vulnerable: unlimited login attempts (no rate limiting)
+# When False → protected:  blocks IP after 5 failures in 15 minutes
+BRUTE_FORCE_VULNERABLE = True
+
+# In-memory tracker: { ip_address: [timestamp, timestamp, ...] }
+_failed_login_attempts = {}
+_LOCKOUT_THRESHOLD = 5
+_LOCKOUT_WINDOW_SECONDS = 15 * 60  # 15 minutes
+
+
+def _get_client():
+    """Return (and cache) a MongoClient, auto-detecting TLS for cloud URIs."""
+    global mongo_client
+    if mongo_client is None:
+        uri = settings.MONGODB_URI
+        is_cloud = "mongodb+srv" in uri or "mongodb.net" in uri
+        kwargs = {"serverSelectionTimeoutMS": 8000}
+        if is_cloud:
+            kwargs["tls"] = True
+            kwargs["tlsCAFile"] = certifi.where()
+        mongo_client = MongoClient(uri, **kwargs)
+    return mongo_client
+
+
 DEFAULT_CATALOG_PRODUCTS = [
     {
         "name": "Wireless Noise-Cancelling Headphones",
@@ -521,32 +546,16 @@ def is_expired(expires_at):
 
 
 def users_collection():
-    global mongo_client
-    if mongo_client is None:
-        mongo_client = MongoClient(
-            settings.MONGODB_URI,
-            serverSelectionTimeoutMS=8000,
-            tls=True,
-            tlsCAFile=certifi.where(),
-        )
-
-    db = mongo_client[settings.MONGODB_DB]
+    client = _get_client()
+    db = client[settings.MONGODB_DB]
     collection = db["users"]
     collection.create_index([("email", ASCENDING)], unique=True)
     return collection
 
 
 def reset_tokens_collection():
-    global mongo_client
-    if mongo_client is None:
-        mongo_client = MongoClient(
-            settings.MONGODB_URI,
-            serverSelectionTimeoutMS=8000,
-            tls=True,
-            tlsCAFile=certifi.where(),
-        )
-
-    db = mongo_client[settings.MONGODB_DB]
+    client = _get_client()
+    db = client[settings.MONGODB_DB]
     collection = db["password_reset_tokens"]
     collection.create_index([("email", ASCENDING)], unique=True)
     collection.create_index([("expiresAt", ASCENDING)], expireAfterSeconds=0)
@@ -554,16 +563,8 @@ def reset_tokens_collection():
 
 
 def products_collection():
-    global mongo_client
-    if mongo_client is None:
-        mongo_client = MongoClient(
-            settings.MONGODB_URI,
-            serverSelectionTimeoutMS=8000,
-            tls=True,
-            tlsCAFile=certifi.where(),
-        )
-
-    db = mongo_client[settings.MONGODB_DB]
+    client = _get_client()
+    db = client[settings.MONGODB_DB]
     collection = db["products"]
     collection.create_index([("category", ASCENDING)])
     collection.create_index([("name", ASCENDING)])
@@ -571,16 +572,8 @@ def products_collection():
 
 
 def cart_items_collection():
-    global mongo_client
-    if mongo_client is None:
-        mongo_client = MongoClient(
-            settings.MONGODB_URI,
-            serverSelectionTimeoutMS=8000,
-            tls=True,
-            tlsCAFile=certifi.where(),
-        )
-
-    db = mongo_client[settings.MONGODB_DB]
+    client = _get_client()
+    db = client[settings.MONGODB_DB]
     collection = db["cart_items"]
     collection.create_index([("email", ASCENDING)])
     collection.create_index([("email", ASCENDING), ("name", ASCENDING)], unique=True)
@@ -588,16 +581,8 @@ def cart_items_collection():
 
 
 def orders_collection():
-    global mongo_client
-    if mongo_client is None:
-        mongo_client = MongoClient(
-            settings.MONGODB_URI,
-            serverSelectionTimeoutMS=8000,
-            tls=True,
-            tlsCAFile=certifi.where(),
-        )
-
-    db = mongo_client[settings.MONGODB_DB]
+    client = _get_client()
+    db = client[settings.MONGODB_DB]
     collection = db["orders"]
     collection.create_index([("orderNumber", ASCENDING)], unique=True)
     collection.create_index([("email", ASCENDING)])
@@ -1137,9 +1122,81 @@ def signup(request):
 
 
 @csrf_exempt
+def brute_force_toggle(request):
+    """GET  → return current state.  POST {"enabled": bool} → set state."""
+    global BRUTE_FORCE_VULNERABLE, _failed_login_attempts
+
+    if request.method == "GET":
+        return JsonResponse({"vulnerable": BRUTE_FORCE_VULNERABLE})
+
+    if request.method == "POST":
+        payload = parse_json(request)
+        if payload is None:
+            return JsonResponse({"message": "Invalid JSON body."}, status=400)
+        BRUTE_FORCE_VULNERABLE = bool(payload.get("enabled", True))
+        # Reset attempt counters whenever the mode changes
+        _failed_login_attempts.clear()
+        return JsonResponse({
+            "vulnerable": BRUTE_FORCE_VULNERABLE,
+            "message": (
+                "Brute-force protection DISABLED – system is now VULNERABLE."
+                if BRUTE_FORCE_VULNERABLE
+                else "Brute-force protection ENABLED – system is now PROTECTED."
+            ),
+        })
+
+    return JsonResponse({"message": "Method not allowed."}, status=405)
+
+
+def _get_client_ip(request):
+    """Best-effort client IP extraction."""
+    forwarded = request.META.get("HTTP_X_FORWARDED_FOR")
+    if forwarded:
+        return forwarded.split(",")[0].strip()
+    return request.META.get("REMOTE_ADDR", "unknown")
+
+
+def _is_ip_locked_out(ip):
+    """Return True if this IP has exceeded the failure threshold."""
+    now = datetime.now(timezone.utc)
+    window_start = now - timedelta(seconds=_LOCKOUT_WINDOW_SECONDS)
+
+    # Prune old entries
+    attempts = _failed_login_attempts.get(ip, [])
+    attempts = [ts for ts in attempts if ts >= window_start]
+    _failed_login_attempts[ip] = attempts
+
+    return len(attempts) >= _LOCKOUT_THRESHOLD
+
+
+def _record_failed_attempt(ip):
+    """Record a failed login attempt for the given IP."""
+    now = datetime.now(timezone.utc)
+    _failed_login_attempts.setdefault(ip, []).append(now)
+
+
+def _clear_failed_attempts(ip):
+    """Clear failed attempts on successful login."""
+    _failed_login_attempts.pop(ip, None)
+
+
+@csrf_exempt
 def signin(request):
     if request.method != "POST":
         return JsonResponse({"message": "Method not allowed."}, status=405)
+
+    client_ip = _get_client_ip(request)
+
+    # ── Brute-force protection (only when NOT vulnerable) ──────────
+    if not BRUTE_FORCE_VULNERABLE:
+        if _is_ip_locked_out(client_ip):
+            return JsonResponse(
+                {
+                    "message": "Too many failed login attempts. Please try again later.",
+                    "locked": True,
+                },
+                status=429,
+            )
 
     payload = parse_json(request)
     if payload is None:
@@ -1158,7 +1215,25 @@ def signin(request):
         collection = users_collection()
         user = collection.find_one({"email": email})
         if not user or not check_password(password, user.get("passwordHash", "")):
+            # Record failure when protection is active
+            if not BRUTE_FORCE_VULNERABLE:
+                _record_failed_attempt(client_ip)
+                remaining = _LOCKOUT_THRESHOLD - len(
+                    _failed_login_attempts.get(client_ip, [])
+                )
+                if remaining <= 0:
+                    return JsonResponse(
+                        {
+                            "message": "Too many failed login attempts. Your IP has been temporarily locked.",
+                            "locked": True,
+                        },
+                        status=429,
+                    )
             return JsonResponse({"message": "Invalid email or password."}, status=401)
+
+        # Successful login – clear any recorded failures
+        if not BRUTE_FORCE_VULNERABLE:
+            _clear_failed_attempts(client_ip)
 
         return JsonResponse(
             {
