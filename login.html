@@ -208,7 +208,7 @@
     })();
 </script>
 
-<!-- ── CTF: Brute-Force Vulnerability Toggle Panel ─────────────────── -->
+<!-- ── CTF: Vulnerability Toggle Panel ──────────────────────────────── -->
 <style>
     .vuln-panel {
         position: fixed;
@@ -220,22 +220,18 @@
         border-radius: 16px;
         box-shadow: 0 8px 32px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06);
         padding: 20px 24px;
-        min-width: 320px;
+        min-width: 340px;
         font-family: 'Work Sans', sans-serif;
         backdrop-filter: blur(12px);
         transition: border-color 0.3s ease;
-    }
-    .vuln-panel.vulnerable {
-        border-color: #ef4444;
-    }
-    .vuln-panel.protected {
-        border-color: #22c55e;
     }
     .vuln-panel-header {
         display: flex;
         align-items: center;
         gap: 8px;
-        margin-bottom: 14px;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #f3f4f6;
     }
     .vuln-panel-header .vuln-icon {
         width: 32px;
@@ -246,10 +242,8 @@
         justify-content: center;
         font-size: 18px;
         color: #fff;
-        transition: background 0.3s ease;
+        background: #374151;
     }
-    .vuln-panel.vulnerable .vuln-icon { background: #ef4444; }
-    .vuln-panel.protected .vuln-icon { background: #22c55e; }
     .vuln-panel-title {
         font-weight: 700;
         font-size: 14px;
@@ -261,11 +255,27 @@
         color: #9ca3af;
         margin-top: 1px;
     }
+
+    /* ── Each vulnerability section ── */
+    .vuln-section {
+        padding: 10px 0;
+    }
+    .vuln-section + .vuln-section {
+        border-top: 1px solid #f3f4f6;
+    }
+    .vuln-section-label {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #9ca3af;
+        margin-bottom: 8px;
+    }
     .vuln-toggle-row {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 12px;
+        margin-bottom: 8px;
     }
     .vuln-toggle-label {
         font-size: 13px;
@@ -275,23 +285,24 @@
     /* Toggle switch */
     .vuln-switch {
         position: relative;
-        width: 48px;
-        height: 26px;
+        width: 44px;
+        height: 24px;
         cursor: pointer;
+        flex-shrink: 0;
     }
     .vuln-switch input { opacity: 0; width: 0; height: 0; }
     .vuln-slider {
         position: absolute;
         inset: 0;
         background: #22c55e;
-        border-radius: 26px;
+        border-radius: 24px;
         transition: background 0.3s ease;
     }
     .vuln-slider::before {
         content: '';
         position: absolute;
-        width: 20px;
-        height: 20px;
+        width: 18px;
+        height: 18px;
         left: 3px;
         bottom: 3px;
         background: #fff;
@@ -303,114 +314,187 @@
         background: #ef4444;
     }
     .vuln-switch input:checked + .vuln-slider::before {
-        transform: translateX(22px);
+        transform: translateX(20px);
     }
     /* Status badge */
     .vuln-status {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        padding: 6px 12px;
-        border-radius: 8px;
-        font-size: 12px;
+        padding: 5px 10px;
+        border-radius: 6px;
+        font-size: 11px;
         font-weight: 600;
         width: 100%;
         justify-content: center;
         transition: all 0.3s ease;
     }
-    .vuln-panel.vulnerable .vuln-status {
+    .vuln-status.on {
         background: #fef2f2;
         color: #dc2626;
         border: 1px solid #fecaca;
     }
-    .vuln-panel.protected .vuln-status {
+    .vuln-status.off {
         background: #f0fdf4;
         color: #16a34a;
         border: 1px solid #bbf7d0;
     }
     .vuln-status-dot {
-        width: 8px;
-        height: 8px;
+        width: 7px;
+        height: 7px;
         border-radius: 50%;
         animation: vuln-pulse 2s infinite;
     }
-    .vuln-panel.vulnerable .vuln-status-dot { background: #ef4444; }
-    .vuln-panel.protected .vuln-status-dot { background: #22c55e; }
+    .vuln-status.on .vuln-status-dot { background: #ef4444; }
+    .vuln-status.off .vuln-status-dot { background: #22c55e; }
     @keyframes vuln-pulse {
         0%, 100% { opacity: 1; }
         50% { opacity: 0.4; }
     }
+
+    /* ── XSS test input ── */
+    .xss-test-row {
+        display: flex;
+        gap: 6px;
+        margin-top: 8px;
+    }
+    .xss-test-input {
+        flex: 1;
+        padding: 6px 10px;
+        border: 1px solid #e5e7eb;
+        border-radius: 6px;
+        font-size: 12px;
+        font-family: 'Courier New', monospace;
+        outline: none;
+        transition: border-color 0.2s;
+    }
+    .xss-test-input:focus {
+        border-color: #13ecda;
+    }
+    .xss-test-btn {
+        padding: 6px 12px;
+        background: #374151;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 0.2s;
+    }
+    .xss-test-btn:hover {
+        background: #1f2937;
+    }
 </style>
 
-<div class="vuln-panel vulnerable" id="vuln-panel">
+<div class="vuln-panel" id="vuln-panel">
     <div class="vuln-panel-header">
         <div class="vuln-icon">
-            <span class="material-icons" id="vuln-icon-text">lock_open</span>
+            <span class="material-icons">security</span>
         </div>
         <div>
-            <div class="vuln-panel-title">Brute-Force CTF Toggle</div>
+            <div class="vuln-panel-title">CTF Vulnerability Toggles</div>
             <div class="vuln-panel-subtitle">Security Engineering Lab</div>
         </div>
     </div>
 
-    <div class="vuln-toggle-row">
-        <span class="vuln-toggle-label" id="vuln-toggle-label">Vulnerability: ON</span>
-        <label class="vuln-switch">
-            <input type="checkbox" id="vuln-toggle" checked>
-            <span class="vuln-slider"></span>
-        </label>
+    <!-- Brute Force Section -->
+    <div class="vuln-section">
+        <div class="vuln-section-label">Brute Force</div>
+        <div class="vuln-toggle-row">
+            <span class="vuln-toggle-label" id="bf-label">Vulnerability: ON</span>
+            <label class="vuln-switch">
+                <input type="checkbox" id="bf-toggle" checked>
+                <span class="vuln-slider"></span>
+            </label>
+        </div>
+        <div class="vuln-status on" id="bf-status">
+            <span class="vuln-status-dot"></span>
+            <span id="bf-status-text">VULNERABLE — No rate limiting</span>
+        </div>
     </div>
 
-    <div class="vuln-status" id="vuln-status">
-        <span class="vuln-status-dot"></span>
-        <span id="vuln-status-text">VULNERABLE — No rate limiting active</span>
+    <!-- XSS Section -->
+    <div class="vuln-section">
+        <div class="vuln-section-label">XSS (Reflected)</div>
+        <div class="vuln-toggle-row">
+            <span class="vuln-toggle-label" id="xss-label">Vulnerability: ON</span>
+            <label class="vuln-switch">
+                <input type="checkbox" id="xss-toggle" checked>
+                <span class="vuln-slider"></span>
+            </label>
+        </div>
+        <div class="vuln-status on" id="xss-status">
+            <span class="vuln-status-dot"></span>
+            <span id="xss-status-text">VULNERABLE — No input sanitization</span>
+        </div>
+        <div class="xss-test-row">
+            <input type="text" class="xss-test-input" id="xss-payload"
+                   value='<body onload=alert("xss")>'
+                   placeholder="Enter XSS payload…">
+            <button class="xss-test-btn" id="xss-test-btn" type="button">Test →</button>
+        </div>
     </div>
 </div>
 
 <script>
 (function () {
-    const TOGGLE_API = 'http://localhost:5001/api/auth/brute-force-toggle';
-    const panel   = document.getElementById('vuln-panel');
-    const toggle  = document.getElementById('vuln-toggle');
-    const label   = document.getElementById('vuln-toggle-label');
-    const status  = document.getElementById('vuln-status-text');
-    const icon    = document.getElementById('vuln-icon-text');
+    const BF_API  = 'http://localhost:5001/api/auth/brute-force-toggle';
+    const XSS_API = 'http://localhost:5001/api/auth/xss-toggle';
+    const SEARCH  = 'http://localhost:5001/api/auth/search';
 
-    function applyState(isVulnerable) {
-        if (isVulnerable) {
-            panel.classList.add('vulnerable');
-            panel.classList.remove('protected');
-            toggle.checked = true;
-            label.textContent  = 'Vulnerability: ON';
-            status.textContent = 'VULNERABLE — No rate limiting active';
-            icon.textContent   = 'lock_open';
-        } else {
-            panel.classList.remove('vulnerable');
-            panel.classList.add('protected');
-            toggle.checked = false;
-            label.textContent  = 'Vulnerability: OFF';
-            status.textContent = 'PROTECTED — Blocks after 5 failed attempts';
-            icon.textContent   = 'shield';
-        }
+    /* ── Brute Force toggle ── */
+    const bfToggle = document.getElementById('bf-toggle');
+    const bfLabel  = document.getElementById('bf-label');
+    const bfStatus = document.getElementById('bf-status');
+    const bfText   = document.getElementById('bf-status-text');
+
+    function applyBF(isVuln) {
+        bfToggle.checked = isVuln;
+        bfLabel.textContent = isVuln ? 'Vulnerability: ON' : 'Vulnerability: OFF';
+        bfText.textContent  = isVuln ? 'VULNERABLE — No rate limiting' : 'PROTECTED — Blocks after 5 fails';
+        bfStatus.className  = isVuln ? 'vuln-status on' : 'vuln-status off';
     }
 
-    // Fetch initial state from backend
-    fetch(TOGGLE_API)
-        .then(r => r.json())
-        .then(data => applyState(data.vulnerable))
-        .catch(() => {});  // If backend unreachable, default stays
+    fetch(BF_API).then(r => r.json()).then(d => applyBF(d.vulnerable)).catch(() => {});
 
-    // Toggle handler
-    toggle.addEventListener('change', () => {
-        const wantVulnerable = toggle.checked;
-        fetch(TOGGLE_API, {
+    bfToggle.addEventListener('change', () => {
+        fetch(BF_API, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ enabled: wantVulnerable })
-        })
-        .then(r => r.json())
-        .then(data => applyState(data.vulnerable))
-        .catch(() => applyState(wantVulnerable));
+            body: JSON.stringify({ enabled: bfToggle.checked })
+        }).then(r => r.json()).then(d => applyBF(d.vulnerable)).catch(() => applyBF(bfToggle.checked));
+    });
+
+    /* ── XSS toggle ── */
+    const xssToggle = document.getElementById('xss-toggle');
+    const xssLabel  = document.getElementById('xss-label');
+    const xssStatus = document.getElementById('xss-status');
+    const xssText   = document.getElementById('xss-status-text');
+
+    function applyXSS(isVuln) {
+        xssToggle.checked = isVuln;
+        xssLabel.textContent = isVuln ? 'Vulnerability: ON' : 'Vulnerability: OFF';
+        xssText.textContent  = isVuln ? 'VULNERABLE — No input sanitization' : 'PROTECTED — HTML escaped';
+        xssStatus.className  = isVuln ? 'vuln-status on' : 'vuln-status off';
+    }
+
+    fetch(XSS_API).then(r => r.json()).then(d => applyXSS(d.vulnerable)).catch(() => {});
+
+    xssToggle.addEventListener('change', () => {
+        fetch(XSS_API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ enabled: xssToggle.checked })
+        }).then(r => r.json()).then(d => applyXSS(d.vulnerable)).catch(() => applyXSS(xssToggle.checked));
+    });
+
+    /* ── XSS test button ── */
+    document.getElementById('xss-test-btn').addEventListener('click', () => {
+        const payload = document.getElementById('xss-payload').value;
+        const url = SEARCH + '?q=' + encodeURIComponent(payload);
+        window.open(url, '_blank');
     });
 })();
 </script>

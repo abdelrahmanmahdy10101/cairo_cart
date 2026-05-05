@@ -155,9 +155,29 @@
             }
         }
 
+        // ── CTF: XSS vulnerability awareness ──────────────────────────
+        const XSS_TOGGLE_API = "http://localhost:5001/api/auth/xss-toggle";
+        const XSS_SEARCH_URL = "http://localhost:5001/api/auth/search";
+        let _xssVulnerable = false; // cached state
+
+        // Fetch XSS toggle state on page load
+        fetch(XSS_TOGGLE_API)
+            .then(function (r) { return r.json(); })
+            .then(function (d) { _xssVulnerable = !!d.vulnerable; })
+            .catch(function () { _xssVulnerable = false; });
+
         function submitSearch() {
             const query = searchInput.value.trim();
             hideDropdown();
+
+            if (_xssVulnerable && query) {
+                // VULNERABLE: redirect to server-side rendered page
+                // where the query is injected directly into HTML
+                window.location.href = XSS_SEARCH_URL + "?q=" + encodeURIComponent(query);
+                return;
+            }
+
+            // PROTECTED: normal search flow
             if (typeof window.handleCatalogSearchSubmit === "function") {
                 window.handleCatalogSearchSubmit(query);
                 return;

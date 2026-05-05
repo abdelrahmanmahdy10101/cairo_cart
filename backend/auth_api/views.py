@@ -9,7 +9,7 @@ from urllib.parse import quote
 import certifi
 from django.conf import settings
 from django.contrib.auth.hashers import check_password, make_password
-from django.http import JsonResponse
+from django.http import HttpResponse, JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from pymongo import ASCENDING, MongoClient
 from pymongo.errors import DuplicateKeyError, OperationFailure, PyMongoError
@@ -30,6 +30,11 @@ BRUTE_FORCE_VULNERABLE = True
 _failed_login_attempts = {}
 _LOCKOUT_THRESHOLD = 5
 _LOCKOUT_WINDOW_SECONDS = 15 * 60  # 15 minutes
+
+# ── CTF: XSS vulnerability toggle ─────────────────────────────────────
+# When True  → vulnerable: user input reflected into HTML without escaping
+# When False → protected:  user input is HTML-escaped before rendering
+XSS_VULNERABLE = True
 
 
 def _get_client():
@@ -1147,6 +1152,165 @@ def brute_force_toggle(request):
 
     return JsonResponse({"message": "Method not allowed."}, status=405)
 
+
+@csrf_exempt
+def xss_toggle(request):
+    """GET  → return current state.  POST {"enabled": bool} → set state."""
+    global XSS_VULNERABLE
+
+    if request.method == "GET":
+        return JsonResponse({"vulnerable": XSS_VULNERABLE})
+
+    if request.method == "POST":
+        payload = parse_json(request)
+        if payload is None:
+            return JsonResponse({"message": "Invalid JSON body."}, status=400)
+        XSS_VULNERABLE = bool(payload.get("enabled", True))
+        return JsonResponse({
+            "vulnerable": XSS_VULNERABLE,
+            "message": (
+                "XSS protection DISABLED – search page is now VULNERABLE."
+                if XSS_VULNERABLE
+                else "XSS protection ENABLED – search page is now PROTECTED."
+            ),
+        })
+
+    return JsonResponse({"message": "Method not allowed."}, status=405)
+
+
+@csrf_exempt
+def search_page(request):
+    """Server-side rendered search page — reflects the ?q= parameter.
+
+    VULNERABLE mode: query is injected directly into HTML without escaping,
+    allowing payloads like  <body onload=alert("xss")>  to execute.
+
+    PROTECTED mode: query is HTML-escaped via django.utils.html.escape.
+    """
+    if request.method not in ("GET", "HEAD"):
+        return JsonResponse({"message": "Method not allowed."}, status=405)
+
+    query = request.GET.get("q", "")
+
+    if XSS_VULNERABLE:
+        # ── VULNERABLE: raw query injected directly into HTML ──────────
+        # The query is placed where the <body> tag would go, so a payload
+        # like  <body onload=alert("xss")>  becomes the real <body> element
+        # and the browser fires the onload event.
+        html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Search - Cairo Cart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <style>
+        * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+        body {{ font-family: 'Work Sans', sans-serif; background: #f6f8f8; min-height: 100vh; }}
+        .navbar {{ background: #fff; padding: 16px 32px; border-bottom: 1px solid #e5e7eb; display: flex; align-items: center; gap: 12px; }}
+        .navbar .logo {{ width: 32px; height: 32px; background: #13ecda; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #102220; font-weight: 700; }}
+        .navbar span {{ font-size: 20px; font-weight: 700; color: #1f2937; }}
+        .navbar span em {{ color: #13ecda; font-style: normal; }}
+        .container {{ max-width: 900px; margin: 48px auto; padding: 0 24px; }}
+        h1 {{ font-size: 28px; color: #1f2937; margin-bottom: 8px; }}
+        h1 .query {{ color: #13ecda; }}
+        .subtitle {{ color: #6b7280; font-size: 15px; margin-bottom: 32px; }}
+        .no-results {{ background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 48px; text-align: center; }}
+        .no-results .material-icons {{ font-size: 56px; color: #d1d5db; }}
+        .no-results p {{ color: #6b7280; margin-top: 12px; font-size: 15px; }}
+        .back-link {{ display: inline-flex; align-items: center; gap: 4px; margin-top: 24px; color: #13ecda; text-decoration: none; font-weight: 600; font-size: 14px; }}
+        .back-link:hover {{ text-decoration: underline; }}
+    </style>
+</head>
+{query}
+<div class="navbar">
+    <div class="logo">C</div>
+    <span>Cairo<em>Cart</em></span>
+</div>
+<div class="container">
+    <h1>Search results for: <span class="query">{query}</span></h1>
+    <p class="subtitle">Showing results from all categories</p>
+    <div class="no-results">
+        <span class="material-icons">search_off</span>
+        <p>No products found matching your search.</p>
+        <a class="back-link" href="javascript:history.back()">
+            <span class="material-icons" style="font-size:18px">arrow_back</span>
+            Go back to shopping
+        </a>
+    </div>
+</div>
+</html>"""
+
+    else:
+        # ── PROTECTED: HTML-escape the query ──────────────────────────
+        from django.utils.html import escape as html_escape
+        safe_query = html_escape(query)
+
+        html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Search - Cairo Cart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    <style>
+        * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+        body {{ font-family: 'Work Sans', sans-serif; background: #f6f8f8; min-height: 100vh; }}
+        .navbar {{ background: #fff; padding: 16px 32px; border-bottom: 1px solid #e5e7eb; display: flex; align-items: center; gap: 12px; }}
+        .navbar .logo {{ width: 32px; height: 32px; background: #13ecda; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #102220; font-weight: 700; }}
+        .navbar span {{ font-size: 20px; font-weight: 700; color: #1f2937; }}
+        .navbar span em {{ color: #13ecda; font-style: normal; }}
+        .container {{ max-width: 900px; margin: 48px auto; padding: 0 24px; }}
+        h1 {{ font-size: 28px; color: #1f2937; margin-bottom: 8px; }}
+        h1 .query {{ color: #13ecda; }}
+        .subtitle {{ color: #6b7280; font-size: 15px; margin-bottom: 32px; }}
+        .no-results {{ background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 48px; text-align: center; }}
+        .no-results .material-icons {{ font-size: 56px; color: #d1d5db; }}
+        .no-results p {{ color: #6b7280; margin-top: 12px; font-size: 15px; }}
+        .back-link {{ display: inline-flex; align-items: center; gap: 4px; margin-top: 24px; color: #13ecda; text-decoration: none; font-weight: 600; font-size: 14px; }}
+        .back-link:hover {{ text-decoration: underline; }}
+    </style>
+</head>
+<body>
+<div class="navbar">
+    <div class="logo">C</div>
+    <span>Cairo<em>Cart</em></span>
+</div>
+<div class="container">
+    <h1>Search results for: <span class="query">{safe_query}</span></h1>
+    <p class="subtitle">Showing results from all categories</p>
+    <div class="no-results">
+        <span class="material-icons">search_off</span>
+        <p>No products found matching your search.</p>
+        <a class="back-link" href="javascript:history.back()">
+            <span class="material-icons" style="font-size:18px">arrow_back</span>
+            Go back to shopping
+        </a>
+    </div>
+</div>
+</body>
+</html>"""
+
+    response = HttpResponse(html, content_type="text/html; charset=utf-8")
+
+    # CORS headers so the toggle panel on the frontend can link here
+    origin = request.headers.get("Origin")
+    if origin and origin != "null":
+        response["Access-Control-Allow-Origin"] = origin
+        response["Vary"] = "Origin"
+    else:
+        response["Access-Control-Allow-Origin"] = "*"
+
+    if XSS_VULNERABLE:
+        # Disable any browser-side XSS protections
+        response["X-XSS-Protection"] = "0"
+    else:
+        response["X-XSS-Protection"] = "1; mode=block"
+        response["Content-Security-Policy"] = "default-src 'self'; script-src 'none'"
+
+    return response
 
 def _get_client_ip(request):
     """Best-effort client IP extraction."""
